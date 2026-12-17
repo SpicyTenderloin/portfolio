@@ -9,9 +9,8 @@ layout: default
     <p>
       I'm an undergraduate Electrical &amp; Aerospace Engineering student at
       Queensland University of Technology, based in Brisbane. Before
-      engineering, I trained and worked as a motorcycle mechanic. That
-      hands-on background in fault-finding, wiring, and tool work still
-      shapes how I approach problems today.
+      engineering, I trained and worked as a motorcycle mechanic, which is
+      where I learned fault-finding, wiring and how to work with tools.
     </p>
     <p>
       My interests span UAVs, RF engineering, telecommunications, control
@@ -19,13 +18,14 @@ layout: default
       understand how things work and how they can be improved.
     </p>
     <p>
-      I fly both fixed-wing and FPV multirotor platforms, and a lot of my
-      recent work has centred on improving RF link performance and
-      reliability. I currently work on UAV systems and embedded technologies
-      through an avionics engineering internship at Praxis Aerospace, and I
-      lead UAS projects with the QUT Aerospace Society, including a
-      fixed-wing platform for long-range observation and the society's new
-      FPV drone racing program.
+      I fly fixed-wing aircraft and FPV multirotors, and much of my recent
+      work has been on making their RF links perform better and more
+      reliably. At the moment I'm doing my RF engineering capstone research
+      with RFDesign, and working on UAV systems and embedded technologies as
+      an undergraduate avionics engineer at Praxis Aerospace. I also lead UAS
+      projects with the QUT Aerospace Society, including a long-range
+      fixed-wing observation platform and the society's new FPV drone racing
+      program.
     </p>
     <h3>Core Toolkit</h3>
     <ul class="toolkit">
