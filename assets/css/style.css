@@ -69,6 +69,11 @@ header.site-header p {
   color: var(--text-dim);
 }
 
+header.site-header p.current-role {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+}
+
 main {
   max-width: var(--max-width);
   margin: 0 auto;

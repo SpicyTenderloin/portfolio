@@ -19,6 +19,7 @@
     <div class="inner">
       <h1>{% if page.heading %}{{ page.heading }}{% else %}{{ site.title }}{% endif %}</h1>
       <p>{% if page.tagline %}{{ page.tagline }}{% else %}{{ site.description }}{% endif %}</p>
+      {% unless page.tagline %}{% if site.current_role %}<p class="current-role">{{ site.current_role }}</p>{% endif %}{% endunless %}
       {% include nav.html %}
     </div>
   </header>
