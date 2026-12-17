@@ -88,7 +88,7 @@ Reviews at two model aero clubs flagged the original U5 KV400 motors as short on
 Nothing is glued in. I modelled every mount in Fusion and 3D printed it, including the avionics bay, GPS mast and an external antenna mount that keeps the telemetry antenna clear of the GPS. Any module can be moved or swapped by reprinting a part, ready for a companion computer and camera.
 
 
-I designed these in Fusion. Each render links to its STL files.
+Each mount below links to its STL files.
 
 <div class="gallery">
   <figure>
