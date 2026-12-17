@@ -28,6 +28,10 @@ layout: default
       fixed-wing observation platform and the society's new FPV drone racing
       program.
     </p>
+  </div>
+</section>
+
+<section class="about-extra">
     <h3>Core Toolkit</h3>
     <ul class="toolkit">
       <li><span class="toolkit-label">UAS &amp; Systems</span><span class="toolkit-items">PX4, MAVLink, avionics integration, flight testing</span></li>
@@ -45,5 +49,4 @@ layout: default
       ·
       <a href="{{ "/experience/" | relative_url }}">View CV</a>
     </p>
-  </div>
 </section>

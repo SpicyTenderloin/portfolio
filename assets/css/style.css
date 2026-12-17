@@ -264,6 +264,17 @@ footer.site-footer {
   margin-top: 0;
 }
 
+.about-extra {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.about-extra .toolkit {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .about-text {
   flex: 1;
   min-width: 0;
