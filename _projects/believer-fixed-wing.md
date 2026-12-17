@@ -94,6 +94,51 @@ Nothing is glued in. I modelled every mount in Fusion and 3D printed it, includi
   <figcaption>The printed avionics bay, populated</figcaption>
 </figure>
 
+I designed these in Fusion. Each render links to its STL files.
+
+<div class="gallery">
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-avionics-bay.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-avionics-bay.png" | relative_url }}" alt="Render of the avionics bay plate: the 142 x 148 mm plate that carries the flight controller, modem, receiver and GPS">
+    </a>
+    <figcaption>Avionics bay plate: the 142 x 148 mm plate that carries the flight controller, modem, receiver and GPS (<a href="{{ "/assets/files/believer-fixed-wing/avionics-bay-v4.zip" | relative_url }}" download>STL</a>)</figcaption>
+  </figure>
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-power-distribution-mount.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-power-distribution-mount.png" | relative_url }}" alt="Render of the power distribution mount: a PM03D tier over a Raspberry Pi 4 tier, ready for a companion computer">
+    </a>
+    <figcaption>Power distribution mount: a PM03D tier over a Raspberry Pi 4 tier, ready for a companion computer (<a href="{{ "/assets/files/believer-fixed-wing/power-distribution-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
+  </figure>
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-power-board-cover.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-power-board-cover.png" | relative_url }}" alt="Render of the power board cover: a cover for the power board">
+    </a>
+    <figcaption>Power board cover: a cover for the power board (<a href="{{ "/assets/files/believer-fixed-wing/power-board-cover.zip" | relative_url }}" download>STL</a>)</figcaption>
+  </figure>
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-antenna-mount.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-antenna-mount.png" | relative_url }}" alt="Render of the telemetry antenna mount: a threaded bulkhead that holds the antenna outside the fuselage">
+    </a>
+    <figcaption>Telemetry antenna mount: a threaded bulkhead that holds the antenna outside the fuselage (<a href="{{ "/assets/files/believer-fixed-wing/antenna-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
+  </figure>
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-gps-antenna-mount.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-gps-antenna-mount.png" | relative_url }}" alt="Render of the gps antenna mount: a taller version that raises the GPS antenna">
+    </a>
+    <figcaption>GPS antenna mount: a taller version that raises the GPS antenna (<a href="{{ "/assets/files/believer-fixed-wing/gps-antenna-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
+  </figure>
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-motor-mount.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-motor-mount.png" | relative_url }}" alt="Render of the motor mount: printed in PETG for the wing motors">
+    </a>
+    <figcaption>Motor mount: printed in PETG for the wing motors (<a href="{{ "/assets/files/believer-fixed-wing/motor-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
+  </figure>
+</div>
+
+<div class="download-row">
+  <a class="download-all" href="{{ "/assets/files/believer-fixed-wing/believer-mounts-all.zip" | relative_url }}" download>Download all mounts (STL)</a>
+</div>
+
 ### A launch dolly to replace the hand launch
 
 The flight logs showed the hand launch left little margin above stall, so I wrote requirements for and designed a PVC launch dolly with printed fittings. The aircraft pushes it down a grass runway under its own thrust, lifts off and leaves it behind. Its first trial carried Believer through to takeoff; a clean, repeatable release is next.
