@@ -70,6 +70,12 @@ Reviews at two model aero clubs flagged the original U5 KV400 motors as short on
 
 <div class="gallery">
   <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-thrust-vs-esc.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/mn3110-thrust-vs-esc.png" | relative_url }}" alt="Thrust stand plot of static thrust against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
+    </a>
+    <figcaption>MN3110 static thrust against throttle: the 12x6 gives more thrust at every setting</figcaption>
+  </figure>
+  <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-current-vs-esc.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-current-vs-esc.png" | relative_url }}" alt="Thrust stand plot of motor current against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>
