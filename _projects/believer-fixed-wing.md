@@ -88,41 +88,41 @@ Reviews at two model aero clubs flagged the original U5 KV400 motors as short on
 Nothing is glued in. I modelled every mount in Fusion and 3D printed it, including the avionics bay, GPS mast and an external antenna mount that keeps the telemetry antenna clear of the GPS. Any module can be moved or swapped by reprinting a part, ready for a companion computer and camera.
 
 
-Each mount below links to its STL files.
+Click a mount to rotate and zoom it in 3D; the links below each one download its STL files.
 
 <div class="gallery">
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-avionics-bay.png" | relative_url }}">
+    <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/avionics-bay-v4.glb" | relative_url }}" data-title="Avionics bay plate">
       <img src="{{ "/assets/img/believer-fixed-wing/cad-avionics-bay.png" | relative_url }}" alt="Render of the avionics bay plate: the 142 x 148 mm plate that carries the flight controller, modem, receiver and GPS">
     </a>
     <figcaption>Avionics bay plate: the 142 x 148 mm plate that carries the flight controller, modem, receiver and GPS (<a href="{{ "/assets/files/believer-fixed-wing/avionics-bay-v4.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-power-distribution-mount.png" | relative_url }}">
+    <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/power-distribution-mount.glb" | relative_url }}" data-title="Power distribution mount">
       <img src="{{ "/assets/img/believer-fixed-wing/cad-power-distribution-mount.png" | relative_url }}" alt="Render of the power distribution mount: a PM03D tier over a Raspberry Pi 4 tier, ready for a companion computer">
     </a>
     <figcaption>Power distribution mount: a PM03D tier over a Raspberry Pi 4 tier, ready for a companion computer (<a href="{{ "/assets/files/believer-fixed-wing/power-distribution-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-power-board-cover.png" | relative_url }}">
+    <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/power-board-cover.glb" | relative_url }}" data-title="Power board cover">
       <img src="{{ "/assets/img/believer-fixed-wing/cad-power-board-cover.png" | relative_url }}" alt="Render of the power board cover: a cover for the power board">
     </a>
     <figcaption>Power board cover: a cover for the power board (<a href="{{ "/assets/files/believer-fixed-wing/power-board-cover.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-antenna-mount.png" | relative_url }}">
+    <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/antenna-mount.glb" | relative_url }}" data-title="Telemetry antenna mount">
       <img src="{{ "/assets/img/believer-fixed-wing/cad-antenna-mount.png" | relative_url }}" alt="Render of the telemetry antenna mount: a threaded bulkhead that holds the antenna outside the fuselage">
     </a>
     <figcaption>Telemetry antenna mount: a threaded bulkhead that holds the antenna outside the fuselage (<a href="{{ "/assets/files/believer-fixed-wing/antenna-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-gps-antenna-mount.png" | relative_url }}">
+    <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/gps-antenna-mount.glb" | relative_url }}" data-title="GPS antenna mount">
       <img src="{{ "/assets/img/believer-fixed-wing/cad-gps-antenna-mount.png" | relative_url }}" alt="Render of the gps antenna mount: a taller version that raises the GPS antenna">
     </a>
     <figcaption>GPS antenna mount: a taller version that raises the GPS antenna (<a href="{{ "/assets/files/believer-fixed-wing/gps-antenna-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/cad-motor-mount.png" | relative_url }}">
+    <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/motor-mount.glb" | relative_url }}" data-title="Motor mount">
       <img src="{{ "/assets/img/believer-fixed-wing/cad-motor-mount.png" | relative_url }}" alt="Render of the motor mount: printed in PETG for the wing motors">
     </a>
     <figcaption>Motor mount: printed in PETG for the wing motors (<a href="{{ "/assets/files/believer-fixed-wing/motor-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
@@ -144,32 +144,25 @@ The flight logs showed the hand launch left little margin above stall, so I wrot
   <figcaption>The launch dolly, modelled in Fusion</figcaption>
 </figure>
 
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/launch-dolly-conops.png" | relative_url }}">
+    <img src="{{ "/assets/img/believer-fixed-wing/launch-dolly-conops.png" | relative_url }}" alt="Launch dolly concept of operations: set-up, ground roll, tail rise, lift-off and separation">
+  </a>
+  <figcaption>Concept of operations, from set-up to separation</figcaption>
+</figure>
+
+<div class="download-row">
+  <a class="download-all" href="{{ "/assets/files/believer-fixed-wing/launch-dolly-all.zip" | relative_url }}" download>Download all dolly parts (STL)</a>
+</div>
+
 ## Gallery
 
 <div class="gallery">
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/antenna-mount-cad-design.png" | relative_url }}">
-      <img src="{{ "/assets/img/believer-fixed-wing/antenna-mount-cad-design.png" | relative_url }}" alt="CAD model of the custom antenna mount: a threaded bulkhead fitting on a mounting bracket">
-    </a>
-    <figcaption>The external antenna mount in CAD</figcaption>
-  </figure>
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/external-antenna-and-sensor-mount.png" | relative_url }}">
-      <img src="{{ "/assets/img/believer-fixed-wing/external-antenna-and-sensor-mount.png" | relative_url }}" alt="Rear view of the airframe with the external telemetry antenna and GPS mast fitted">
-    </a>
-    <figcaption>Antenna mount and GPS mast, fitted</figcaption>
-  </figure>
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/launch-dolly-conops.png" | relative_url }}">
-      <img src="{{ "/assets/img/believer-fixed-wing/launch-dolly-conops.png" | relative_url }}" alt="Launch dolly concept of operations: set-up, ground roll, tail rise, lift-off and separation">
-    </a>
-    <figcaption>How the dolly launch works</figcaption>
-  </figure>
-  <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/avionics-bay-initial-design.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/believer-fixed-wing/avionics-bay-initial-design.jpg" | relative_url }}" alt="An early avionics mounting layout on a flat bracket, before installation in the airframe">
+      <img src="{{ "/assets/img/believer-fixed-wing/avionics-bay-initial-design.jpg" | relative_url }}" alt="The early avionics suite on a Matek flight controller, with the RFD900 modem and GPS on a flat bracket">
     </a>
-    <figcaption>An early mounting layout on the bench</figcaption>
+    <figcaption>Early avionics suite, before adopting the Pixhawk 6X and PX4</figcaption>
   </figure>
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/actuator-output-config.png" | relative_url }}">
@@ -184,3 +177,5 @@ The flight logs showed the hand launch left little margin above stall, so I wrot
     <figcaption>Configuring the RFD900x telemetry link</figcaption>
   </figure>
 </div>
+
+<script type="module" src="{{ "/assets/js/model-modal.js" | relative_url }}"></script>

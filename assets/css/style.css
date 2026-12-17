@@ -742,3 +742,66 @@ a.lightbox-trigger {
   max-width: 560px;
   margin: 0 auto;
 }
+
+.model-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.75);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.model-overlay.open { display: flex; }
+
+.model-dialog {
+  width: min(1100px, 100%);
+  height: min(780px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: #f3f4f6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.model-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: #fff;
+  color: #1a1a1a;
+  border-bottom: 1px solid #ddd;
+}
+
+.model-title { font-weight: 600; }
+.model-hint { font-size: 0.85rem; color: #666; margin-right: auto; }
+
+.model-close {
+  border: none;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #333;
+}
+
+.model-canvas { position: relative; flex: 1; min-height: 0; }
+.model-canvas canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.model-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: #555; }
+
+a[data-model] { position: relative; display: block; }
+a[data-model]::after {
+  content: "3D";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(31, 58, 95, 0.85);
+  color: #fff;
+}
