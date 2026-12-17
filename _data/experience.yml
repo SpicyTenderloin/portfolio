@@ -8,13 +8,13 @@
     - "Researching matching-network design that keeps the amplifier efficient across its full operating band and power range, using benchmark testing and nonlinear load-pull simulation ahead of prototype validation."
 
 - title: "Undergraduate Avionics Engineer"
-  organization: "Praxis Aerospace"
+  organization: "Praxis Aerospace (Defence Industry Internship Program)"
   logo: "/assets/img/logos/praxis-aerospace.png"
   start: "2026"
-  end: "Present"
+  end: "2026"
   bullets:
-    - "Working on UAV systems and embedded technologies, including long-range RF telemetry and flight computer firmware."
-    - "Hands-on exposure to embedded Linux platforms, UAV communications infrastructure, systems integration, and flight testing in a professional aerospace environment."
+    - "Worked on UAV systems and embedded technologies, including long-range RF telemetry and flight computer firmware."
+    - "Gained hands-on exposure to embedded Linux platforms, UAV communications infrastructure, systems integration, and flight testing in a professional aerospace environment."
 
 - title: "UAS Program Lead"
   organization: "QUT Aerospace Society (QUTAS)"
