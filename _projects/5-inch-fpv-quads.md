@@ -46,7 +46,7 @@ I keep each of my 5-inch FPV quads here: its parts list, the STL files for any m
 
 ### Parts on Blueberry
 
-I designed the blue parts in Fusion. The frame is the open-source TBS Source One V5, not my design, and is shown so the parts sit where they mount. Where a part sits under a frame screw, the screw is shown moved out and lengthened to suit.
+I designed the blue parts in Fusion. The orange O4 Pro camera mount is [TK9557's design on Cults](https://cults3d.com/en/3d-model/game/tbs-source-one-v5-o4-pro-camera-gps-airnunit-sma). The frame is the open-source TBS Source One V5, not my design, and is shown so the parts sit where they mount. Where a part sits under a frame screw, the screw is shown moved out and lengthened to suit.
 
 {% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" exclusive="Analogue Antenna Mount|GPS and antenna mount" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts. The two rear antenna mounts swap." %}
 
@@ -57,6 +57,7 @@ I designed the blue parts in Fusion. The frame is the open-source TBS Source One
 | Motor guard | Protects a motor bell, one per arm | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/motor-guard.stl" | relative_url }}) |
 | Capacitor mount | Holds the ESC's low-ESR capacitor between the plates | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/capacitor-mount.stl" | relative_url }}) |
 | XR4 antenna mount | Holds the RadioMaster XR4's two receiver antennas out to the sides, under the bottom plate | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/xr4-antenna-mount.stl" | relative_url }}) |
+| O4 Pro camera mount (not my design) | TK9557's camera mount for the DJI O4 Pro, in place of the frame's carbon camera plates | [Cults (free)](https://cults3d.com/en/3d-model/game/tbs-source-one-v5-o4-pro-camera-gps-airnunit-sma) |
 
 </div>
 
