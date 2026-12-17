@@ -11,11 +11,7 @@ skills:
   - State Machines
 ---
 
-## Project overview
-
-An individual assignment: the classic Simon memory game, written from scratch in bare-metal C for QUT's ATtiny1626-based "QUTy" board, with four buttons, a buzzer, a 7-segment display and a potentiometer for playback speed. There were no Arduino-style libraries, only the datasheet and the chip's registers, and the finished game runs on the real board with game-over and high-score handling.
-
-I built it before AI code generation was really a thing, so every register setting, interrupt and state transition came from reading the datasheet and working it out by hand. That is where much of my feel for how microcontrollers behave comes from.
+The Simon memory game, written from scratch in bare-metal C for QUT's ATtiny1626 "QUTy" board as an individual assignment. The finished game runs on the real board: it plays a growing sequence of tones and lights, checks the player's presses, and keeps a named top-five high-score table over the serial port.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/simon-says-microcontroller-game/quty-board-photo.webp" | relative_url }}">
@@ -24,13 +20,17 @@ I built it before AI code generation was really a thing, so every register setti
   <figcaption>The QUTy board running the game</figcaption>
 </figure>
 
-## How the firmware works
+## How it's built
 
-The game runs as a state machine on top of small driver modules for the buttons, buzzer, display, ADC and serial port, so the game rules never touch a register directly. Hardware timer interrupts handle the time-critical jobs in the background (keeping time, refreshing the display, debouncing the buttons and generating tones), and the main loop just reads what they've updated. The sequence comes from a linear feedback shift register seeded from my student number, which is QUT's way of making sure no two students' games play the same pattern.
+There were no Arduino-style libraries, only the datasheet and the chip's registers. I wrote small drivers for the buttons, buzzer, 7-segment display, ADC and serial port, and ran the game itself as a state machine on top of them. Timer interrupts do the time-critical work in the background (the millisecond clock, display refresh, button debouncing and tone generation), so the main loop only deals with the rules. A potentiometer sets the playback speed, and the game can also be played and seeded from a serial terminal.
+
+I built it before AI code generation was really a thing, so every register setting, interrupt and state transition came from reading the datasheet and working it out by hand. That is where much of my feel for how microcontrollers behave comes from.
+
+## Gallery
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/simon-says-microcontroller-game/quty-schematic.png" | relative_url }}">
     <img src="{{ "/assets/img/simon-says-microcontroller-game/quty-schematic.png" | relative_url }}" alt="Schematic of the QUTy development board used for this project">
   </a>
-  <figcaption>QUTy development board schematic (QUT's own board design, not mine, the hardware this firmware targets)</figcaption>
+  <figcaption>The QUTy board schematic (QUT's design, the hardware this firmware targets)</figcaption>
 </figure>
