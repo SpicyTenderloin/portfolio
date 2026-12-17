@@ -77,8 +77,7 @@ async function open(url, title) {
     const model = gltf.scene;
     model.traverse((o) => {
       if (o.isMesh) {
-        o.geometry.computeVertexNormals();
-        o.material = new THREE.MeshStandardMaterial({ color: 0x3f7fcf, roughness: 0.55, metalness: 0.05 });
+        o.material = new THREE.MeshStandardMaterial({ color: 0x3f7fcf, roughness: 0.55, metalness: 0.05, flatShading: true });
       }
     });
     const bounds = new THREE.Box3().setFromObject(model);

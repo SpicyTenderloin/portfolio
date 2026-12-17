@@ -85,37 +85,37 @@ Click a mount to rotate and zoom it in 3D; the links below each one download its
 <div class="gallery">
   <figure>
     <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/avionics-bay-v4.glb" | relative_url }}" data-title="Avionics bay plate">
-      <img src="{{ "/assets/img/believer-fixed-wing/cad-avionics-bay.png" | relative_url }}" alt="Render of the avionics bay plate: the 142 x 148 mm plate that carries the flight controller, modem, receiver and GPS">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-avionics-bay-v2.png" | relative_url }}" alt="Render of the avionics bay plate: the 142 x 148 mm plate that carries the flight controller, modem, receiver and GPS">
     </a>
     <figcaption>Avionics bay plate: the 142 x 148 mm plate that carries the flight controller, modem, receiver and GPS (<a href="{{ "/assets/files/believer-fixed-wing/avionics-bay-v4.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
     <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/power-distribution-mount.glb" | relative_url }}" data-title="Power distribution mount">
-      <img src="{{ "/assets/img/believer-fixed-wing/cad-power-distribution-mount.png" | relative_url }}" alt="Render of the power distribution mount: a PM03D tier over a Raspberry Pi 4 tier, ready for a companion computer">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-power-distribution-mount-v2.png" | relative_url }}" alt="Render of the power distribution mount: a PM03D tier over a Raspberry Pi 4 tier, ready for a companion computer">
     </a>
     <figcaption>Power distribution mount: a PM03D tier over a Raspberry Pi 4 tier, ready for a companion computer (<a href="{{ "/assets/files/believer-fixed-wing/power-distribution-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
     <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/power-board-cover.glb" | relative_url }}" data-title="Power board cover">
-      <img src="{{ "/assets/img/believer-fixed-wing/cad-power-board-cover.png" | relative_url }}" alt="Render of the power board cover: a cover for the power board">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-power-board-cover-v2.png" | relative_url }}" alt="Render of the power board cover: a cover for the power board">
     </a>
     <figcaption>Power board cover: a cover for the power board (<a href="{{ "/assets/files/believer-fixed-wing/power-board-cover.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
     <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/antenna-mount.glb" | relative_url }}" data-title="Telemetry antenna mount">
-      <img src="{{ "/assets/img/believer-fixed-wing/cad-antenna-mount.png" | relative_url }}" alt="Render of the telemetry antenna mount: a threaded bulkhead that holds the antenna outside the fuselage">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-antenna-mount-v2.png" | relative_url }}" alt="Render of the telemetry antenna mount: a threaded bulkhead that holds the antenna outside the fuselage">
     </a>
     <figcaption>Telemetry antenna mount: a threaded bulkhead that holds the antenna outside the fuselage (<a href="{{ "/assets/files/believer-fixed-wing/antenna-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
     <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/gps-antenna-mount.glb" | relative_url }}" data-title="GPS antenna mount">
-      <img src="{{ "/assets/img/believer-fixed-wing/cad-gps-antenna-mount.png" | relative_url }}" alt="Render of the gps antenna mount: a taller version that raises the GPS antenna">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-gps-antenna-mount-v2.png" | relative_url }}" alt="Render of the gps antenna mount: a taller version that raises the GPS antenna">
     </a>
     <figcaption>GPS antenna mount: a taller version that raises the GPS antenna (<a href="{{ "/assets/files/believer-fixed-wing/gps-antenna-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
   <figure>
     <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/motor-mount.glb" | relative_url }}" data-title="Motor mount">
-      <img src="{{ "/assets/img/believer-fixed-wing/cad-motor-mount.png" | relative_url }}" alt="Render of the motor mount: printed in PETG for the wing motors">
+      <img src="{{ "/assets/img/believer-fixed-wing/cad-motor-mount-v2.png" | relative_url }}" alt="Render of the motor mount: printed in PETG for the wing motors">
     </a>
     <figcaption>Motor mount: printed in PETG for the wing motors (<a href="{{ "/assets/files/believer-fixed-wing/motor-mount.zip" | relative_url }}" download>STL</a>)</figcaption>
   </figure>
