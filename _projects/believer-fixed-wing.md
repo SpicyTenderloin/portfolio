@@ -32,6 +32,10 @@ I wrote a phased test plan that built from basic airworthiness through cruise, g
     <figcaption>Launch</figcaption>
   </figure>
   <figure>
+    <video controls muted playsinline preload="metadata" src="{{ "/assets/video/believer-fixed-wing/maiden-flight-launch-ground-view.mp4" | relative_url }}"></video>
+    <figcaption>Launch, from the ground</figcaption>
+  </figure>
+  <figure>
     <video controls muted playsinline preload="metadata" src="{{ "/assets/video/believer-fixed-wing/maiden-flight-landing.mp4" | relative_url }}"></video>
     <figcaption>Landing</figcaption>
   </figure>
