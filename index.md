@@ -9,8 +9,9 @@ layout: default
     <p>
       I'm an undergraduate Electrical &amp; Aerospace Engineering student at
       Queensland University of Technology, based in Brisbane. Before
-      engineering, I trained and worked as a motorcycle mechanic, which is
-      where I learned fault-finding, wiring and how to work with tools.
+      engineering, I trained and worked as a motorcycle mechanic. That
+      hands-on background in fault-finding, wiring, and tool work still
+      shapes how I approach problems today.
     </p>
     <p>
       My interests span UAVs, RF engineering, telecommunications, control
@@ -18,20 +19,14 @@ layout: default
       understand how things work and how they can be improved.
     </p>
     <p>
-      I fly fixed-wing aircraft and FPV multirotors, and much of my recent
-      work has been on making their RF links perform better and more
-      reliably. At the moment I'm doing my RF engineering capstone research
-      with RFDesign. Earlier this year I worked on UAV systems and embedded
-      technologies at Praxis Aerospace, through an internship with the
-      Defence Industry Internship Program (DIIP). I also lead UAS
-      projects with the QUT Aerospace Society, including a long-range
-      fixed-wing observation platform and the society's new FPV drone racing
-      program.
+      I fly both fixed-wing and FPV multirotor platforms, and a lot of my
+      recent work has centred on improving RF link performance and
+      reliability. I recently worked on UAV systems and embedded technologies
+      through an avionics engineering internship at Praxis Aerospace, and I
+      lead UAS projects with the QUT Aerospace Society, including a
+      fixed-wing platform for long-range observation and the society's new
+      FPV drone racing program.
     </p>
-  </div>
-</section>
-
-<section class="about-extra">
     <h3>Core Toolkit</h3>
     <ul class="toolkit">
       <li><span class="toolkit-label">UAS &amp; Systems</span><span class="toolkit-items">PX4, MAVLink, avionics integration, flight testing</span></li>
@@ -49,4 +44,5 @@ layout: default
       ·
       <a href="{{ "/experience/" | relative_url }}">View CV</a>
     </p>
+  </div>
 </section>

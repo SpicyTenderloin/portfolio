@@ -247,37 +247,20 @@ footer.site-footer {
 
 .about {
   display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  text-align: left;
-  gap: 2rem;
-}
-
-@media (max-width: 700px) {
-  .about {
-    flex-direction: column;
-    align-items: center;
-  }
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.75rem;
 }
 
 .about h2 {
   margin-top: 0;
 }
 
-.about-extra {
-  margin-top: 2rem;
-  text-align: center;
-}
-
-.about-extra .toolkit {
-  max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .about-text {
   flex: 1;
   min-width: 0;
+  max-width: 640px;
 }
 
 .toolkit {
@@ -324,8 +307,8 @@ footer.site-footer {
 }
 
 .headshot {
-  width: min(280px, 70vw);
-  height: min(280px, 70vw);
+  width: min(500px, 45vw);
+  height: min(500px, 45vw);
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border);
