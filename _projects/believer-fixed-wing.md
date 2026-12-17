@@ -15,14 +15,6 @@ skills:
 
 Believer is a long-range, V-tail, twin-motor UAV that I revived and lead through the QUT Aerospace Society (QUTAS), as a platform for beyond-visual-line-of-sight observation work such as shark spotting and ecosystem monitoring. I rebuilt it around a new avionics suite and took it from an inherited airframe to a 25-minute maiden flight that included a fully autonomous mission.
 
-<dl class="at-a-glance">
-  <dt>Role</dt><dd>Project lead: proposal and funding, avionics design and integration, testing and flight-log analysis</dd>
-  <dt>Timeline</dt><dd>December 2025 to present</dd>
-  <dt>Team</dt><dd>QUTAS, with support and a flying site from BNEMAC model aero club</dd>
-  <dt>Tools</dt><dd>PX4, QGroundControl, Fusion, 3D printing, thrust stand, MATLAB and Python for test data</dd>
-  <dt>Result</dt><dd>Maiden flight on 11 October 2026: 24 min 47 s, five flight modes, autonomous mission</dd>
-</dl>
-
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/believer-livery.jpg" | relative_url }}">
     <img src="{{ "/assets/img/believer-fixed-wing/believer-livery.jpg" | relative_url }}" alt="Render of Believer in its QUTAS livery, flying over red outback country at sunset">
