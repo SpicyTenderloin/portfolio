@@ -2,7 +2,7 @@
 title: '5" FPV Quads'
 description: "My 5-inch FPV quadcopters: the build spec for each quad, the mounts I've designed for them, and their Betaflight configuration backups."
 category: personal
-status: "In progress"
+status: "Flying"
 thumbnail: /assets/img/5-inch-fpv-quads/blueberry.jpg
 skills:
   - FPV
@@ -16,7 +16,7 @@ I keep each of my 5-inch FPV quads here: its parts list, the STL files for any m
 
 ## Blueberry
 
-Blueberry is a 6S build on a TBS Source One V5 frame, with a SpeedyBee F405 V4 stack and DJI O4 Pro video.
+Blueberry is a flying 6S build on a TBS Source One V5 frame, with a SpeedyBee F405 V4 stack and DJI O4 Pro video.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}">
@@ -36,7 +36,4 @@ Blueberry is a 6S build on a TBS Source One V5 frame, with a SpeedyBee F405 V4 s
 | Receiver | RadioMaster XR4 (ExpressLRS, CRSF) |
 | Props | HQProp R38 on the rear motors, R31 on the front |
 | Batteries | 6S, 1300 and 1480 mAh packs |
-
-### GPS and compass
-
-The GPS is a GEPRC GEP-M10-DQ: a u-blox M10 receiver on UART6 and a QMC5883L compass that shares the I²C1 bus with the flight controller's barometer. It sits at the rear on a 30° tilted mount with its arrow facing aft, so the compass alignment in Betaflight has to account for both the tilt and the reversed heading. Its leads run parallel to the battery power leads.
+| GPS and compass | GEPRC GEP-M10-DQ: u-blox M10 GPS on UART6, QMC5883L compass sharing I²C1 with the baro. Rear-mounted on a 30° tilted mount, arrow facing aft, leads run parallel to the battery leads |
