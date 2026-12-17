@@ -555,6 +555,48 @@ a.lightbox-trigger {
   text-align: center;
 }
 
+.assembly-viewer-wrapper { margin: 1.5rem 0; }
+.assembly-viewer {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+.assembly-viewer canvas { display: block; }
+.assembly-legend {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  max-height: calc(100% - 1.2rem);
+  overflow-y: auto;
+}
+.assembly-legend button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.25rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.92;
+}
+.assembly-legend button[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }
+.assembly-legend .assembly-frame-part button { color: var(--text-dim); }
+.assembly-swatch { width: 0.7rem; height: 0.7rem; border-radius: 2px; flex: none; }
+@media (max-width: 600px) {
+  .assembly-legend { font-size: 0.7rem; }
+}
+
 .pdf-embed {
   margin: 1.5rem 0;
   border: 1px solid var(--border);

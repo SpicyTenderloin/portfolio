@@ -8,6 +8,8 @@ skills:
   - FPV
   - Drone Building
   - Wiring
+  - CAD
+  - 3D Printing
 ---
 
 ## Project overview
@@ -37,3 +39,17 @@ Blueberry is a flying 6S build on a TBS Source One V5 frame, with a SpeedyBee F4
 | Props | HQProp R38 on the rear motors, R31 on the front |
 | Batteries | 6S, 1300 and 1480 mAh packs |
 | GPS | GEPRC GEP-M10-DQ: u-blox M10 GPS, rear-mounted on a 30° tilted mount |
+
+### Parts I designed for Blueberry
+
+I designed these mounts for Blueberry in Fusion. The frame is the open-source TBS Source One V5, not my design, and is shown only so the parts sit where they mount.
+
+{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" caption="Drag to rotate, scroll to zoom. Click a part's name to show or hide it." %}
+
+| Part | What it does | STL |
+|---|---|---|
+| GPS and antenna mount | Holds the GPS and both DJI O4 Pro antennas at the rear | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/gps-and-antenna-mount.stl" | relative_url }}) |
+| Antenna Mount Stubbie V2 | Alternative rear antenna mount, used instead of the GPS and antenna mount | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/antenna-mount-stubbie-v2.stl" | relative_url }}) |
+| Motor guard | Protects a motor bell, one per arm | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/motor-guard.stl" | relative_url }}) |
+| Capacitor mount | Holds the ESC's low-ESR capacitor between the plates | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/capacitor-mount.stl" | relative_url }}) |
+| Ant mount | Antenna mount, not shown in the 3D view yet | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/ant-mount.stl" | relative_url }}) |
