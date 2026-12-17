@@ -89,6 +89,7 @@ SpeedyBee is a 4S build on a TBS Source One V5 frame, with EMAX ECO 2306 motors,
 | Motors | EMAX ECO 2306 |
 | Camera | RunCam Phoenix 2 |
 | Video transmitter | SpeedyBee TX800 (analogue) |
+| Receiver | RadioMaster XR4 (ExpressLRS, CRSF) |
 | Props | HQProp R31 (5.1 × 3.1, tri-blade), front and rear |
 | GPS | GEPRC GEP-M10-DQ: u-blox M10 GPS, rear-mounted |
 | Batteries | 4S |
