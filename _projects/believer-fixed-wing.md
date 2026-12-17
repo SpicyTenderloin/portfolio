@@ -64,9 +64,9 @@ I replaced the original flight controller with a Pixhawk 6X running PX4 and desi
 
 ## Key decisions
 
-### Testing the propulsion, then going back to the original motors
+### Testing the propulsion
 
-Reviews at two model aero clubs flagged the original U5 KV400 motors as short on thrust, so I fitted higher-KV MN3110s and characterised them on a thrust stand. When one failed on the bench, I tested the U5 on the same stand with a larger propeller: it gave more thrust per amp at every point, so the U5s went back in. A custom 6S Li-ion pack also replaced the LiPo, fixing a tail-heavy balance without 350 g of nose ballast.
+I tested the motors on a dedicated thrust stand to characterise their thrust curve and current draw. I tried two different motors and several propeller sizes and pitches before finding a combination that gave enough thrust.
 
 <div class="gallery">
   <figure>
