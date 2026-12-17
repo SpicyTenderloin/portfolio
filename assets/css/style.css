@@ -555,6 +555,22 @@ a.lightbox-trigger {
   text-align: center;
 }
 
+.project-detail table {
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+}
+.project-detail th,
+.project-detail td {
+  padding: 0.45rem 1.25rem 0.45rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.project-detail th:last-child,
+.project-detail td:last-child {
+  padding-right: 0;
+}
+
 .assembly-viewer-wrapper { margin: 1.5rem 0; }
 .assembly-viewer {
   position: relative;
