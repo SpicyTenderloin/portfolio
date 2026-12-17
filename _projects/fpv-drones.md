@@ -13,11 +13,11 @@ skills:
 
 ## Project overview
 
-An ongoing personal hobby: building, repairing, and flying FPV drones, from tiny whoops to 5-inch freestyle quads. This page covers a few distinct facets of it rather than a single build, repair work, simulator practice, and an active 5" build, and keeps growing as new builds and repairs happen.
+Building, repairing and flying FPV drones is an ongoing hobby of mine, from tiny whoops up to 5-inch freestyle quads. My 5-inch builds have their own page, [5" FPV Quads]({{ "/projects/5-inch-fpv-quads/" | relative_url }}); the SpeedyBee build below will move there too. This page covers the rest: repairs, simulator practice and flying.
 
 ## Tiny Whoops
 
-Tiny whoops take a lot of crash damage for their size, and motors are usually the first thing to go, so replacing one is a routine repair rather than a rare one. Inspecting and reflowing the solder joints under magnification makes the difference between a clean, reliable repair and one that fails again mid-flight.
+Tiny whoops crash a lot, and motors are usually the first thing to go, so replacing them and checking the joints under magnification is routine.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/fpv-drones/tiny-whoop-motor-soldering.jpg" | relative_url }}">
@@ -28,7 +28,7 @@ Tiny whoops take a lot of crash damage for their size, and motors are usually th
 
 ## Practicing in the simulator
 
-Acro mode has no self-levelling: the sticks command rotation rates directly, and the pilot is fully responsible for attitude, so building that muscle memory in a simulator first is far cheaper than doing it over real hardware. I use a Radiomaster transmitter bound directly to a laptop simulator to practice freestyle and racing lines before flying them for real.
+Acro mode has no self-levelling, so I build the muscle memory in a simulator with my own Radiomaster transmitter before flying freestyle and racing lines for real.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/fpv-drones/fpv-simulator-practice.png" | relative_url }}">
@@ -36,8 +36,6 @@ Acro mode has no self-levelling: the sticks command rotation rates directly, and
   </a>
   <figcaption>Practicing acro-mode flying in a simulator before taking it to real hardware</figcaption>
 </figure>
-
-That practice carries straight over to real flying: the same acro inputs, now with a real digital HD FPV feed and OSD (voltage, GPS lock, link strength) instead of a simulated one.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/fpv-drones/fpv-pov-flying.jpg" | relative_url }}">
@@ -65,8 +63,3 @@ That practice carries straight over to real flying: the same acro inputs, now wi
   </figure>
 </div>
 
-Build log and more photos coming soon.
-
-## Current status
-
-**In progress:** the SpeedyBee 5" build is wired and being finished off; tiny whoop repairs and simulator practice are ongoing, not one-off events.
