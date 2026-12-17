@@ -17,9 +17,9 @@ Believer is a long-range, V-tail, twin-motor UAV that I revived and lead through
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/believer-livery.jpg" | relative_url }}">
-    <img src="{{ "/assets/img/believer-fixed-wing/believer-livery.jpg" | relative_url }}" alt="Render of Believer in its QUTAS livery, flying over red outback country at sunset">
+    <img src="{{ "/assets/img/believer-fixed-wing/believer-livery.jpg" | relative_url }}" alt="Concept art of Believer in its QUTAS livery, flying over red outback country at sunset">
   </a>
-  <figcaption>Believer in its QUTAS livery</figcaption>
+  <figcaption>Concept art: Believer in its QUTAS livery</figcaption>
 </figure>
 
 ## The maiden flight
