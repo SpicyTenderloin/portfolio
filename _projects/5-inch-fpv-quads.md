@@ -38,7 +38,7 @@ Blueberry is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV mo
 | Motors | Xing2 2207, 1855 KV |
 | Video | DJI O4 Pro |
 | Receiver | RadioMaster XR4 (ExpressLRS, CRSF) |
-| Props | HQProp R38 on the rear motors, R31 on the front |
+| Props | HQProp R31 (5.1 × 3.1, tri-blade) on the front motors, R38 (5.1 × 3.8, tri-blade) on the rear |
 | Batteries | 6S, 1300 and 1480 mAh packs |
 | GPS | GEPRC GEP-M10-DQ: u-blox M10 GPS, rear-mounted on a 30° tilted mount |
 
@@ -89,7 +89,7 @@ SpeedyBee is a 4S build on a TBS Source One V5 frame, with EMAX ECO 2306 motors,
 | Motors | EMAX ECO 2306 |
 | Camera | RunCam Phoenix 2 |
 | Video transmitter | SpeedyBee TX800 (analogue) |
-| Props | HQProp R31 |
+| Props | HQProp R31 (5.1 × 3.1, tri-blade), front and rear |
 | GPS | GEPRC GEP-M10-DQ: u-blox M10 GPS, rear-mounted |
 | Batteries | 4S |
 
