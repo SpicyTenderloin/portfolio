@@ -87,12 +87,6 @@ Reviews at two model aero clubs flagged the original U5 KV400 motors as short on
 
 Nothing is glued in. I modelled every mount in Fusion and 3D printed it, including the avionics bay, GPS mast and an external antenna mount that keeps the telemetry antenna clear of the GPS. Any module can be moved or swapped by reprinting a part, ready for a companion computer and camera.
 
-<figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/avionics-bay-current.jpg" | relative_url }}">
-    <img src="{{ "/assets/img/believer-fixed-wing/avionics-bay-current.jpg" | relative_url }}" alt="The avionics bay inside the airframe, labelled: flight computer, long range modem, radio receiver and GPS">
-  </a>
-  <figcaption>The printed avionics bay, populated</figcaption>
-</figure>
 
 I designed these in Fusion. Each render links to its STL files.
 
