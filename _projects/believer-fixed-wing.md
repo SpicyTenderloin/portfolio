@@ -70,6 +70,12 @@ Reviews at two model aero clubs flagged the original U5 KV400 motors as short on
 
 <div class="gallery">
   <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}" alt="MN3110 motor and propeller on an RCbenchmark thrust stand clamped to a table edge, with the stand's control box and laptop behind">
+    </a>
+    <figcaption>The test jig: an RCbenchmark thrust stand clamped to a table</figcaption>
+  </figure>
+  <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-thrust-vs-esc.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-thrust-vs-esc.png" | relative_url }}" alt="Thrust stand plot of static thrust against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>
@@ -86,12 +92,6 @@ Reviews at two model aero clubs flagged the original U5 KV400 motors as short on
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-efficiency-vs-esc.png" | relative_url }}" alt="Thrust stand plot of thrust per watt against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>
     <figcaption>Thrust per watt against throttle: the 12x6 is slightly more efficient, peaking at low throttle</figcaption>
-  </figure>
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}" alt="MN3110 motor and propeller on an RCbenchmark thrust stand clamped to a table edge, with the stand's control box and laptop behind">
-    </a>
-    <figcaption>The test jig: an RCbenchmark thrust stand clamped to a table</figcaption>
   </figure>
 </div>
 
