@@ -357,15 +357,15 @@ footer.site-footer {
 .resume-logo-badge {
   flex-shrink: 0;
   box-sizing: border-box;
-  width: 168px;
-  height: 60px;
+  width: 200px;
+  height: 64px;
   border-radius: 8px;
   background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 6px 10px;
+  padding: 6px 8px;
 }
 
 .resume-logo {
@@ -381,8 +381,8 @@ footer.site-footer {
 
 @media (max-width: 480px) {
   .resume-logo-badge {
-    width: 120px;
-    height: 44px;
+    width: 140px;
+    height: 46px;
   }
 }
 
