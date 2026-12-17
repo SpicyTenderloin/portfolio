@@ -147,6 +147,25 @@ The flight logs showed the hand launch left little margin above stall, so I wrot
   <a class="download-all" href="{{ "/assets/files/believer-fixed-wing/launch-dolly-all.zip" | relative_url }}" download>Download all dolly parts (STL)</a>
 </div>
 
+### A livery in the QUTAS colours
+
+I designed a decal set in the society's navy and orange so Believer reads as a QUTAS aircraft at the field and in photos: wingtip roundels, a "QA BLV" side identification, tail flashes and CG marks. Each decal is sized from measurements of the airframe, with a 1:1 paper template to test-fit the tail flash before printing. The roundels and side identification are printed and applied, and the mockup sets out the rest of the set.
+
+<div class="gallery">
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/livery-applied.jpg" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/livery-applied.jpg" | relative_url }}" alt="Believer on a deck table with its orange and navy decals applied, sitting on the launch dolly">
+    </a>
+    <figcaption>The decals applied, with Believer on its launch dolly</figcaption>
+  </figure>
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/livery-mockup.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/livery-mockup.png" | relative_url }}" alt="Livery mockup showing top, underside and side views with every numbered decal position">
+    </a>
+    <figcaption>Livery mockup: where every decal goes</figcaption>
+  </figure>
+</div>
+
 ## Gallery
 
 <div class="gallery gallery-showcase">
