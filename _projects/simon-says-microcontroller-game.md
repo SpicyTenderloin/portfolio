@@ -26,6 +26,13 @@ There were no Arduino-style libraries, only the datasheet and the chip's registe
 
 I built it before AI code generation was really a thing, so every register setting, interrupt and state transition came from reading the datasheet and working it out by hand. That is where much of my feel for how microcontrollers behave comes from.
 
+<figure class="figure-narrow">
+  <a class="lightbox-trigger" href="{{ "/assets/img/simon-says-microcontroller-game/attiny1626-tca-register-map.webp" | relative_url }}">
+    <img src="{{ "/assets/img/simon-says-microcontroller-game/attiny1626-tca-register-map.webp" | relative_url }}" alt="A page of the ATtiny1626 datasheet: the register summary table for Timer/Counter A, a dense grid of register names, offsets and bit fields">
+  </a>
+  <figcaption>One of the datasheet's 522 pages, mapping the registers of just the timer that drives the buzzer (Microchip ATtiny1624/1626/1627 datasheet, p. 199)</figcaption>
+</figure>
+
 ## Key decisions
 
 ### Interrupts keep time, a state machine runs the game
