@@ -81,6 +81,11 @@ A custom 6S4P Li-ion pack replaced the LiPo, which also moved the balance point 
 
 I wrote a phased test plan for the first flight, from basic airworthiness through cruise, glide and stall checks to auto-tune and an autonomous mission. On 11 October 2026 Believer flew for 24 minutes 47 seconds at BNEMAC, across Manual, Acro, Stabilized, Position Hold and Mission modes, and landed without damage.
 
+<figure>
+  <video controls muted playsinline preload="metadata" src="{{ "/assets/video/believer-fixed-wing/maiden-flight-launch.mp4" | relative_url }}"></video>
+  <figcaption>The maiden flight launch</figcaption>
+</figure>
+
 From the onboard logs:
 
 - The autonomous mission flew its planned waypoints with no failsafe or rejection, holding altitude to 1.3 m RMS.
