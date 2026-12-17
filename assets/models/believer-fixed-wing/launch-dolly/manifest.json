@@ -1,47 +1,862 @@
 [
  {
-  "file": "wing-supports.stl",
-  "name": "Wing supports",
-  "color": "#cd7100"
- },
- {
   "file": "pvc-frame.stl",
   "name": "PVC frame",
-  "color": "#f6f6f3"
+  "color": "#f6f6f3",
+  "bodies": [
+   {
+    "component": "External6 1",
+    "body": "Body1",
+    "start": 0,
+    "count": 570
+   },
+   {
+    "component": "External6 2",
+    "body": "Body1",
+    "start": 570,
+    "count": 570
+   },
+   {
+    "component": "Forward Vertical Struts 1",
+    "body": "Body1",
+    "start": 1140,
+    "count": 596
+   },
+   {
+    "component": "Forward Vertical Struts 2",
+    "body": "Body1",
+    "start": 1736,
+    "count": 596
+   },
+   {
+    "component": "Front Cross Member 1",
+    "body": "Body1",
+    "start": 2332,
+    "count": 598
+   },
+   {
+    "component": "Lower Link 1",
+    "body": "Body1",
+    "start": 2930,
+    "count": 554
+   },
+   {
+    "component": "Lower Link 2",
+    "body": "Body1",
+    "start": 3484,
+    "count": 554
+   },
+   {
+    "component": "Rear Horizontal 1",
+    "body": "Body1",
+    "start": 4038,
+    "count": 598
+   },
+   {
+    "component": "Rear support Strut 1",
+    "body": "Body1",
+    "start": 4636,
+    "count": 636
+   }
+  ]
  },
  {
   "file": "printed-fittings.stl",
   "name": "Printed fittings",
-  "color": "#cd7100"
+  "color": "#cd7100",
+  "bodies": [
+   {
+    "component": "Axle End Cap Front 1",
+    "body": "Axle End Cap Front",
+    "start": 0,
+    "count": 1298
+   },
+   {
+    "component": "Axle End Cap Front 2",
+    "body": "Axle End Cap Front",
+    "start": 1298,
+    "count": 1298
+   },
+   {
+    "component": "Axle End Cap Rear 1",
+    "body": "Axle End Cap Rear",
+    "start": 2596,
+    "count": 1342
+   },
+   {
+    "component": "Axle End Cap Rear 2",
+    "body": "Axle End Cap Rear",
+    "start": 3938,
+    "count": 1342
+   },
+   {
+    "component": "Bearing Spacer 1",
+    "body": "Bearing Spacer",
+    "start": 5280,
+    "count": 1152
+   },
+   {
+    "component": "Bearing Spacer 2",
+    "body": "Bearing Spacer",
+    "start": 6432,
+    "count": 1152
+   },
+   {
+    "component": "Bearing Spacer 3",
+    "body": "Bearing Spacer",
+    "start": 7584,
+    "count": 1152
+   },
+   {
+    "component": "Bearing Spacer 4",
+    "body": "Bearing Spacer",
+    "start": 8736,
+    "count": 1152
+   },
+   {
+    "component": "Front Tee 1",
+    "body": "Front Half",
+    "start": 9888,
+    "count": 4604
+   },
+   {
+    "component": "Front Tee 1",
+    "body": "Rear half",
+    "start": 14492,
+    "count": 8000
+   },
+   {
+    "component": "Front Tee 2",
+    "body": "Front Half",
+    "start": 22492,
+    "count": 4604
+   },
+   {
+    "component": "Front Tee 2",
+    "body": "Rear half",
+    "start": 27096,
+    "count": 8000
+   },
+   {
+    "component": "Rear Rest Tee 1",
+    "body": "Body1",
+    "start": 35096,
+    "count": 4710
+   },
+   {
+    "component": "Rear Rest Tee 1",
+    "body": "Body2",
+    "start": 39806,
+    "count": 4710
+   },
+   {
+    "component": "Rear Tee 1",
+    "body": "Body1",
+    "start": 44516,
+    "count": 8000
+   },
+   {
+    "component": "Rear Tee 1",
+    "body": "Body2",
+    "start": 52516,
+    "count": 2436
+   },
+   {
+    "component": "Rear Tee 2",
+    "body": "Body1",
+    "start": 54952,
+    "count": 8000
+   },
+   {
+    "component": "Rear Tee 2",
+    "body": "Body2",
+    "start": 62952,
+    "count": 2436
+   },
+   {
+    "component": "Rear-Coupler 1",
+    "body": "Body1",
+    "start": 65388,
+    "count": 3928
+   },
+   {
+    "component": "Rear-Coupler 1",
+    "body": "Body2",
+    "start": 69316,
+    "count": 3824
+   },
+   {
+    "component": "Rear-Coupler 2",
+    "body": "Body1",
+    "start": 73140,
+    "count": 3928
+   },
+   {
+    "component": "Rear-Coupler 2",
+    "body": "Body2",
+    "start": 77068,
+    "count": 3824
+   }
+  ]
  },
  {
-  "file": "axles-and-bearings.stl",
-  "name": "Axles and bearings",
-  "color": "#a0a0a0"
- },
- {
-  "file": "axles-and-bearings-2.stl",
-  "name": "Axles and bearings",
-  "color": "#3a68a0"
- },
- {
-  "file": "wheels.stl",
-  "name": "Wheels",
-  "color": "#cd7100"
- },
- {
-  "file": "wheels-2.stl",
-  "name": "Wheels",
-  "color": "#282828"
+  "file": "wing-supports.stl",
+  "name": "Wing supports",
+  "color": "#cd7100",
+  "bodies": [
+   {
+    "component": "Wing Support 1",
+    "body": "Body1",
+    "start": 0,
+    "count": 2416
+   },
+   {
+    "component": "Wing Support 1",
+    "body": "Body5",
+    "start": 2416,
+    "count": 8000
+   },
+   {
+    "component": "Wing Support 2",
+    "body": "Body1",
+    "start": 10416,
+    "count": 2416
+   },
+   {
+    "component": "Wing Support 2",
+    "body": "Body5",
+    "start": 12832,
+    "count": 8000
+   }
+  ]
  },
  {
   "file": "tail-cradle.stl",
   "name": "Tail cradle",
-  "color": "#cd7100"
+  "color": "#cd7100",
+  "bodies": [
+   {
+    "component": "Rear Support 1",
+    "body": "Body1",
+    "start": 0,
+    "count": 3810
+   }
+  ]
+ },
+ {
+  "file": "wheel-rims.stl",
+  "name": "Wheel rims",
+  "color": "#cd7100",
+  "bodies": [
+   {
+    "component": "Rear Wheel 1",
+    "body": "Body1",
+    "start": 0,
+    "count": 2352
+   },
+   {
+    "component": "Rear Wheel 2",
+    "body": "Body1",
+    "start": 2352,
+    "count": 2352
+   },
+   {
+    "component": "Rear Wheel 3",
+    "body": "Body1",
+    "start": 4704,
+    "count": 2352
+   },
+   {
+    "component": "Rear Wheel 4",
+    "body": "Body1",
+    "start": 7056,
+    "count": 2352
+   }
+  ]
+ },
+ {
+  "file": "tyres.stl",
+  "name": "Tyres",
+  "color": "#3f3f3f",
+  "bodies": [
+   {
+    "component": "Rear Wheel 1",
+    "body": "Tyre",
+    "start": 0,
+    "count": 7920
+   },
+   {
+    "component": "Rear Wheel 2",
+    "body": "Tyre",
+    "start": 7920,
+    "count": 7920
+   },
+   {
+    "component": "Rear Wheel 3",
+    "body": "Tyre",
+    "start": 15840,
+    "count": 7920
+   },
+   {
+    "component": "Rear Wheel 4",
+    "body": "Tyre",
+    "start": 23760,
+    "count": 7920
+   }
+  ]
+ },
+ {
+  "file": "axles-and-bearings.stl",
+  "name": "Axles and bearings",
+  "color": "#a0a0a0",
+  "bodies": [
+   {
+    "component": "608 Bearing 1",
+    "body": "608 Bearing",
+    "start": 0,
+    "count": 2060
+   },
+   {
+    "component": "608 Bearing 2",
+    "body": "608 Bearing",
+    "start": 2060,
+    "count": 2060
+   },
+   {
+    "component": "608 Bearing 3",
+    "body": "608 Bearing",
+    "start": 4120,
+    "count": 2060
+   },
+   {
+    "component": "608 Bearing 4",
+    "body": "608 Bearing",
+    "start": 6180,
+    "count": 2060
+   },
+   {
+    "component": "608 Bearing 5",
+    "body": "608 Bearing",
+    "start": 8240,
+    "count": 2060
+   },
+   {
+    "component": "608 Bearing 6",
+    "body": "608 Bearing",
+    "start": 10300,
+    "count": 2060
+   },
+   {
+    "component": "608 Bearing 7",
+    "body": "608 Bearing",
+    "start": 12360,
+    "count": 2060
+   },
+   {
+    "component": "608 Bearing 8",
+    "body": "608 Bearing",
+    "start": 14420,
+    "count": 2060
+   },
+   {
+    "component": "Axle Rod Front 1",
+    "body": "Axle Rod Front",
+    "start": 16480,
+    "count": 1244
+   },
+   {
+    "component": "Axle Rod Rear 1",
+    "body": "Axle Rod Rear",
+    "start": 17724,
+    "count": 1148
+   },
+   {
+    "component": "M8 Nut 1",
+    "body": "M8 Nut",
+    "start": 18872,
+    "count": 336
+   },
+   {
+    "component": "M8 Nut 2",
+    "body": "M8 Nut",
+    "start": 19208,
+    "count": 336
+   },
+   {
+    "component": "M8 Nut 3",
+    "body": "M8 Nut",
+    "start": 19544,
+    "count": 336
+   },
+   {
+    "component": "M8 Nut 4",
+    "body": "M8 Nut",
+    "start": 19880,
+    "count": 336
+   },
+   {
+    "component": "M8 Nyloc Nut 1",
+    "body": "M8 Nyloc Nut",
+    "start": 20216,
+    "count": 870
+   },
+   {
+    "component": "M8 Nyloc Nut 2",
+    "body": "M8 Nyloc Nut",
+    "start": 21086,
+    "count": 870
+   },
+   {
+    "component": "M8 Nyloc Nut 3",
+    "body": "M8 Nyloc Nut",
+    "start": 21956,
+    "count": 870
+   },
+   {
+    "component": "M8 Nyloc Nut 4",
+    "body": "M8 Nyloc Nut",
+    "start": 22826,
+    "count": 870
+   },
+   {
+    "component": "M8 Washer 1",
+    "body": "M8 Washer",
+    "start": 23696,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 2",
+    "body": "M8 Washer",
+    "start": 24420,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 3",
+    "body": "M8 Washer",
+    "start": 25144,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 4",
+    "body": "M8 Washer",
+    "start": 25868,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 5",
+    "body": "M8 Washer",
+    "start": 26592,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 6",
+    "body": "M8 Washer",
+    "start": 27316,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 7",
+    "body": "M8 Washer",
+    "start": 28040,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 8",
+    "body": "M8 Washer",
+    "start": 28764,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 9",
+    "body": "M8 Washer",
+    "start": 29488,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 10",
+    "body": "M8 Washer",
+    "start": 30212,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 11",
+    "body": "M8 Washer",
+    "start": 30936,
+    "count": 724
+   },
+   {
+    "component": "M8 Washer 12",
+    "body": "M8 Washer",
+    "start": 31660,
+    "count": 724
+   }
+  ]
  },
  {
   "file": "bolts-and-nuts.stl",
   "name": "Bolts and nuts",
-  "color": "#a0a0a0"
+  "color": "#a0a0a0",
+  "bodies": [
+   {
+    "component": "M5 Hex Nut 1",
+    "body": "M5 Hex Nut",
+    "start": 0,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 2",
+    "body": "M5 Hex Nut",
+    "start": 336,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 3",
+    "body": "M5 Hex Nut",
+    "start": 672,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 4",
+    "body": "M5 Hex Nut",
+    "start": 1008,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 5",
+    "body": "M5 Hex Nut",
+    "start": 1344,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 6",
+    "body": "M5 Hex Nut",
+    "start": 1680,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 7",
+    "body": "M5 Hex Nut",
+    "start": 2016,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 8",
+    "body": "M5 Hex Nut",
+    "start": 2352,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 9",
+    "body": "M5 Hex Nut",
+    "start": 2688,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 10",
+    "body": "M5 Hex Nut",
+    "start": 3024,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 11",
+    "body": "M5 Hex Nut",
+    "start": 3360,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 12",
+    "body": "M5 Hex Nut",
+    "start": 3696,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 13",
+    "body": "M5 Hex Nut",
+    "start": 4032,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 14",
+    "body": "M5 Hex Nut",
+    "start": 4368,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 15",
+    "body": "M5 Hex Nut",
+    "start": 4704,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 16",
+    "body": "M5 Hex Nut",
+    "start": 5040,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 17",
+    "body": "M5 Hex Nut",
+    "start": 5376,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 18",
+    "body": "M5 Hex Nut",
+    "start": 5712,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 19",
+    "body": "M5 Hex Nut",
+    "start": 6048,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 20",
+    "body": "M5 Hex Nut",
+    "start": 6384,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 21",
+    "body": "M5 Hex Nut",
+    "start": 6720,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 22",
+    "body": "M5 Hex Nut",
+    "start": 7056,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 23",
+    "body": "M5 Hex Nut",
+    "start": 7392,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 24",
+    "body": "M5 Hex Nut",
+    "start": 7728,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 25",
+    "body": "M5 Hex Nut",
+    "start": 8064,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 26",
+    "body": "M5 Hex Nut",
+    "start": 8400,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 27",
+    "body": "M5 Hex Nut",
+    "start": 8736,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 28",
+    "body": "M5 Hex Nut",
+    "start": 9072,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 29",
+    "body": "M5 Hex Nut",
+    "start": 9408,
+    "count": 336
+   },
+   {
+    "component": "M5 Hex Nut 30",
+    "body": "M5 Hex Nut",
+    "start": 9744,
+    "count": 336
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 1",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 10080,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 2",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 10640,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 3",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 11200,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 4",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 11760,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 5",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 12320,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 6",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 12880,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 7",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 13440,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 8",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 14000,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 9",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 14560,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 10",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 15120,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 11",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 15680,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 12",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 16240,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 13",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 16800,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 14",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 17360,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 15",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 17920,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 16",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 18480,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 17",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 19040,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 18",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 19600,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 19",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 20160,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 20",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 20720,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 21",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 21280,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 22",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 21840,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 23",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 22400,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 24",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 22960,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 25",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 23520,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 26",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 24080,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 27",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 24640,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 28",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 25200,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 29",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 25760,
+    "count": 560
+   },
+   {
+    "component": "M5 x 20 Hex Bolt 30",
+    "body": "M5 x 20 Hex Bolt",
+    "start": 26320,
+    "count": 560
+   }
+  ]
  }
 ]

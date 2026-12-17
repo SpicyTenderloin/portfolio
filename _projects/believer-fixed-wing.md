@@ -155,7 +155,7 @@ The flight logs showed the hand launch left little margin above stall, so I wrot
 
 <figure>
   <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/launch-dolly/" | relative_url }}" data-title="Launch dolly" data-ground>
-    <img src="{{ "/assets/img/believer-fixed-wing/launch-dolly-render.png" | relative_url }}" alt="Render of the PVC launch dolly">
+    <img src="{{ "/assets/img/believer-fixed-wing/launch-dolly-render-v2.png" | relative_url }}" alt="Render of the PVC launch dolly">
   </a>
   <figcaption>The launch dolly, modelled in Fusion (click to rotate it in 3D)</figcaption>
 </figure>
@@ -219,4 +219,4 @@ I designed a decal set in the society's navy and orange so Believer reads as a Q
   </figure>
 </div>
 
-<script type="module" src="{{ "/assets/js/model-modal.js" | relative_url }}?v=4"></script>
+<script type="module" src="{{ "/assets/js/model-modal.js" | relative_url }}?v=5"></script>

@@ -915,3 +915,10 @@ a[data-model]::after {
 }
 
 .model-bodies label { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+.model-bodies { max-height: calc(100% - 1.5rem); overflow-y: auto; }
+.model-tree, .model-tree ul { list-style: none; margin: 0; padding: 0; }
+.model-tree ul { padding-left: 1.1rem; }
+.model-row { display: flex; align-items: center; gap: 0.15rem; padding: 0.08rem 0; }
+.model-expand, .model-expand-spacer { width: 1.1rem; flex: none; }
+.model-expand { border: 0; background: none; padding: 0; cursor: pointer; color: #555; font-size: 0.8rem; }
+.model-swatch { width: 0.7rem; height: 0.7rem; border-radius: 2px; border: 1px solid rgba(0, 0, 0, 0.25); flex: none; }
