@@ -48,8 +48,8 @@ I designed these mounts for Blueberry in Fusion. The frame is the open-source TB
 
 | Part | What it does | STL |
 |---|---|---|
-| GPS and antenna mount | Holds the GPS and both DJI O4 Pro antennas at the rear | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/gps-and-antenna-mount.stl" | relative_url }}) |
+| GPS and antenna mount | Clamps onto the rear standoffs between the plates, holding the GPS low at the back and both DJI O4 Pro antennas angled up and back | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/gps-and-antenna-mount.stl" | relative_url }}) |
 | Antenna Mount Stubbie V2 | Alternative rear antenna mount, used instead of the GPS and antenna mount | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/antenna-mount-stubbie-v2.stl" | relative_url }}) |
 | Motor guard | Protects a motor bell, one per arm | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/motor-guard.stl" | relative_url }}) |
 | Capacitor mount | Holds the ESC's low-ESR capacitor between the plates | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/capacitor-mount.stl" | relative_url }}) |
-| Ant mount | Antenna mount, not shown in the 3D view yet | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/ant-mount.stl" | relative_url }}) |
+| XR4 antenna mount | Holds the RadioMaster XR4's two receiver antennas out to the sides, under the bottom plate | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/ant-mount.stl" | relative_url }}) |
