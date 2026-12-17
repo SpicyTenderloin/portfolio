@@ -13,7 +13,7 @@ skills:
 
 ## Project overview
 
-Building, repairing and flying FPV drones is an ongoing hobby of mine, from tiny whoops up to 5-inch freestyle quads. My 5-inch builds have their own page, [5" FPV Quads]({{ "/projects/5-inch-fpv-quads/" | relative_url }}); the SpeedyBee build below will move there too. This page covers the rest: repairs, simulator practice and flying.
+Building, repairing and flying FPV drones is an ongoing hobby of mine, from tiny whoops up to 5-inch freestyle quads. My 5-inch builds have their own page, [5" FPV Quads]({{ "/projects/5-inch-fpv-quads/" | relative_url }}); that includes the SpeedyBee build. This page covers the rest: repairs, simulator practice and flying.
 
 ## Tiny Whoops
 
@@ -44,22 +44,4 @@ Acro mode has no self-levelling, so I build the muscle memory in a simulator wit
   <figcaption>The real thing: digital HD FPV feed and OSD, flying for real after practicing in the simulator</figcaption>
 </figure>
 
-## SpeedyBee 5" Drone
-
-5-inch FPV quadcopter build using a SpeedyBee F405 V4 flight controller stack, working from the board's own pinout reference to wire up the LED, VTX, and receiver connections correctly.
-
-<div class="gallery">
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/fpv-drones/f405-v4-pinout.png" | relative_url }}">
-      <img src="{{ "/assets/img/fpv-drones/f405-v4-pinout.png" | relative_url }}" alt="SpeedyBee F405 V4 flight controller pinout diagram, labelling the Betaflight LED, analog and DJI VTX, and SBUS pads">
-    </a>
-    <figcaption>The F405 V4's pinout, used as the wiring reference for this build</figcaption>
-  </figure>
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/fpv-drones/Soldering.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/fpv-drones/Soldering.jpg" | relative_url }}" alt="Soldering work on the SpeedyBee build">
-    </a>
-    <figcaption>Soldering work on the SpeedyBee build</figcaption>
-  </figure>
-</div>
 

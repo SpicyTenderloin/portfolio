@@ -1,18 +1,44 @@
-// Interactive GLB assembly viewer: orbit, plus a legend that shows/hides each part
-// and highlights it on hover. Parts whose name starts with "Frame" or matches
-// FRAME_PARTS are drawn muted, so the user's own designs stand out. Parts named
-// "(alternative)" start hidden, for mounts that swap with another one. The include's
-// data-exclusive lists groups of parts (names joined by "|", groups by ";") that
-// never show together: showing one hides the rest of its group.
-const FRAME_PARTS = /^(Frame|Battery pad)/;
+// Interactive GLB assembly viewer with a part legend.
+//
+// The GLB holds one group node per component, named "<category>~<label>", with one child mesh
+// per body named "<category>~<label>~<subgroup>~<body>" (GLTFLoader turns spaces into "_";
+// the subgroup may be empty). Each body's category sets its colour (CATEGORIES below), and the
+// legend shows a key for the categories in use. The legend is a tree: component, then
+// subgroup, then body. Every entry has a button that shows or hides everything under it, and
+// entries with more than one body get an arrow that expands the level below.
+// A body name may end "~<frame body>": it stands in for that frame body (a frame screw moved
+// out and lengthened by the printed part it passes through), which hides while it shows.
+// Visibility is kept as a wanted flag per mesh, so the swap never fights the user's toggles.
+// A component label ending "(alternative)" starts hidden. The include's data-exclusive lists
+// groups of components (labels joined by "|", groups by ";") that never show together:
+// showing one hides the rest of its group.
+const CATEGORIES = {
+  mine: { name: "My designs", color: 0x2f7fe0, metalness: 0.05, roughness: 0.6 },
+  online: { name: "Prints from online", color: 0xf08a24, metalness: 0.05, roughness: 0.6 },
+  frame: { name: "Frame (open source)", color: 0x2a2c30, metalness: 0.25, roughness: 0.45 },
+  pad: { name: "Battery pad", color: 0x4a4c50, metalness: 0, roughness: 0.9 },
+  screws: { name: "Screws", color: 0xc8ccd2, metalness: 0.85, roughness: 0.3 },
+};
+const ORDER = ["mine", "online", "frame", "pad", "screws"];
+const clean = (s) => (s || "").replace(/_/g, " ").trim();
+const plain = (label) => label.replace(/ \(alternative\)$/, "");
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function meshesOf(node) {
+  return node.mesh ? [node.mesh] : node.children.flatMap(meshesOf);
+}
 
 async function initViewer(container) {
   if (container.dataset.ready) return;
   container.dataset.ready = "1";
   const legend = container.querySelector(".assembly-legend");
-  const status = document.createElement("p");
-  status.className = "step-viewer-status";
-  status.textContent = "Loading 3D model...";
+  const status = el("p", "step-viewer-status", "Loading 3D model...");
   container.appendChild(status);
 
   try {
@@ -41,22 +67,41 @@ async function initViewer(container) {
 
     const model = gltf.scene;
     scene.add(model);
-    const parts = [];
+
+    // Build the tree: components -> optional subgroups -> bodies.
+    const components = [];
+    const byName = new Map();
+    const usedCats = new Set();
     model.traverse((o) => {
       if (!o.isMesh) return;
-      const name = (o.name || o.parent.name).replace(/_/g, " ");
-      const base = o.geometry.attributes.color ? null : o.material.color;
-      const mat = new THREE.MeshStandardMaterial({
-        vertexColors: !!o.geometry.attributes.color,
-        color: base || 0xffffff,
-        metalness: FRAME_PARTS.test(name) ? 0.3 : 0.05,
-        roughness: FRAME_PARTS.test(name) ? 0.5 : 0.65,
-      });
-      o.material = mat;
+      const groupName = o.parent && o.parent !== model ? o.parent.name : o.name;
+      const [gcat, glabel] = groupName.split("~");
+      const [bcat, , sub, body, replaces] = o.name.split("~");
+      o.userData.wanted = true;
+      if (replaces) o.userData.replaces = clean(replaces);
+      const compCat = CATEGORIES[gcat] ? gcat : "mine";
+      const cat = CATEGORIES[bcat] ? bcat : compCat;
+      usedCats.add(cat);
+      let comp = byName.get(groupName);
+      if (!comp) {
+        comp = { name: clean(glabel || groupName), cat: compCat, children: [] };
+        byName.set(groupName, comp);
+        components.push(comp);
+      }
+      let parent = comp;
+      if (clean(sub)) {
+        parent = comp.children.find((c) => !c.mesh && c.name === clean(sub));
+        if (!parent) {
+          parent = { name: clean(sub), cat, children: [] };
+          comp.children.push(parent);
+        }
+      }
+      const c = CATEGORIES[cat];
+      o.material = new THREE.MeshStandardMaterial({ color: c.color, metalness: c.metalness, roughness: c.roughness });
       // Flat shading from the exact STL triangles, so sharp edges stay sharp.
       o.geometry = o.geometry.toNonIndexed();
       o.geometry.computeVertexNormals();
-      parts.push({ name, mesh: o, mine: !FRAME_PARTS.test(name) });
+      parent.children.push({ name: clean(body) || comp.name, cat, mesh: o });
     });
 
     const box = new THREE.Box3().setFromObject(model);
@@ -68,43 +113,108 @@ async function initViewer(container) {
     controls.enableDamping = true;
     controls.update();
 
+    // Resolve stand-ins to the frame bodies they replace, by body name.
+    const allBodies = [];
+    const collect = (n) => (n.mesh ? allBodies.push(n) : n.children.forEach(collect));
+    components.forEach(collect);
+    const standIns = allBodies
+      .filter((b) => b.mesh.userData.replaces)
+      .map((b) => ({ mesh: b.mesh, target: allBodies.find((t) => t.name === b.mesh.userData.replaces && t !== b) }))
+      .filter((r) => r.target);
+    function apply() {
+      allBodies.forEach((b) => (b.mesh.visible = b.mesh.userData.wanted));
+      standIns.forEach((r) => {
+        if (r.mesh.userData.wanted) r.target.mesh.visible = false;
+      });
+    }
+
     const groups = (container.dataset.exclusive || "").split(";").filter(Boolean).map((g) => g.split("|"));
-    const label = (n) => n.replace(/ \(alternative\)$/, "");
-    const setVisible = (p, on) => {
-      p.mesh.visible = on;
-      p.btn.setAttribute("aria-pressed", String(on));
+    const buttons = []; // [node, button]
+
+    function refreshAll() {
+      for (const [node, btn] of buttons) {
+        const meshes = meshesOf(node);
+        const shown = meshes.filter((m) => m.userData.wanted).length;
+        btn.setAttribute("aria-pressed", String(shown > 0));
+        btn.classList.toggle("assembly-partial", shown > 0 && shown < meshes.length);
+      }
+    }
+    function hideRivals(comp) {
+      const group = groups.find((g) => g.includes(plain(comp.name)));
+      if (!group) return;
+      components
+        .filter((q) => q !== comp && group.includes(plain(q.name)))
+        .forEach((q) => meshesOf(q).forEach((m) => (m.userData.wanted = false)));
+    }
+    const highlight = (meshes, on) => meshes.forEach((m) => m.material.emissive.setHex(on ? 0x333333 : 0x000000));
+    const swatchFor = (cat) => {
+      const sw = el("span", "assembly-swatch");
+      sw.style.background = `#${new THREE.Color(CATEGORIES[cat].color).getHexString()}`;
+      return sw;
     };
 
-    // Legend: user's parts first, frame last. Click toggles, hover highlights.
-    parts.sort((a, b) => Number(b.mine) - Number(a.mine));
-    for (const p of parts) {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
+    function render(node, comp, depth) {
+      const li = el("li");
+      const row = el("div", "assembly-row");
+      const btn = el("button", "assembly-toggle");
       btn.type = "button";
-      const swatch = document.createElement("span");
-      swatch.className = "assembly-swatch";
-      const c = p.mesh.geometry.attributes.color;
-      swatch.style.background = c
-        ? `rgb(${[0, 1, 2].map((i) => Math.round(Math.pow(c.array[i] / (c.normalized ? 255 : 1), 1 / 2.2) * 255)).join(",")})`
-        : `#${p.mesh.material.color.getHexString()}`;
-      btn.append(swatch, document.createTextNode(label(p.name)));
-      p.btn = btn;
       btn.title = "Click to show or hide";
-      if (/\(alternative\)/.test(p.name)) p.mesh.visible = false;
-      btn.setAttribute("aria-pressed", String(p.mesh.visible));
+      btn.append(swatchFor(node.cat), document.createTextNode(depth === 0 ? plain(node.name) : node.name));
+      const meshes = meshesOf(node);
       btn.addEventListener("click", () => {
-        const on = !p.mesh.visible;
-        setVisible(p, on);
-        if (!on) return;
-        const group = groups.find((g) => g.includes(label(p.name)));
-        if (group) parts.filter((q) => q !== p && group.includes(label(q.name))).forEach((q) => setVisible(q, false));
+        const on = !meshes.some((m) => m.userData.wanted);
+        meshes.forEach((m) => (m.userData.wanted = on));
+        if (on) hideRivals(comp);
+        apply();
+        refreshAll();
       });
-      btn.addEventListener("mouseenter", () => p.mesh.material.emissive.setHex(0x333333));
-      btn.addEventListener("mouseleave", () => p.mesh.material.emissive.setHex(0x000000));
-      if (!p.mine) li.className = "assembly-frame-part";
-      li.append(btn);
-      legend.append(li);
+      btn.addEventListener("mouseenter", () => highlight(meshes, true));
+      btn.addEventListener("mouseleave", () => highlight(meshes, false));
+      buttons.push([node, btn]);
+      row.append(btn);
+      li.append(row);
+
+      // A component whose only child is its one body needs no arrow.
+      const kids = node.children || [];
+      if (kids.length > 1 || (kids.length === 1 && !kids[0].mesh)) {
+        const arrow = el("button", "assembly-expand", "▸");
+        arrow.type = "button";
+        arrow.title = "Show the parts";
+        arrow.setAttribute("aria-expanded", "false");
+        const list = el("ul", "assembly-bodies");
+        list.hidden = true;
+        const sorted = [...kids].sort((a, b) =>
+          !a.mesh === !b.mesh ? a.name.localeCompare(b.name, undefined, { numeric: true }) : a.mesh ? 1 : -1);
+        sorted.forEach((k) => list.append(render(k, comp, depth + 1)));
+        arrow.addEventListener("click", () => {
+          list.hidden = !list.hidden;
+          arrow.setAttribute("aria-expanded", String(!list.hidden));
+          arrow.textContent = list.hidden ? "▸" : "▾";
+        });
+        row.prepend(arrow);
+        li.append(list);
+      } else {
+        row.prepend(el("span", "assembly-expand-spacer"));
+      }
+      return li;
     }
+
+    // Key for the colour categories in use.
+    const keyRow = el("li", "assembly-key");
+    ORDER.filter((c) => usedCats.has(c)).forEach((c) => {
+      const item = el("span", "assembly-key-item");
+      item.append(swatchFor(c), document.createTextNode(CATEGORIES[c].name));
+      keyRow.append(item);
+    });
+    legend.append(keyRow);
+
+    components.sort((a, b) => ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat));
+    for (const comp of components) {
+      if (/\(alternative\)$/.test(comp.name)) meshesOf(comp).forEach((m) => (m.userData.wanted = false));
+      legend.append(render(comp, comp, 0));
+    }
+    apply();
+    refreshAll();
 
     const resize = () => {
       const w = container.clientWidth, h = container.clientHeight;
