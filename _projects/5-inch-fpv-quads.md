@@ -11,11 +11,11 @@ skills:
 
 ## Project overview
 
-My 5-inch FPV quads, each with its own section below. This page is both the overview of each build and the home for its files: the STL files for mounts I've designed and the Betaflight `diff all` and `dump all` backups, so any quad can be rebuilt or restored from here.
+I keep each of my 5-inch FPV quads here: its parts list, the STL files for any mounts I've designed for it, and its Betaflight `diff all` and `dump all` backups, so I can rebuild or restore any of them from this page.
 
 ## Blueberry
 
-Blueberry is built on a TBS Source One V5 frame around a SpeedyBee F405 V4 stack, with DJI O4 Pro digital video, an ExpressLRS receiver and a GPS module with a built-in compass.
+Blueberry is a 6S build on a TBS Source One V5 frame, with a SpeedyBee F405 V4 stack and DJI O4 Pro video.
 
 | Subsystem | Hardware |
 |---|---|
@@ -31,4 +31,4 @@ Blueberry is built on a TBS Source One V5 frame around a SpeedyBee F405 V4 stack
 
 ### GPS and compass
 
-The GPS is a GEPRC GEP-M10-DQ: a u-blox M10 receiver on UART6 and a QMC5883L compass that shares the I²C1 bus with the flight controller's barometer. It sits at the rear of the quad on a 30° tilted mount with its arrow facing aft, and its leads run parallel to the battery power leads.
+The GPS is a GEPRC GEP-M10-DQ: a u-blox M10 receiver on UART6 and a QMC5883L compass that shares the I²C1 bus with the flight controller's barometer. It sits at the rear on a 30° tilted mount with its arrow facing aft, so the compass alignment in Betaflight has to account for both the tilt and the reversed heading. Its leads run parallel to the battery power leads.
