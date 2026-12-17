@@ -132,7 +132,6 @@
   <path class="wire" d="M685 590 V680 H750 V720"/>
   <path class="wire" d="M720 590 V655 H950 V720"/>
   <path class="wire" d="M755 590 V630 H1150 V720"/>
-  <text class="id" x="770" y="612">INT-02a to f: PWM actuator outputs</text>
 
   <!-- Servos -->
   <rect class="box" x="60" y="720" width="180" height="90" rx="6"/>
