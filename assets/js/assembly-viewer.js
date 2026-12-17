@@ -117,14 +117,21 @@ async function initViewer(container) {
     const allBodies = [];
     const collect = (n) => (n.mesh ? allBodies.push(n) : n.children.forEach(collect));
     components.forEach(collect);
-    const standIns = allBodies
-      .filter((b) => b.mesh.userData.replaces)
-      .map((b) => ({ mesh: b.mesh, target: allBodies.find((t) => t.name === b.mesh.userData.replaces && t !== b) }))
-      .filter((r) => r.target);
+    // A stand-in (a frame screw moved out and lengthened for a printed part) only shows while
+    // that part does; then it takes the frame screw's place. Otherwise the frame screw shows.
+    const standIns = components.flatMap((comp) => {
+      const parts = meshesOf(comp).filter((m) => !m.userData.replaces);
+      return meshesOf(comp)
+        .filter((m) => m.userData.replaces)
+        .map((m) => ({ mesh: m, parts, target: allBodies.find((t) => t.name === m.userData.replaces && t.mesh !== m) }))
+        .filter((r) => r.target);
+    });
     function apply() {
       allBodies.forEach((b) => (b.mesh.visible = b.mesh.userData.wanted));
       standIns.forEach((r) => {
-        if (r.mesh.userData.wanted) r.target.mesh.visible = false;
+        const active = r.mesh.userData.wanted && r.parts.some((m) => m.userData.wanted);
+        r.mesh.visible = active;
+        if (active) r.target.mesh.visible = false;
       });
     }
 

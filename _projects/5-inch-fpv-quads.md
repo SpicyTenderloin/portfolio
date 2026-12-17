@@ -77,6 +77,7 @@ SpeedyBee is a 4S build with a RunCam Phoenix 2 and SpeedyBee TX800 analogue sys
 | Flight controller and ESC | SpeedyBee F405 V4 stack |
 | Gyro and accelerometer | ICM42688P, on SPI |
 | Barometer | DPS310, on the flight controller's I²C1 bus |
+| Motors | EMAX ECO 2306 |
 | Camera | RunCam Phoenix 2 |
 | Video transmitter | SpeedyBee TX800 (analogue) |
 | Props | HQProp R31 |
