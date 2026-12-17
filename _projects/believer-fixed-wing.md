@@ -32,8 +32,19 @@ I replaced the original flight controller with a Holybro Pixhawk 6X running PX4 
   <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/believer-avionics-diagram.svg" | relative_url }}">
     <img src="{{ "/assets/img/believer-fixed-wing/believer-avionics-diagram.svg" | relative_url }}" alt="Believer avionics block diagram: the Pixhawk 6X at the centre, wired to the DBR4 receiver, RFD900x modem, ZED-F9P and M8N GPS, MS4525DO airspeed sensor, servos and ESCs, powered from a 6S Li-ion pack through the PM03D and a dedicated servo UBEC">
   </a>
-  <figcaption>Believer's avionics architecture</figcaption>
+  <figcaption>Interface block diagram, with IDs from Believer's interface control document</figcaption>
 </figure>
+
+| ID | Interface | Type | Between | Detail |
+|---|---|---|---|---|
+| INT-01 | Power distribution | Power, I2C | 6S Li-ion, PM03D, UBEC | FC power and INA228 battery data; 5 V servo rail from a dedicated UBEC; 6S to the ESCs |
+| INT-02a to f | Actuator outputs | PWM | FC MAIN 1 to 6 | V-tail servos, aileron servos and motor ESCs, one output each |
+| INT-03 | RC control link | Serial | FC TELEM1, DBR4 | 460800 8N1, RC plus MAVLink |
+| INT-04 | Telemetry link | Serial, 900 MHz RF | FC TELEM2, RFD900x, ground station | 57600 8N1, MAVLink to QGroundControl |
+| INT-05 | GPS instance 1 | Serial | FC GPS2 port, ZED-F9P | u-blox, RTK capable |
+| INT-06 | GPS instance 2 | Serial | FC GPS1 port, NEO-M8N | u-blox, blended with GPS 1 |
+| INT-07 | Airspeed sensor | I2C | FC, MS4525DO | JST-GH 4-pin, address 0x28 |
+| INT-08 | RC transmitter link | ExpressLRS RF | GX12, DBR4 | 2.4 GHz + 900 MHz, 100 Hz |
 
 ## Mounts designed in CAD
 
