@@ -1,5 +1,5 @@
 <div class="assembly-viewer-wrapper">
-  <div class="assembly-viewer" data-glb-src="{{ include.src | relative_url }}" style="height: {{ include.height | default: "480px" }};">
+  <div class="assembly-viewer" data-glb-src="{{ include.src | relative_url }}" data-exclusive="{{ include.exclusive }}" style="height: {{ include.height | default: "480px" }};">
     <ul class="assembly-legend" aria-label="Parts"></ul>
   </div>
   {% if include.caption %}<p class="step-viewer-caption">{{ include.caption }}</p>{% endif %}

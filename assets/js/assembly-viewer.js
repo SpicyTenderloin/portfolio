@@ -1,7 +1,9 @@
 // Interactive GLB assembly viewer: orbit, plus a legend that shows/hides each part
 // and highlights it on hover. Parts whose name starts with "Frame" or matches
 // FRAME_PARTS are drawn muted, so the user's own designs stand out. Parts named
-// "(alternative)" start hidden, for mounts that swap with another one.
+// "(alternative)" start hidden, for mounts that swap with another one. The include's
+// data-exclusive lists groups of parts (names joined by "|", groups by ";") that
+// never show together: showing one hides the rest of its group.
 const FRAME_PARTS = /^(Frame|Battery pad)/;
 
 async function initViewer(container) {
@@ -66,6 +68,13 @@ async function initViewer(container) {
     controls.enableDamping = true;
     controls.update();
 
+    const groups = (container.dataset.exclusive || "").split(";").filter(Boolean).map((g) => g.split("|"));
+    const label = (n) => n.replace(/ \(alternative\)$/, "");
+    const setVisible = (p, on) => {
+      p.mesh.visible = on;
+      p.btn.setAttribute("aria-pressed", String(on));
+    };
+
     // Legend: user's parts first, frame last. Click toggles, hover highlights.
     parts.sort((a, b) => Number(b.mine) - Number(a.mine));
     for (const p of parts) {
@@ -78,13 +87,17 @@ async function initViewer(container) {
       swatch.style.background = c
         ? `rgb(${[0, 1, 2].map((i) => Math.round(Math.pow(c.array[i] / (c.normalized ? 255 : 1), 1 / 2.2) * 255)).join(",")})`
         : `#${p.mesh.material.color.getHexString()}`;
-      btn.append(swatch, document.createTextNode(p.name));
+      btn.append(swatch, document.createTextNode(label(p.name)));
+      p.btn = btn;
       btn.title = "Click to show or hide";
       if (/\(alternative\)/.test(p.name)) p.mesh.visible = false;
       btn.setAttribute("aria-pressed", String(p.mesh.visible));
       btn.addEventListener("click", () => {
-        p.mesh.visible = !p.mesh.visible;
-        btn.setAttribute("aria-pressed", String(p.mesh.visible));
+        const on = !p.mesh.visible;
+        setVisible(p, on);
+        if (!on) return;
+        const group = groups.find((g) => g.includes(label(p.name)));
+        if (group) parts.filter((q) => q !== p && group.includes(label(q.name))).forEach((q) => setVisible(q, false));
       });
       btn.addEventListener("mouseenter", () => p.mesh.material.emissive.setHex(0x333333));
       btn.addEventListener("mouseleave", () => p.mesh.material.emissive.setHex(0x000000));
