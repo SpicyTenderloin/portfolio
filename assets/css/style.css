@@ -8,6 +8,11 @@
   --max-width: 880px;
 }
 
+/* Home page: wider so the bio beside the photo isn't a long narrow column */
+body:has(.about) {
+  --max-width: 1120px;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -267,7 +272,6 @@ footer.site-footer {
 .about-text {
   flex: 1;
   min-width: 0;
-  max-width: 640px;
 }
 
 .headshot {
