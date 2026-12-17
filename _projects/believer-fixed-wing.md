@@ -3,7 +3,7 @@ title: Believer Fixed Wing Drone
 description: Long-range fixed-wing UAV I revived and lead through QUT Aerospace Society, from avionics integration to a successful maiden flight.
 category: club
 status: "In progress"
-thumbnail: /assets/img/believer-fixed-wing/Believer.jpg
+thumbnail: /assets/img/believer-fixed-wing/believer-livery.jpg
 skills:
   - PX4
   - UAV Systems
@@ -24,10 +24,10 @@ Believer is a long-range, V-tail, twin-motor UAV that I revived and lead through
 </dl>
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/Believer.jpg" | relative_url }}">
-    <img src="{{ "/assets/img/believer-fixed-wing/Believer.jpg" | relative_url }}" alt="The Believer fixed-wing drone with ground control laptop and transmitter">
+  <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/believer-livery.jpg" | relative_url }}">
+    <img src="{{ "/assets/img/believer-fixed-wing/believer-livery.jpg" | relative_url }}" alt="Render of Believer in its QUTAS livery, flying over red outback country at sunset">
   </a>
-  <figcaption>Believer with its ground control laptop and transmitter</figcaption>
+  <figcaption>Believer in its QUTAS livery</figcaption>
 </figure>
 
 ## The maiden flight
@@ -158,6 +158,12 @@ The flight logs showed the hand launch left little margin above stall, so I wrot
 ## Gallery
 
 <div class="gallery">
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/Believer.jpg" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/Believer.jpg" | relative_url }}" alt="The Believer fixed-wing drone with ground control laptop and transmitter">
+    </a>
+    <figcaption>Believer with its ground control laptop and transmitter</figcaption>
+  </figure>
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/avionics-bay-initial-design.jpg" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/avionics-bay-initial-design.jpg" | relative_url }}" alt="The early avionics suite on a Matek flight controller, with the RFD900 modem and GPS on a flat bracket">
