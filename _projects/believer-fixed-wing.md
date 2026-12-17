@@ -35,17 +35,6 @@ I replaced the original flight controller with a Holybro Pixhawk 6X running PX4 
   <figcaption>Interface block diagram, with IDs from Believer's interface control document</figcaption>
 </figure>
 
-| ID | Interface | Type | Between | Detail |
-|---|---|---|---|---|
-| INT-01 | Power distribution | Power, I2C | 6S Li-ion, PM03D, UBEC | FC power and INA228 battery data; 5 V servo rail from a dedicated UBEC; 6S to the ESCs |
-| INT-02a to f | Actuator outputs | PWM | FC MAIN 1 to 6 | V-tail servos, aileron servos and motor ESCs, one output each |
-| INT-03 | RC control link | Serial | FC TELEM1, DBR4 | 460800 8N1, RC plus MAVLink |
-| INT-04 | Telemetry link | Serial, 900 MHz RF | FC TELEM2, RFD900x, ground station | 57600 8N1, MAVLink to QGroundControl |
-| INT-05 | GPS instance 1 | Serial | FC GPS2 port, ZED-F9P | u-blox, RTK capable |
-| INT-06 | GPS instance 2 | Serial | FC GPS1 port, NEO-M8N | u-blox, blended with GPS 1 |
-| INT-07 | Airspeed sensor | I2C | FC, MS4525DO | JST-GH 4-pin, address 0x28 |
-| INT-08 | RC transmitter link | ExpressLRS RF | GX12, DBR4 | 2.4 GHz + 900 MHz, 100 Hz |
-
 ## Mounts designed in CAD
 
 Nothing in the aircraft is glued in. I modelled each mount in Fusion and 3D printed it, so any module can be moved or swapped by reprinting a part, which matters with a companion computer and camera still to come. That covers the avionics bay, the GPS mast and an external telemetry antenna mount that keeps the antenna clear of the GPS.
