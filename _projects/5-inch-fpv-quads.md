@@ -3,6 +3,7 @@ title: '5" FPV Quads'
 description: "My 5-inch FPV quadcopters: the build spec for each quad, the mounts I've designed for them, and their Betaflight configuration backups."
 category: personal
 status: "In progress"
+thumbnail: /assets/img/5-inch-fpv-quads/blueberry.jpg
 skills:
   - FPV
   - Drone Building
@@ -16,6 +17,13 @@ I keep each of my 5-inch FPV quads here: its parts list, the STL files for any m
 ## Blueberry
 
 Blueberry is a 6S build on a TBS Source One V5 frame, with a SpeedyBee F405 V4 stack and DJI O4 Pro video.
+
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}" alt="Blueberry, a 5-inch FPV quad on a carbon TBS Source One V5 frame with teal and grey props, an orange 6S battery strapped on top and the DJI O4 Pro camera at the front">
+  </a>
+  <figcaption>Blueberry with a 6S pack strapped on</figcaption>
+</figure>
 
 | Subsystem | Hardware |
 |---|---|
