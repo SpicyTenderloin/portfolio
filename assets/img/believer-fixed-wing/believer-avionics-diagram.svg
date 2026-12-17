@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <rect width="1100" height="760" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 795" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1100" height="795" fill="#ffffff"/>
   <style>
     .box { fill: #ffffff; stroke: #333; stroke-width: 1.5; }
     .ground { fill: #f2f2f2; stroke: #666; stroke-width: 1.5; stroke-dasharray: 6 4; }
     .t { font-size: 15px; font-weight: 600; fill: #1a1a1a; text-anchor: middle; }
+    .ts { font-size: 14px; font-weight: 600; fill: #1a1a1a; text-anchor: middle; }
     .s { font-size: 12px; fill: #444; text-anchor: middle; }
+    .m { font-size: 11px; font-weight: 600; fill: #1f3a5f; text-anchor: middle; letter-spacing: 0.5px; }
     .l { font-size: 12px; fill: #333; }
     .wire { stroke: #333; stroke-width: 1.6; fill: none; }
     .rf { stroke: #333; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
@@ -22,14 +24,14 @@
 
   <!-- Legend -->
   <g transform="translate(395,30)">
-    <line class="wire" x1="0" y1="8" x2="30" y2="8"/><text class="l" x="38" y="12">Wired data</text>
-    <line class="pwr" x1="150" y1="8" x2="180" y2="8"/><text class="l" x="188" y="12">Power</text>
+    <line class="wire" x1="0" y1="8" x2="30" y2="8"/><text class="l" x="38" y="12">Wired data / PWM</text>
+    <line class="pwr" x1="160" y1="8" x2="190" y2="8"/><text class="l" x="198" y="12">Power</text>
     <line class="rf" x1="0" y1="36" x2="30" y2="36"/><text class="l" x="38" y="40">Radio link</text>
-    <rect class="ground" x="150" y="28" width="30" height="16" rx="2"/><text class="l" x="188" y="40">Ground equipment</text>
+    <rect class="ground" x="160" y="28" width="30" height="16" rx="2"/><text class="l" x="198" y="40">Ground equipment</text>
   </g>
 
   <!-- Aircraft boundary -->
-  <rect x="20" y="140" width="1060" height="600" rx="10" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <rect x="20" y="140" width="1060" height="635" rx="10" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="8 5"/>
   <text class="l" x="36" y="162" font-weight="600" fill="#666">AIRCRAFT</text>
 
   <!-- Radio links -->
@@ -39,76 +41,102 @@
   <text class="l" x="908" y="132" text-anchor="end">MAVLink telemetry, 900 MHz</text>
 
   <!-- Receivers -->
-  <rect class="box" x="60" y="180" width="240" height="70" rx="6"/>
-  <text class="t" x="180" y="210">Radiomaster DBR4</text>
-  <text class="s" x="180" y="230">ELRS Gemini receiver</text>
-  <rect class="box" x="800" y="180" width="240" height="70" rx="6"/>
-  <text class="t" x="920" y="210">RFD900x</text>
-  <text class="s" x="920" y="230">Long-range telemetry modem</text>
+  <rect class="box" x="60" y="180" width="240" height="64" rx="6"/>
+  <text class="t" x="180" y="207">Radiomaster DBR4</text>
+  <text class="s" x="180" y="227">ELRS Gemini receiver</text>
+  <rect class="box" x="800" y="180" width="240" height="64" rx="6"/>
+  <text class="t" x="920" y="207">RFD900x</text>
+  <text class="s" x="920" y="227">Long-range telemetry modem</text>
 
   <!-- Flight controller -->
-  <rect x="430" y="290" width="240" height="190" rx="8" fill="#1f3a5f" stroke="#14273f" stroke-width="2"/>
-  <text x="550" y="375" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Holybro Pixhawk 6X</text>
-  <text x="550" y="398" font-size="13" fill="#d6e2f0" text-anchor="middle">PX4 flight controller</text>
+  <rect x="430" y="280" width="240" height="210" rx="8" fill="#1f3a5f" stroke="#14273f" stroke-width="2"/>
+  <text x="550" y="378" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Holybro Pixhawk 6X</text>
+  <text x="550" y="401" font-size="13" fill="#d6e2f0" text-anchor="middle">PX4 flight controller</text>
 
   <!-- Receiver wiring -->
-  <path class="wire" d="M300 215 H480 V290"/>
-  <text class="l" x="490" y="270">TELEM1</text>
-  <path class="wire" d="M800 215 H620 V290"/>
-  <text class="l" x="610" y="270" text-anchor="end">TELEM2</text>
+  <path class="wire" d="M300 212 H480 V280"/>
+  <text class="l" x="490" y="264">TELEM1</text>
+  <path class="wire" d="M800 212 H620 V280"/>
+  <text class="l" x="610" y="264" text-anchor="end">TELEM2</text>
 
   <!-- Sensors -->
-  <rect class="box" x="800" y="290" width="240" height="50" rx="6"/>
-  <text class="t" x="920" y="311">SparkFun ZED-F9P</text>
-  <text class="s" x="920" y="329">GPS 1, RTK capable</text>
-  <rect class="box" x="800" y="360" width="240" height="50" rx="6"/>
-  <text class="t" x="920" y="381">u-blox NEO-M8N</text>
-  <text class="s" x="920" y="399">GPS 2, secondary</text>
-  <rect class="box" x="800" y="430" width="240" height="50" rx="6"/>
-  <text class="t" x="920" y="451">MS4525DO</text>
-  <text class="s" x="920" y="469">Airspeed sensor</text>
-  <line class="wire" x1="670" y1="315" x2="800" y2="315"/><text class="l" x="735" y="308" text-anchor="middle">UART</text>
-  <line class="wire" x1="670" y1="385" x2="800" y2="385"/><text class="l" x="735" y="378" text-anchor="middle">UART</text>
-  <line class="wire" x1="670" y1="455" x2="800" y2="455"/><text class="l" x="735" y="448" text-anchor="middle">I2C</text>
+  <rect class="box" x="800" y="280" width="240" height="50" rx="6"/>
+  <text class="t" x="920" y="301">SparkFun ZED-F9P</text>
+  <text class="s" x="920" y="319">GPS 1, RTK capable</text>
+  <rect class="box" x="800" y="350" width="240" height="50" rx="6"/>
+  <text class="t" x="920" y="371">u-blox NEO-M8N</text>
+  <text class="s" x="920" y="389">GPS 2, secondary</text>
+  <rect class="box" x="800" y="420" width="240" height="50" rx="6"/>
+  <text class="t" x="920" y="441">MS4525DO</text>
+  <text class="s" x="920" y="459">Airspeed sensor</text>
+  <line class="wire" x1="670" y1="305" x2="800" y2="305"/><text class="l" x="735" y="298" text-anchor="middle">UART</text>
+  <line class="wire" x1="670" y1="375" x2="800" y2="375"/><text class="l" x="735" y="368" text-anchor="middle">UART</text>
+  <line class="wire" x1="670" y1="445" x2="800" y2="445"/><text class="l" x="735" y="438" text-anchor="middle">I2C</text>
 
   <!-- Power -->
-  <rect class="box" x="60" y="290" width="240" height="60" rx="6"/>
-  <text class="t" x="180" y="315">Custom 6S4P Li-ion</text>
-  <text class="s" x="180" y="335">24 cells, main battery</text>
-  <rect class="box" x="60" y="400" width="240" height="60" rx="6"/>
-  <text class="t" x="180" y="425">Holybro PM03D</text>
-  <text class="s" x="180" y="445">Power module and PDB</text>
-  <rect class="box" x="60" y="520" width="240" height="60" rx="6"/>
-  <text class="t" x="180" y="545">ZTW 10 A UBEC</text>
-  <text class="s" x="180" y="565">Dedicated servo supply</text>
-  <line class="pwr" x1="180" y1="350" x2="180" y2="400"/><text class="pl" x="190" y="380">6S</text>
-  <line class="pwr" x1="180" y1="460" x2="180" y2="520"/>
-  <path class="wire" d="M300 430 H430"/>
-  <text class="l" x="365" y="422" text-anchor="middle">Power + I2C</text>
-  <text class="l" x="365" y="446" text-anchor="middle">(INA228)</text>
+  <rect class="box" x="60" y="280" width="240" height="50" rx="6"/>
+  <text class="t" x="180" y="301">Custom 6S4P Li-ion</text>
+  <text class="s" x="180" y="319">24 cells, main battery</text>
+  <rect class="box" x="60" y="360" width="240" height="50" rx="6"/>
+  <text class="t" x="180" y="381">Holybro PM03D</text>
+  <text class="s" x="180" y="399">Power module and PDB</text>
+  <rect class="box" x="60" y="440" width="240" height="50" rx="6"/>
+  <text class="t" x="180" y="461">ZTW 10 A UBEC</text>
+  <text class="s" x="180" y="479">Servo rail supply</text>
+  <line class="pwr" x1="180" y1="330" x2="180" y2="360"/><text class="pl" x="190" y="350">6S</text>
+  <line class="pwr" x1="180" y1="410" x2="180" y2="440"/>
+  <path class="wire" d="M300 385 H430"/>
+  <text class="l" x="365" y="377" text-anchor="middle">FC power + I2C</text>
+  <text class="l" x="365" y="401" text-anchor="middle">(INA228)</text>
+  <path class="pwr" d="M300 465 H430"/>
+  <text class="pl" x="365" y="457" text-anchor="middle">5 V servo rail</text>
 
-  <!-- Actuators -->
-  <rect class="box" x="330" y="620" width="240" height="70" rx="6"/>
-  <text class="t" x="450" y="648">Servos</text>
-  <text class="s" x="450" y="668">2 V-tail, 2 aileron</text>
-  <rect class="box" x="630" y="620" width="220" height="70" rx="6"/>
-  <text class="t" x="740" y="648">2 x T-Motor AIR 40A</text>
-  <text class="s" x="740" y="668">ESCs</text>
-  <rect class="box" x="880" y="620" width="180" height="70" rx="6"/>
-  <text class="t" x="970" y="648">2 x T-Motor U5</text>
-  <text class="s" x="970" y="668">KV400 motors</text>
-  <line class="wire" x1="850" y1="655" x2="880" y2="655"/>
+  <!-- PWM outputs, one line per actuator -->
+  <path class="wire" d="M460 490 V530 H135 V610"/>
+  <path class="wire" d="M494 490 V550 H303 V610"/>
+  <path class="wire" d="M528 490 V570 H471 V610"/>
+  <path class="wire" d="M572 490 V570 H639 V610"/>
+  <path class="wire" d="M606 490 V550 H807 V610"/>
+  <path class="wire" d="M640 490 V530 H975 V610"/>
 
-  <!-- PWM -->
-  <path class="wire" d="M550 480 V590"/>
-  <path class="wire" d="M500 590 H740"/>
-  <path class="wire" d="M500 590 V620"/>
-  <path class="wire" d="M740 590 V620"/>
-  <text class="l" x="560" y="540">PWM, MAIN 1 to 6</text>
+  <!-- Servos -->
+  <rect class="box" x="60" y="610" width="150" height="70" rx="6"/>
+  <text class="m" x="135" y="630">MAIN 1</text>
+  <text class="ts" x="135" y="650">V-tail left</text>
+  <text class="s" x="135" y="668">Emax ES3054</text>
+  <rect class="box" x="228" y="610" width="150" height="70" rx="6"/>
+  <text class="m" x="303" y="630">MAIN 2</text>
+  <text class="ts" x="303" y="650">V-tail right</text>
+  <text class="s" x="303" y="668">Emax ES3054</text>
+  <rect class="box" x="396" y="610" width="150" height="70" rx="6"/>
+  <text class="m" x="471" y="630">MAIN 3</text>
+  <text class="ts" x="471" y="650">Left aileron</text>
+  <text class="s" x="471" y="668">Hitec HS-5125MG</text>
+  <rect class="box" x="564" y="610" width="150" height="70" rx="6"/>
+  <text class="m" x="639" y="630">MAIN 5</text>
+  <text class="ts" x="639" y="650">Right aileron</text>
+  <text class="s" x="639" y="668">Hitec HS-5125MG</text>
 
-  <!-- Servo rail and ESC power -->
-  <path class="pwr" d="M300 550 H400 V620"/>
-  <text class="pl" x="310" y="542">5 V servo rail</text>
-  <path class="pwr" d="M60 430 H40 V715 H740 V690"/>
-  <text class="pl" x="400" y="708" text-anchor="middle">Battery power to ESCs</text>
+  <!-- Motors -->
+  <rect class="box" x="732" y="610" width="150" height="50" rx="6"/>
+  <text class="m" x="807" y="628">MAIN 4</text>
+  <text class="ts" x="807" y="648">Left ESC</text>
+  <rect class="box" x="732" y="690" width="150" height="50" rx="6"/>
+  <text class="ts" x="807" y="711">Left motor</text>
+  <text class="s" x="807" y="729">T-Motor U5 KV400</text>
+  <line class="wire" x1="807" y1="660" x2="807" y2="690"/>
+  <rect class="box" x="900" y="610" width="150" height="50" rx="6"/>
+  <text class="m" x="975" y="628">MAIN 6</text>
+  <text class="ts" x="975" y="648">Right ESC</text>
+  <rect class="box" x="900" y="690" width="150" height="50" rx="6"/>
+  <text class="ts" x="975" y="711">Right motor</text>
+  <text class="s" x="975" y="729">T-Motor U5 KV400</text>
+  <line class="wire" x1="975" y1="660" x2="975" y2="690"/>
+  <text class="s" x="891" y="604">T-Motor AIR 40A ESCs</text>
+
+  <!-- Battery power to ESCs -->
+  <path class="pwr" d="M60 385 H40 V757 H1065 V635 H1050"/>
+  <path class="pwr" d="M891 757 V635 H882"/>
+  <circle cx="891" cy="757" r="3.5" fill="#c0651b"/>
+  <text class="pl" x="400" y="751" text-anchor="middle">Battery power to ESCs</text>
 </svg>
