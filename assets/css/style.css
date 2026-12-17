@@ -571,6 +571,19 @@ a.lightbox-trigger {
   padding-right: 0;
 }
 
+.download-all {
+  display: inline-block;
+  margin: 0.25rem 0 1.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.download-all:hover { border-color: var(--text-dim); }
+
 .quad-tabs {
   display: flex;
   gap: 0.25rem;
