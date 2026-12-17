@@ -244,7 +244,7 @@ footer.site-footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  text-align: left;
   gap: 1.75rem;
 }
 
@@ -255,7 +255,7 @@ footer.site-footer {
 .about-text {
   flex: 1;
   min-width: 0;
-  max-width: 640px;
+  align-self: stretch;
 }
 
 .toolkit {
