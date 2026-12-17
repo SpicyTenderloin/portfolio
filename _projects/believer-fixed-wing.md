@@ -68,12 +68,20 @@ I replaced the original flight controller with a Pixhawk 6X running PX4 and desi
 
 Reviews at two model aero clubs flagged the original U5 KV400 motors as short on thrust, so I fitted higher-KV MN3110s and characterised them on a thrust stand. When one failed on the bench, I tested the U5 on the same stand with a larger propeller: it gave more thrust per amp at every point, so the U5s went back in. A custom 6S Li-ion pack also replaced the LiPo, fixing a tail-heavy balance without 350 g of nose ballast.
 
-<figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/thrust-u5-vs-mn3110.png" | relative_url }}">
-    <img src="{{ "/assets/img/believer-fixed-wing/thrust-u5-vs-mn3110.png" | relative_url }}" alt="Thrust stand plot of thrust against current for the U5 KV400 and MN3110 KV700 motors on the same propeller">
-  </a>
-  <figcaption>The U5 KV400 gives more thrust per amp than the MN3110</figcaption>
-</figure>
+<div class="gallery">
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-current-vs-esc.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/mn3110-current-vs-esc.png" | relative_url }}" alt="Thrust stand plot of motor current against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
+    </a>
+    <figcaption>MN3110 current draw against throttle, 11x7 and 12x6 propellers</figcaption>
+  </figure>
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-efficiency-vs-esc.png" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/mn3110-efficiency-vs-esc.png" | relative_url }}" alt="Thrust stand plot of thrust per watt against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
+    </a>
+    <figcaption>Thrust per watt against throttle: the 12x6 is slightly more efficient, peaking at low throttle</figcaption>
+  </figure>
+</div>
 
 ### Printed mounts, so the avionics can keep changing
 
