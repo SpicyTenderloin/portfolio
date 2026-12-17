@@ -1,11 +1,34 @@
-// Click a figure link with data-model="<glb url>" to open it in a 3D viewer
-// (drag to rotate, scroll or pinch to zoom, right-drag to pan). Esc or the
-// close button shuts it.
+// Click a figure link with data-model="<folder url>/" to open that part in a 3D viewer.
+// The folder holds manifest.json (a list of {file, name}) and one STL per body.
+// The STL triangles are drawn as exported, flat shaded, with CAD-style edge lines.
+// Drag to rotate, scroll or pinch to zoom, right-drag to pan. Parts with more than
+// one body get a list to switch bodies on and off.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
 
-let overlay, renderer, scene, camera, controls, current, frame;
+const COLOUR = 0x3f7fcf;
+const EDGE = 0x0d2547;
+const EDGE_ANGLE = 25;
+
+let overlay, renderer, scene, camera, controls, group, frame, token = 0;
+
+export function buildBody(THREE_, geometry) {
+  const mesh = new THREE_.Mesh(
+    geometry,
+    new THREE_.MeshStandardMaterial({
+      color: COLOUR, roughness: 0.55, metalness: 0.05, flatShading: true,
+      polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+    })
+  );
+  const edges = new THREE_.LineSegments(
+    new THREE_.EdgesGeometry(geometry, EDGE_ANGLE),
+    new THREE_.LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.55 })
+  );
+  const body = new THREE_.Group();
+  body.add(mesh, edges);
+  return body;
+}
 
 function build() {
   overlay = document.createElement("div");
@@ -15,13 +38,14 @@ function build() {
     '<div class="model-bar"><span class="model-title"></span>' +
     '<span class="model-hint">Drag to rotate, scroll to zoom</span>' +
     '<button class="model-close" aria-label="Close">&times;</button></div>' +
-    '<div class="model-canvas"><p class="model-loading">Loading model…</p></div></div>';
+    '<div class="model-canvas"><p class="model-loading">Loading model…</p>' +
+    '<div class="model-bodies"></div></div></div>';
   document.body.appendChild(overlay);
 
   renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0xf3f4f6);
-  overlay.querySelector(".model-canvas").appendChild(renderer.domElement);
+  overlay.querySelector(".model-canvas").prepend(renderer.domElement);
 
   scene = new THREE.Scene();
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.6));
@@ -36,6 +60,10 @@ function build() {
   overlay.addEventListener("click", (e) => {
     if (e.target === overlay || e.target.closest(".model-close")) close();
   });
+  overlay.querySelector(".model-bodies").addEventListener("change", (e) => {
+    const box = e.target.closest("input[data-index]");
+    if (box && group) group.children[Number(box.dataset.index)].visible = box.checked;
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && overlay.classList.contains("open")) close();
   });
@@ -44,9 +72,8 @@ function build() {
 
 function resize() {
   const box = overlay.querySelector(".model-canvas");
-  const w = box.clientWidth, h = box.clientHeight;
-  renderer.setSize(w, h);
-  camera.aspect = w / h;
+  renderer.setSize(box.clientWidth, box.clientHeight);
+  camera.aspect = box.clientWidth / box.clientHeight;
   camera.updateProjectionMatrix();
 }
 
@@ -62,30 +89,31 @@ function close() {
   cancelAnimationFrame(frame);
 }
 
-async function open(url, title) {
+async function open(folder, title) {
   if (!overlay) build();
+  const mine = ++token;
   overlay.querySelector(".model-title").textContent = title;
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
   resize();
-  if (current) { scene.remove(current); current = null; }
+  if (group) { scene.remove(group); group = null; }
+  const list = overlay.querySelector(".model-bodies");
+  list.innerHTML = "";
+  list.style.display = "none";
   const loading = overlay.querySelector(".model-loading");
+  loading.textContent = "Loading model…";
   loading.style.display = "";
+  cancelAnimationFrame(frame);
   loop();
   try {
-    const gltf = await new GLTFLoader().loadAsync(url);
-    const model = gltf.scene;
-    model.traverse((o) => {
-      if (o.isMesh) {
-        o.material = new THREE.MeshStandardMaterial({ color: 0x3f7fcf, roughness: 0.55, metalness: 0.05, flatShading: true });
-      }
-    });
-    const bounds = new THREE.Box3().setFromObject(model);
-    const centre = bounds.getCenter(new THREE.Vector3());
-    const size = bounds.getSize(new THREE.Vector3()).length();
-    model.position.sub(centre);
-    scene.add(model);
-    current = model;
+    const manifest = await (await fetch(folder + "manifest.json")).json();
+    const loader = new STLLoader();
+    const geometries = await Promise.all(manifest.map((b) => loader.loadAsync(folder + b.file)));
+    if (mine !== token) return;
+    group = new THREE.Group();
+    geometries.forEach((g) => group.add(buildBody(THREE, g)));
+    scene.add(group);
+    const size = new THREE.Box3().setFromObject(group).getSize(new THREE.Vector3()).length();
     const d = size * 1.9;
     camera.near = size / 100;
     camera.far = size * 50;
@@ -93,6 +121,11 @@ async function open(url, title) {
     camera.updateProjectionMatrix();
     controls.target.set(0, 0, 0);
     controls.update();
+    if (manifest.length > 1) {
+      list.innerHTML = "<strong>Bodies</strong>" + manifest.map((b, i) =>
+        '<label><input type="checkbox" checked data-index="' + i + '"> ' + b.name + "</label>").join("");
+      list.style.display = "";
+    }
     loading.style.display = "none";
   } catch (err) {
     loading.textContent = "Couldn't load the model.";

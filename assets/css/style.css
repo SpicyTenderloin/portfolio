@@ -898,3 +898,20 @@ a[data-model]::after {
   background: rgba(31, 58, 95, 0.85);
   color: #fff;
 }
+
+.model-bodies {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.6rem 0.8rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #1a1a1a;
+  font-size: 0.85rem;
+}
+
+.model-bodies label { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
