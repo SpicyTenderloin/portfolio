@@ -46,39 +46,51 @@ I keep each of my 5-inch FPV quads here: its parts list, the STL files for any m
 
 ### Parts on Blueberry
 
-I designed the blue parts in Fusion. The orange O4 Pro camera mount is [TK9557's design on Cults](https://cults3d.com/en/3d-model/game/tbs-source-one-v5-o4-pro-camera-gps-airnunit-sma). The frame is the open-source TBS Source One V5, not my design, and is shown so the parts sit where they mount. Where a part sits under a frame screw, the screw is shown moved out and lengthened to suit.
+I designed the blue parts in Fusion. The orange camera mount and the frame (the open-source TBS Source One V5) aren't my designs, and are shown so the parts sit where they mount. Where a part sits under a frame screw, the screw is shown moved out and lengthened to suit.
 
-{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" exclusive="Analogue Antenna Mount|GPS and antenna mount" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts. The two rear antenna mounts swap." %}
+{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts." %}
 
 | Part | What it does | STL |
 |---|---|---|
-| GPS and antenna mount | Clamps onto the rear standoffs between the plates, holding the GPS low at the back and both DJI O4 Pro antennas angled up and back. Two bodies. | [Upper]({{ "/assets/files/5-inch-fpv-quads/blueberry/gps-and-antenna-mount.stl" | relative_url }}), [lower]({{ "/assets/files/5-inch-fpv-quads/blueberry/gps-and-antenna-mount-lower.stl" | relative_url }}) |
-| Analogue Antenna Mount | Rear antenna mount for analogue video, used instead of the GPS and antenna mount | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/analogue-antenna-mount.stl" | relative_url }}) |
-| Motor guard | Protects a motor bell, one per arm | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/motor-guard.stl" | relative_url }}) |
-| Capacitor mount | Holds the ESC's low-ESR capacitor between the plates | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/capacitor-mount.stl" | relative_url }}) |
-| XR4 antenna mount | Holds the RadioMaster XR4's two receiver antennas out to the sides, under the bottom plate | [Download]({{ "/assets/files/5-inch-fpv-quads/blueberry/xr4-antenna-mount.stl" | relative_url }}) |
-| O4 Pro camera mount (not my design) | TK9557's camera mount for the DJI O4 Pro, in place of the frame's carbon camera plates | [Cults (free)](https://cults3d.com/en/3d-model/game/tbs-source-one-v5-o4-pro-camera-gps-airnunit-sma) |
+| GPS and antenna mount | Clamps onto the rear standoffs between the plates, holding the GPS low at the back and both DJI O4 Pro antennas angled up and back. Two bodies. | [Upper]({{ "/assets/files/5-inch-fpv-quads/stl/gps-and-antenna-mount.stl" | relative_url }}), [lower]({{ "/assets/files/5-inch-fpv-quads/stl/gps-and-antenna-mount-lower.stl" | relative_url }}) |
+| XR4 antenna mount | Holds the RadioMaster XR4's two receiver antennas out to the sides, under the bottom plate | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/xr4-antenna-mount.stl" | relative_url }}) |
+| Capacitor mount | Holds the ESC's low-ESR capacitor between the plates | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/capacitor-mount.stl" | relative_url }}) |
+| Motor guard | Protects a motor bell, one per arm | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/motor-guard.stl" | relative_url }}) |
+| O4 Pro camera mount (not my design) | Holds the DJI O4 Pro camera, in place of the frame's carbon camera plates and front two standoffs | [Download](https://cults3d.com/en/3d-model/game/tbs-source-one-v5-o4-pro-camera-gps-airnunit-sma){:target="_blank" rel="noopener"} |
 
 </div>
 
 <div class="quad-panel" id="speedybee" markdown="1" hidden>
 
-SpeedyBee is a 4S build with a RunCam Phoenix 2 and SpeedyBee TX800 analogue system. I wired the LED, video transmitter and receiver from its SpeedyBee F405 V4 stack's pinout. More to come.
+SpeedyBee is a 4S build with a RunCam Phoenix 2 and SpeedyBee TX800 analogue system.
 
-<div class="gallery">
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/speedybee-f405-v4-pinout.png" | relative_url }}">
-      <img src="{{ "/assets/img/5-inch-fpv-quads/speedybee-f405-v4-pinout.png" | relative_url }}" alt="SpeedyBee F405 V4 flight controller pinout diagram, labelling the Betaflight LED, analog and DJI VTX, and SBUS pads">
-    </a>
-    <figcaption>The F405 V4's pinout, used as the wiring reference</figcaption>
-  </figure>
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/speedybee-soldering.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/5-inch-fpv-quads/speedybee-soldering.jpg" | relative_url }}" alt="Soldering work on the SpeedyBee build">
-    </a>
-    <figcaption>Soldering work on the SpeedyBee build</figcaption>
-  </figure>
-</div>
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/speedybee.jpg" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/speedybee.jpg" | relative_url }}" alt="SpeedyBee, a 5-inch FPV quad on a carbon TBS Source One V5 frame with yellow and grey props, black motor guards, an analogue antenna standing up at the rear and receiver antennas out to the sides underneath">
+  </a>
+  <figcaption>SpeedyBee</figcaption>
+</figure>
+
+| Subsystem | Hardware |
+|---|---|
+| Frame | TBS Source One V5 (5"), stock camera plates |
+| Flight controller and ESC | SpeedyBee F405 V4 stack |
+| Camera | RunCam Phoenix 2 |
+| Video transmitter | SpeedyBee TX800 (analogue) |
+| GPS | GEPRC GEP-M10-DQ, on a different mount (to come) |
+| Batteries | 4S |
+
+### Parts on SpeedyBee
+
+SpeedyBee shares Blueberry's XR4 antenna mount and motor guards, and carries the analogue antenna mount at the rear. Where a part sits under a frame screw, the screw is shown moved out and lengthened to suit.
+
+{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/speedybee-assembly.glb" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts." %}
+
+| Part | What it does | STL |
+|---|---|---|
+| Analogue Antenna Mount | Holds the analogue video antenna upright at the rear, on the top plate | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/analogue-antenna-mount.stl" | relative_url }}) |
+| XR4 antenna mount | Holds the receiver's two antennas out to the sides, under the bottom plate | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/xr4-antenna-mount.stl" | relative_url }}) |
+| Motor guard | Protects a motor bell, one per arm | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/motor-guard.stl" | relative_url }}) |
 
 </div>
 
