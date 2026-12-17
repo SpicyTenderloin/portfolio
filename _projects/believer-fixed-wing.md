@@ -195,4 +195,4 @@ I designed a decal set in the society's navy and orange so Believer reads as a Q
   </figure>
 </div>
 
-<script type="module" src="{{ "/assets/js/model-modal.js" | relative_url }}"></script>
+<script type="module" src="{{ "/assets/js/model-modal.js" | relative_url }}?v=2"></script>
