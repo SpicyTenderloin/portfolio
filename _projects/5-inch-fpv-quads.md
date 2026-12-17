@@ -71,7 +71,7 @@ I designed the blue parts in Fusion. The orange camera mount and the frame (the 
 
 <div class="quad-panel" id="speedybee" markdown="1" hidden>
 
-SpeedyBee is a 4S build with a RunCam Phoenix 2 and SpeedyBee TX800 analogue system.
+SpeedyBee is a 4S build on a TBS Source One V5 frame, with EMAX ECO 2306 motors, a SpeedyBee F405 V4 stack, a RunCam Phoenix 2 camera and a SpeedyBee TX800 analogue video transmitter.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/speedybee.jpg" | relative_url }}">
