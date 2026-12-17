@@ -13,11 +13,7 @@ skills:
   - 3D Printing
 ---
 
-## Project overview
-
-I keep each of my 5-inch FPV quads here: its parts list, the STL files for any mounts I've designed for it, and its Betaflight `diff all` and `dump all` backups, so I can rebuild or restore any of them from this page.
-
-<div class="quad-tabs" role="tablist">
+<div class="quad-tabs quad-tabs-heading" role="tablist" aria-label="Quads">
   <button type="button" role="tab" data-tab="blueberry" aria-selected="true">Blueberry</button>
   <button type="button" role="tab" data-tab="speedybee" aria-selected="false">SpeedyBee</button>
 </div>
@@ -25,6 +21,8 @@ I keep each of my 5-inch FPV quads here: its parts list, the STL files for any m
 <div class="quad-panel" id="blueberry" markdown="1">
 
 Blueberry is a flying 6S build on a TBS Source One V5 frame, with a SpeedyBee F405 V4 stack and DJI O4 Pro video.
+
+I keep each of my 5-inch FPV quads here: its parts list, the STL files for any mounts I've designed for it, and its Betaflight `diff all` and `dump all` backups, so I can rebuild or restore any of them from this page.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}">
@@ -64,7 +62,7 @@ I designed the blue parts in Fusion. The frame is the open-source TBS Source One
 
 <div class="quad-panel" id="speedybee" markdown="1" hidden>
 
-SpeedyBee is a 5-inch build on a SpeedyBee F405 V4 flight controller stack. I wired the LED, video transmitter and receiver from the board's pinout. More to come.
+SpeedyBee is a 4S build with a RunCam Phoenix 2 and SpeedyBee TX800 analogue system. I wired the LED, video transmitter and receiver from its SpeedyBee F405 V4 stack's pinout. More to come.
 
 <div class="gallery">
   <figure>

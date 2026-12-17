@@ -590,6 +590,9 @@ a.lightbox-trigger {
   margin-bottom: -1px;
 }
 .quad-tabs button:hover { color: var(--text); }
+/* Tabs that stand in for the page's section heading */
+.quad-tabs-heading { margin-top: 2rem; }
+.quad-tabs-heading button { font-size: 1.45rem; padding: 0.45rem 1.2rem; }
 .quad-tabs button[aria-selected="true"] {
   color: var(--text);
   background: var(--bg-card);
