@@ -1,5 +1,6 @@
 // Click a figure link with data-model="<folder url>/" to open that part in a 3D viewer.
-// The folder holds manifest.json (a list of {file, name}) and one STL per body.
+// The folder holds manifest.json (a list of {file, name, color?}) and one STL per body.
+// Entries that share a name are switched on and off together.
 // The STL triangles are drawn as exported, flat shaded, with CAD-style edge lines.
 // Drag to rotate, scroll or pinch to zoom, right-drag to pan. Parts with more than
 // one body get a list to switch bodies on and off.
@@ -13,17 +14,19 @@ const EDGE_ANGLE = 25;
 
 let overlay, renderer, scene, camera, controls, group, frame, token = 0;
 
-export function buildBody(THREE_, geometry) {
+export function buildBody(THREE_, geometry, colour) {
+  const base = new THREE_.Color(colour || COLOUR);
+  const edge = colour ? base.clone().multiplyScalar(0.35) : new THREE_.Color(EDGE);
   const mesh = new THREE_.Mesh(
     geometry,
     new THREE_.MeshStandardMaterial({
-      color: COLOUR, roughness: 0.55, metalness: 0.05, flatShading: true,
+      color: base, roughness: 0.55, metalness: 0.05, flatShading: true,
       polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
     })
   );
   const edges = new THREE_.LineSegments(
     new THREE_.EdgesGeometry(geometry, EDGE_ANGLE),
-    new THREE_.LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.55 })
+    new THREE_.LineBasicMaterial({ color: edge, transparent: true, opacity: 0.55 })
   );
   const body = new THREE_.Group();
   body.add(mesh, edges);
@@ -62,7 +65,7 @@ function build() {
   });
   overlay.querySelector(".model-bodies").addEventListener("change", (e) => {
     const box = e.target.closest("input[data-index]");
-    if (box && group) group.children[Number(box.dataset.index)].visible = box.checked;
+    if (box && group) box.dataset.index.split(",").forEach((i) => { group.children[Number(i)].visible = box.checked; });
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && overlay.classList.contains("open")) close();
@@ -111,7 +114,7 @@ async function open(folder, title) {
     const geometries = await Promise.all(manifest.map((b) => loader.loadAsync(folder + b.file)));
     if (mine !== token) return;
     group = new THREE.Group();
-    geometries.forEach((g) => group.add(buildBody(THREE, g)));
+    geometries.forEach((g, i) => group.add(buildBody(THREE, g, manifest[i].color)));
     scene.add(group);
     const size = new THREE.Box3().setFromObject(group).getSize(new THREE.Vector3()).length();
     const d = size * 1.9;
@@ -121,9 +124,11 @@ async function open(folder, title) {
     camera.updateProjectionMatrix();
     controls.target.set(0, 0, 0);
     controls.update();
-    if (manifest.length > 1) {
-      list.innerHTML = "<strong>Bodies</strong>" + manifest.map((b, i) =>
-        '<label><input type="checkbox" checked data-index="' + i + '"> ' + b.name + "</label>").join("");
+    const names = new Map();
+    manifest.forEach((b, i) => names.set(b.name, (names.get(b.name) || []).concat(i)));
+    if (names.size > 1) {
+      list.innerHTML = "<strong>Parts</strong>" + [...names].map(([name, idx]) =>
+        '<label><input type="checkbox" checked data-index="' + idx.join(",") + '"> ' + name + "</label>").join("");
       list.style.display = "";
     }
     loading.style.display = "none";

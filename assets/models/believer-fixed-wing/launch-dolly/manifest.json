@@ -1,0 +1,47 @@
+[
+ {
+  "file": "wing-supports.stl",
+  "name": "Wing supports",
+  "color": "#cd7100"
+ },
+ {
+  "file": "pvc-frame.stl",
+  "name": "PVC frame",
+  "color": "#f6f6f3"
+ },
+ {
+  "file": "printed-fittings.stl",
+  "name": "Printed fittings",
+  "color": "#cd7100"
+ },
+ {
+  "file": "axles-and-bearings.stl",
+  "name": "Axles and bearings",
+  "color": "#a0a0a0"
+ },
+ {
+  "file": "axles-and-bearings-2.stl",
+  "name": "Axles and bearings",
+  "color": "#3a68a0"
+ },
+ {
+  "file": "wheels.stl",
+  "name": "Wheels",
+  "color": "#cd7100"
+ },
+ {
+  "file": "wheels-2.stl",
+  "name": "Wheels",
+  "color": "#282828"
+ },
+ {
+  "file": "tail-cradle.stl",
+  "name": "Tail cradle",
+  "color": "#cd7100"
+ },
+ {
+  "file": "bolts.stl",
+  "name": "Bolts",
+  "color": "#96989e"
+ }
+]

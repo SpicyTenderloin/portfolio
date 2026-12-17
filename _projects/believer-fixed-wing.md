@@ -150,10 +150,10 @@ Click a mount to rotate and zoom it in 3D; the links below each one download its
 The flight logs showed the hand launch left little margin above stall, so I wrote requirements for and designed a PVC launch dolly with printed fittings. The aircraft pushes it down a grass runway under its own thrust, lifts off and leaves it behind. Its first trial carried Believer through to takeoff; a clean, repeatable release is next.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/launch-dolly-render.png" | relative_url }}">
+  <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/launch-dolly/" | relative_url }}" data-title="Launch dolly">
     <img src="{{ "/assets/img/believer-fixed-wing/launch-dolly-render.png" | relative_url }}" alt="Render of the PVC launch dolly">
   </a>
-  <figcaption>The launch dolly, modelled in Fusion</figcaption>
+  <figcaption>The launch dolly, modelled in Fusion (click to rotate it in 3D)</figcaption>
 </figure>
 
 <figure>
@@ -215,4 +215,4 @@ I designed a decal set in the society's navy and orange so Believer reads as a Q
   </figure>
 </div>
 
-<script type="module" src="{{ "/assets/js/model-modal.js" | relative_url }}?v=2"></script>
+<script type="module" src="{{ "/assets/js/model-modal.js" | relative_url }}?v=3"></script>
