@@ -87,6 +87,12 @@ Reviews at two model aero clubs flagged the original U5 KV400 motors as short on
     </a>
     <figcaption>Thrust per watt against throttle: the 12x6 is slightly more efficient, peaking at low throttle</figcaption>
   </figure>
+  <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}">
+      <img src="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}" alt="MN3110 motor and propeller on an RCbenchmark thrust stand clamped to a table edge, with the stand's control box and laptop behind">
+    </a>
+    <figcaption>The test jig: an RCbenchmark thrust stand clamped to a table</figcaption>
+  </figure>
 </div>
 
 ### Printed mounts, so the avionics can keep changing
