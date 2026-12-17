@@ -263,49 +263,6 @@ footer.site-footer {
   max-width: 640px;
 }
 
-.toolkit {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin: 0 0 1.25rem;
-  padding: 1rem 1.25rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  list-style: none;
-  text-align: left;
-  font-size: 0.92rem;
-  color: var(--text-dim);
-}
-
-.toolkit li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.75rem;
-}
-
-.toolkit-label {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  color: var(--text);
-  font-weight: 600;
-}
-
-.toolkit-items {
-  flex: 1 1 14rem;
-}
-
-@media (max-width: 480px) {
-  .toolkit li {
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-
-  .toolkit-label {
-    white-space: normal;
-  }
-}
-
 .headshot {
   width: min(500px, 45vw);
   height: min(500px, 45vw);

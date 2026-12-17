@@ -6,34 +6,15 @@ layout: default
   <img src="{{ "/assets/img/headshot.jpg" | relative_url }}" alt="Julian Williams" class="headshot">
   <div class="about-text">
     <h2>About Me</h2>
-    <p>
-      I'm an undergraduate Electrical &amp; Aerospace Engineering student at
-      Queensland University of Technology, based in Brisbane. Before
-      engineering, I trained and worked as a motorcycle mechanic. That
-      hands-on background in fault-finding, wiring, and tool work still
-      shapes how I approach problems today.
-    </p>
-    <p>
-      My interests span UAVs, RF engineering, telecommunications, control
-      systems, mathematics, physics, and AI. I'm always seeking to
-      understand how things work and how they can be improved.
-    </p>
-    <p>
-      I fly both fixed-wing and FPV multirotor platforms, and a lot of my
-      recent work has centred on improving RF link performance and
-      reliability. I recently worked on UAV systems and embedded technologies
-      through an avionics engineering internship at Praxis Aerospace, and I
-      lead UAS projects with the QUT Aerospace Society, including a
-      fixed-wing platform for long-range observation and the society's new
-      FPV drone racing program.
-    </p>
-    <h3>Core Toolkit</h3>
-    <ul class="toolkit">
-      <li><span class="toolkit-label">UAS &amp; Systems</span><span class="toolkit-items">PX4, MAVLink, avionics integration, flight testing</span></li>
-      <li><span class="toolkit-label">RF &amp; Telecoms</span><span class="toolkit-items">RF receiver design, link budgets, OFDM, channel modelling</span></li>
-      <li><span class="toolkit-label">Controls</span><span class="toolkit-items">MATLAB, Simulink, LQR, Kalman filtering, motor modelling</span></li>
-      <li><span class="toolkit-label">Hardware &amp; Embedded</span><span class="toolkit-items">Analog design, PCB design, LTspice, Embedded C, Python</span></li>
-    </ul>
+    <p>I'm a motorcycle mechanic by trade, now studying engineering at Queensland University of Technology in Brisbane.</p>
+    <p>As a mechanic, I loved working with my hands and particularly enjoyed the challenge of fault-finding. As I progressed through my apprenticeship, I found myself wanting to delve deeper into the mathematics and physics behind the systems I worked on. That desire for a more fundamental understanding was a large part of what drew me to engineering.</p>
+    <p>My lifelong fascination with aviation made QUT's Electrical and Aerospace Engineering major a natural choice. Along the way, I discovered a love of electrical engineering and chose to specialise in radio frequency (RF) engineering and control systems.</p>
+    <p>I'm particularly fascinated by electromagnetism, both for its mathematical elegance and the extraordinary range of physical phenomena it describes. I find it remarkable that the same four equations underpin everything from the operation of an electric motor to wireless communication and the very nature of light itself.</p>
+    <p>I have a similar appreciation for signal processing. One of the things I've particularly enjoyed throughout my degree is discovering how mathematical concepts I first encountered in telecommunications lend themselves to seemingly unrelated problems in image processing. More recently, this has sparked an interest in computer vision and how convolutional neural networks learn to recognise features and patterns in images.</p>
+    <p>For my honours project with RFDesign, I'm designing a 900 MHz power amplifier and investigating how impedance matching networks can improve its efficiency.</p>
+    <p>Alongside my studies, I lead the QUT Aerospace Society's UAS program, where I mentor fellow students and oversee the development, integration and flight testing of unmanned aircraft. It's also where many of my interests in electronics, telecommunications, control systems and aviation come together.</p>
+    <p>I'm also increasingly interested in where AI fits into everyday engineering practice. Across both my research and project work, I've been experimenting with ways to use AI to accelerate my work while ensuring that others can follow my reasoning, reproduce my results and pick up where I left off.</p>
+    <p>Outside of university, I build and fly FPV drones and fixed-wing aircraft, tinker with motorcycles, and find increasingly elaborate ways to turn my interests into engineering projects.</p>
     <p>
       Get in touch:
       <a href="mailto:julianpwilliams07@gmail.com">julianpwilliams07@gmail.com</a>
