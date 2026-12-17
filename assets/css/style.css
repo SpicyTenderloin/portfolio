@@ -481,11 +481,104 @@ a.lightbox-trigger {
   z-index: 1000;
 }
 
-.lightbox-overlay img {
-  max-width: 90vw;
-  max-height: 90vh;
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 88vw;
+}
+
+.lightbox-figure img {
+  max-width: 88vw;
+  max-height: 80vh;
   border-radius: 8px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+
+.lightbox-figure figcaption {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 0.75rem;
+  color: #ddd;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.lightbox-count { color: #999; white-space: nowrap; }
+
+.lightbox-btn {
+  position: absolute;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.lightbox-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.lightbox-close { top: 1rem; right: 1rem; }
+.lightbox-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.lightbox-overlay.single .lightbox-prev,
+.lightbox-overlay.single .lightbox-next { display: none; }
+
+/* Showcase gallery: even tiles, captions on hover */
+.gallery-showcase {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.gallery-showcase figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-showcase a.lightbox-trigger,
+.gallery-showcase a.lightbox-trigger img {
+  height: 100%;
+}
+
+.gallery-showcase img {
+  object-fit: cover;
+  border: none;
+  border-radius: 0;
+  transition: transform 0.35s ease;
+}
+
+.gallery-showcase figure:hover img { transform: scale(1.04); }
+
+.gallery-showcase figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 1.5rem 0.75rem 0.6rem;
+  text-align: left;
+  color: #fff;
+  font-size: 0.85rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.gallery-showcase figure:hover figcaption,
+.gallery-showcase figure:focus-within figcaption { opacity: 1; }
+
+@media (hover: none) {
+  .gallery-showcase figcaption { opacity: 1; }
 }
 
 .step-viewer-wrapper {

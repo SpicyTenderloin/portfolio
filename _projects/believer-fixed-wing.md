@@ -157,7 +157,7 @@ The flight logs showed the hand launch left little margin above stall, so I wrot
 
 ## Gallery
 
-<div class="gallery">
+<div class="gallery gallery-showcase">
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/Believer.jpg" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/Believer.jpg" | relative_url }}" alt="The Believer fixed-wing drone with ground control laptop and transmitter">
