@@ -52,7 +52,7 @@ From the onboard logs:
 - **Energy:** used about 30% of the battery, stayed under the 120 m geofence ceiling.
 - **Next steps found:** a marginal hand launch, uneven roll response and a worn motor bearing.
 
-<figure>
+<figure class="figure-narrow">
   <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mission-planned-vs-actual.jpg" | relative_url }}">
     <img src="{{ "/assets/img/believer-fixed-wing/mission-planned-vs-actual.jpg" | relative_url }}" alt="Aerial map of the BNEMAC field comparing the planned mission waypoints with the track Believer flew in Mission mode, coloured by altitude">
   </a>

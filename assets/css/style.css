@@ -737,3 +737,8 @@ a.lightbox-trigger {
   .at-a-glance { grid-template-columns: 1fr; }
   .at-a-glance dd { margin-bottom: 0.4rem; }
 }
+
+.figure-narrow img {
+  max-width: 560px;
+  margin: 0 auto;
+}
