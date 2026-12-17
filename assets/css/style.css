@@ -247,10 +247,17 @@ footer.site-footer {
 
 .about {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1.75rem;
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2rem;
+}
+
+@media (max-width: 700px) {
+  .about {
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 .about h2 {
@@ -264,8 +271,8 @@ footer.site-footer {
 }
 
 .headshot {
-  width: min(500px, 45vw);
-  height: min(500px, 45vw);
+  width: min(280px, 70vw);
+  height: min(280px, 70vw);
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border);
