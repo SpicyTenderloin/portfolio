@@ -36,4 +36,4 @@ Blueberry is a flying 6S build on a TBS Source One V5 frame, with a SpeedyBee F4
 | Receiver | RadioMaster XR4 (ExpressLRS, CRSF) |
 | Props | HQProp R38 on the rear motors, R31 on the front |
 | Batteries | 6S, 1300 and 1480 mAh packs |
-| GPS and compass | GEPRC GEP-M10-DQ: u-blox M10 GPS on UART6, QMC5883L compass sharing I²C1 with the baro. Rear-mounted on a 30° tilted mount, arrow facing aft, leads run parallel to the battery leads |
+| GPS | GEPRC GEP-M10-DQ: u-blox M10 GPS, rear-mounted on a 30° tilted mount |
