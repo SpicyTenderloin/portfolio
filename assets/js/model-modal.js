@@ -2,7 +2,9 @@
 // The folder holds manifest.json (a list of {file, name, color?}) and one STL per body.
 // Entries that share a name are switched on and off together.
 // The STL triangles are drawn as exported, flat shaded, with CAD-style edge lines.
-// Drag to rotate, scroll or pinch to zoom, right-drag to pan. Parts with more than
+// Drag to rotate, scroll or pinch to zoom, right-drag to pan. Links with data-ground get a
+// floor under the model with a soft shadow from an overhead light (for assemblies that stand
+// on the ground, such as the launch dolly). Parts with more than
 // one body get a list to switch bodies on and off.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -13,6 +15,7 @@ const EDGE = 0x0d2547;
 const EDGE_ANGLE = 25;
 
 let overlay, renderer, scene, camera, controls, group, frame, token = 0;
+let sun, floor;
 
 export function buildBody(THREE_, geometry, colour) {
   const base = new THREE_.Color(colour || COLOUR);
@@ -48,6 +51,8 @@ function build() {
   renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0xf3f4f6);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   overlay.querySelector(".model-canvas").prepend(renderer.domElement);
 
   scene = new THREE.Scene();
@@ -57,6 +62,17 @@ function build() {
   camera.add(key);
   key.position.set(1, 1, 0.5);
   scene.add(camera);
+  sun = new THREE.DirectionalLight(0xffffff, 0.9);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.radius = 4;
+  sun.visible = false;
+  scene.add(sun, sun.target);
+  floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.28 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  floor.visible = false;
+  scene.add(floor);
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
 
@@ -92,7 +108,24 @@ function close() {
   cancelAnimationFrame(frame);
 }
 
-async function open(folder, title) {
+function ground(on) {
+  sun.visible = floor.visible = on;
+  if (!on || !group) return;
+  group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  const box = new THREE.Box3().setFromObject(group);
+  const size = box.getSize(new THREE.Vector3());
+  const span = Math.max(size.x, size.z) * 1.6;
+  floor.scale.set(span * 2, span * 2, 1);
+  floor.position.set(0, box.min.y - size.y * 0.001, 0);
+  sun.position.set(size.x * 0.3, box.max.y + size.y * 3, size.z * 0.2);
+  sun.target.position.set(0, box.min.y, 0);
+  const c = sun.shadow.camera;
+  c.left = c.bottom = -span; c.right = c.top = span;
+  c.near = 1; c.far = size.y * 6;
+  c.updateProjectionMatrix();
+}
+
+async function open(folder, title, withGround) {
   if (!overlay) build();
   const mine = ++token;
   overlay.querySelector(".model-title").textContent = title;
@@ -100,6 +133,7 @@ async function open(folder, title) {
   document.body.style.overflow = "hidden";
   resize();
   if (group) { scene.remove(group); group = null; }
+  if (sun) ground(false);
   const list = overlay.querySelector(".model-bodies");
   list.innerHTML = "";
   list.style.display = "none";
@@ -116,6 +150,7 @@ async function open(folder, title) {
     group = new THREE.Group();
     geometries.forEach((g, i) => group.add(buildBody(THREE, g, manifest[i].color)));
     scene.add(group);
+    ground(!!withGround);
     const size = new THREE.Box3().setFromObject(group).getSize(new THREE.Vector3()).length();
     const d = size * 1.9;
     camera.near = size / 100;
@@ -141,5 +176,5 @@ document.addEventListener("click", (e) => {
   const link = e.target.closest("a[data-model]");
   if (!link) return;
   e.preventDefault();
-  open(link.dataset.model, link.dataset.title || "");
+  open(link.dataset.model, link.dataset.title || "", "ground" in link.dataset);
 });
