@@ -583,6 +583,8 @@ a.lightbox-trigger {
   text-decoration: none;
 }
 .download-all:hover { border-color: var(--text-dim); }
+.download-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.download-row .download-all { margin-bottom: 0.5rem; }
 
 .quad-tabs {
   display: flex;

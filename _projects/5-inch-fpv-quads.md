@@ -42,6 +42,15 @@ Blueberry is a flying 6S build on a TBS Source One V5 frame, with a SpeedyBee F4
 | Batteries | 6S, 1300 and 1480 mAh packs |
 | GPS | GEPRC GEP-M10-DQ: u-blox M10 GPS, rear-mounted on a 30° tilted mount |
 
+### Betaflight configuration
+
+Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI restores my setup; `dump all` lists every setting, defaults included.
+
+<div class="download-row">
+  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-diff-all.txt" | relative_url }}" download>Download diff all</a>
+  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-dump-all.txt" | relative_url }}" download>Download dump all</a>
+</div>
+
 ### Parts on Blueberry
 
 I designed the blue parts in Fusion. The orange camera mount and the frame (the open-source TBS Source One V5) aren't my designs, and are shown so the parts sit where they mount.
