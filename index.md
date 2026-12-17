@@ -21,8 +21,9 @@ layout: default
       I fly fixed-wing aircraft and FPV multirotors, and much of my recent
       work has been on making their RF links perform better and more
       reliably. At the moment I'm doing my RF engineering capstone research
-      with RFDesign, and working on UAV systems and embedded technologies as
-      an undergraduate avionics engineer at Praxis Aerospace. I also lead UAS
+      with RFDesign, and working on UAV systems and embedded technologies at
+      Praxis Aerospace, through an internship with the Defence Industry
+      Internship Program (DIIP). I also lead UAS
       projects with the QUT Aerospace Society, including a long-range
       fixed-wing observation platform and the society's new FPV drone racing
       program.
