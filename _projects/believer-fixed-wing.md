@@ -30,24 +30,14 @@ Avionics integration and ground verification are substantially complete, with fi
 
 ## System architecture
 
+The Pixhawk 6X sits at the centre, with ExpressLRS for control, an RFD900x for long-range telemetry, two GPS receivers (one for RTK), an airspeed sensor and a digital power module.
+
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/icd-block-diagram-preview.png" | relative_url }}">
     <img src="{{ "/assets/img/believer-fixed-wing/icd-block-diagram-preview.png" | relative_url }}" alt="Believer ICD block diagram: the Pixhawk 6X at the centre, wired to the DBR4 receiver, RFD900x telemetry radio, M8N and ZED-F9P GPS modules, MS4525DO airspeed sensor, and PWM-driven control surfaces and motors, powered through the PM03D module from a 6S LiPo battery">
   </a>
   <figcaption>Believer's ICD block diagram: the full avionics architecture in one view</figcaption>
 </figure>
-
-The Pixhawk 6X sits at the centre of the avionics architecture:
-
-| Component | Role |
-|---|---|
-| RC link (GX12 → DBR4, ExpressLRS) | Primary flight control; pilot commands and MAVLink telemetry over a single radio |
-| Telemetry (RFD900x) | Long-range, two-way MAVLink to the ground station |
-| GPS 1 (u-blox M8N) | Primary position and navigation |
-| GPS 2 (SparkFun ZED-F9P) | RTK-corrected centimetre-level positioning (antenna installation pending) |
-| Airspeed (MS4525DO, I2C) | Differential pressure measurement for autopilot airspeed control |
-| Power (Holybro PM03D, INA228) | Battery voltage and current monitoring; isolated 5V servo rail |
-| Actuators (PWM, MAIN 1-6) | V-tail, aileron, and motor commands |
 
 ## Power telemetry validation
 
@@ -88,9 +78,7 @@ Following this configuration change, battery voltage and current telemetry becam
 
 ## Tuning the long-range RF link
 
-The RFD900x telemetry link worked out of the box, but "working" and "configured for the mission" are different things. The key tradeoff is between AIR_SPEED (the over-the-air bitrate) and SERIAL_SPEED (the UART rate to the flight controller): the serial side has to stay within what the air side can actually sustain, or the link bottlenecks and drops packets silently. Encryption, channel-hopping range, and transmit power are all separate tradeoffs again, each trading range, robustness, or regulatory headroom against bandwidth or security; there is no single "better" setting across all of them.
-
-Because tuning is just plain text over a serial connection, I verified the configuration two independent ways: RFDesign's own graphical tool, and AT commands read directly over a terminal, confirming the same settings either way.
+The RFD900x telemetry radio worked out of the box, but I tuned it for the mission, balancing its over-the-air data rate against the serial rate to the flight controller, and weighing transmit power, channel hopping and encryption against range and bandwidth. I checked the result two ways, in RFDesign's configuration tool and by reading the settings back as AT commands over a terminal.
 
 <div class="gallery">
   <figure>
@@ -107,13 +95,9 @@ Because tuning is just plain text over a serial connection, I verified the confi
   </figure>
 </div>
 
-That same serial interface, a simple text protocol over a known port, means a companion computer could eventually retune the link automatically in flight without any hardware change.
+## An avionics bay built to keep changing
 
-## A modular, glue-free avionics bay
-
-The avionics suite is still evolving toward a companion-computer phase, so I avoided fixing components to the airframe with adhesive: a permanent solution for what is still an iterative design. Instead, a custom 3D-printed bay mounts the flight controller, GPS modules, telemetry radio, and power module mechanically, so any module can be swapped or repositioned by reprinting the bay rather than cutting into the airframe.
-
-The photos below trace the design from an early bench layout to the empty bay built into the fuselage, through to the current fully-populated installation:
+The avionics will keep evolving toward a companion computer, so nothing is glued in. A 3D-printed bay holds the flight controller, GPS, radio and power module mechanically, so any module can be moved or swapped by reprinting a part. The telemetry antennas were too long to sit properly inside the bay and too close to the GPS, so I designed an external mount that solves both.
 
 <div class="gallery">
   <figure>
@@ -136,10 +120,6 @@ The photos below trace the design from an early bench layout to the empty bay bu
   </figure>
 </div>
 
-## Keeping the antennas clear of the avionics bay
-
-The RFD900x's own antennas presented a second mechanical problem. At 900MHz they are too long to fit inside the bay while staying properly orthogonal to each other, the spacing that gives a diversity receive link its benefit. A transmitter that close to the GPS receivers also risked interference. A custom external mount solves both problems at once.
-
 <div class="gallery">
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/antenna-mount-cad-design.png" | relative_url }}">
@@ -155,9 +135,9 @@ The RFD900x's own antennas presented a second mechanical problem. At 900MHz they
   </figure>
 </div>
 
-## Configuration control as a safety practice
+## Documentation as a safety practice
 
-Believer's documentation lives in its own private GitHub repo: the project outline, interface control document, flight manual, spending history, datasheets, and the PX4 parameter change log, treated as the project's operating record rather than an afterthought. I maintain it with AI assistance, working from a `context` folder of standing directives read at the start of every session, so conventions and accumulated facts carry across sessions rather than living in one chat history.
+Believer's records live in a private GitHub repo: the interface control document, flight manual, datasheets, spending and a log of every PX4 parameter change. I maintain it with AI assistance, working from standing directives that tell it to mark anything unconfirmed as TBD and flag judgement calls rather than make them quietly, because people will rely on these records to fly the aircraft safely.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/context-folder-structure.png" | relative_url }}">
@@ -165,12 +145,6 @@ Believer's documentation lives in its own private GitHub repo: the project outli
   </a>
   <figcaption>Believer's context folder: standing directives, project notes, and a running change log</figcaption>
 </figure>
-
-Those directives tell the AI to mark anything unconfirmed as TBD rather than guess, and to flag a judgement call rather than quietly making one, the same discipline behind catching the power-module and RC-channel issues above rather than discovering them in flight. Done this way, the documentation process improves traceability rather than trading it for speed, which matters on a project whose records people will rely on to fly the aircraft safely.
-
-## Next phase
-
-Fit the RTK GPS antenna, run a final pre-flight configuration and tuning pass with a build log, then the maiden flight. After that: flight controller tuning and expanded flight testing per the original project roadmap. Further out, and not yet started: a companion computer and camera payload for onboard object detection, the long-term purpose the platform is being built toward.
 
 ## Gallery
 
