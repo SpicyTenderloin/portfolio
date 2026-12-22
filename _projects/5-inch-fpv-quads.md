@@ -63,7 +63,7 @@ I designed the blue parts in Fusion, except the camera cover, which I made with 
 | XR4 antenna mount | Holds the RadioMaster XR4's two receiver antennas out to the sides, under the bottom plate | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/xr4-antenna-mount.stl" | relative_url }}) |
 | Capacitor mount | Holds the ESC's low-ESR capacitor between the plates | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/capacitor-mount.stl" | relative_url }}) |
 | Motor guard | Protects the motor bells | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/motor-guard.stl" | relative_url }}) |
-| Camera cover | Slips over the DJI O4 Pro camera to protect it, held on by straps that press over the heads of the front eight frame bolts, with a JW logo engraved in the front. Print in TPU, front face down, no supports. Not test printed yet. | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/camera-cover.stl" | relative_url }}) |
+| Camera cover | Slips over the DJI O4 Pro camera to protect it, held on by straps that clip over the heads of the front eight frame bolts, with a JW logo engraved in the front. Print in PETG, front face down, no supports. Not test printed yet. | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/camera-cover.stl" | relative_url }}) |
 | O4 Pro camera mount (not my design) | Holds the DJI O4 Pro camera, in place of the frame's carbon camera plates and front two standoffs | [Download](https://cults3d.com/en/3d-model/game/tbs-source-one-v5-o4-pro-camera-gps-airnunit-sma){:target="_blank" rel="noopener"} |
 
 <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/blueberry-stls.zip" | relative_url }}" download>Download all of my Blueberry STLs (zip)</a>
