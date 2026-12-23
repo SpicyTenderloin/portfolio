@@ -14,6 +14,8 @@
 // components that come in several versions, as "Folder name=label|label", groups split by ";". Only one
 // version of a group shows at a time, and the legend keeps them under one folder (user, 2026-12-24). The
 // folder's own button hides the version showing, or brings back the last one shown.
+// data-pairs lists versions that only fit each other ("label|label", pairs split by ";"), such as a camera
+// cap and its mount: showing one swaps the other folder to its partner, or lines it up if that folder is hidden.
 // Viewers open with the parts list folded and, with data-livery, every control hidden but one
 // button (user, 2026-12-24). Clicking the model only paints while the controls show.
 // With data-livery set, a bar above the viewer switches between those category colours and a livery the
@@ -370,6 +372,8 @@ async function initViewer(container) {
       const last = versions.find((q) => !/\(alternative\)$/.test(q.name)) || versions[versions.length - 1];
       return { name, children: versions, last, folder: true };
     }).filter((g) => g.children.length > 1);
+    const pairs = (container.dataset.pairs || "").split(";").filter(Boolean)
+      .map((p) => p.split("|").map((label) => components.find((q) => plain(q.name) === label)));
     const shows = (node) => meshesOf(node).some((m) => m.userData.wanted);
     const buttons = []; // [node, button]
 
@@ -396,6 +400,17 @@ async function initViewer(container) {
       group.children
         .filter((q) => q !== comp)
         .forEach((q) => meshesOf(q).forEach((m) => (m.userData.wanted = false)));
+    }
+    function matchPartner(comp) {
+      const pair = pairs.find((p) => p.includes(comp));
+      const partner = pair && pair.find((q) => q !== comp);
+      const group = partner && groups.find((g) => g.children.includes(partner));
+      if (!group) return;
+      if (group.children.some((q) => q !== partner && shows(q))) {
+        meshesOf(partner).forEach((m) => (m.userData.wanted = true));
+        hideRivals(partner);
+      }
+      group.last = partner;
     }
     const glow = (surfaces, on) => surfaces.forEach((q) => q.material.emissive.setHex(on ? 0x333333 : 0x000000));
     const surfacesOf = (node) => meshesOf(node).flatMap((m) => m.userData.surfaces);
@@ -595,7 +610,11 @@ async function initViewer(container) {
         const on = !shows(node);
         const meshes = node.folder && on ? meshesOf(node.last) : under;
         meshes.forEach((m) => (m.userData.wanted = on));
-        if (on && !node.folder) hideRivals(depth && !comp.folder ? comp : node);
+        if (on) {
+          const version = node.folder ? node.last : depth && !comp.folder ? comp : node;
+          hideRivals(version);
+          matchPartner(version);
+        }
         apply();
         refreshAll();
       });
