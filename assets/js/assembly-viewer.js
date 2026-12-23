@@ -14,7 +14,7 @@
 // showing one hides the rest of its group.
 const CATEGORIES = {
   mine: { name: "My designs", color: 0x2f7fe0, metalness: 0.05, roughness: 0.6 },
-  claude: { name: "Made with Claude", color: 0x19b996, metalness: 0.05, roughness: 0.6 },
+  claude: { name: "AI-assisted design", color: 0x19b996, metalness: 0.05, roughness: 0.6 },
   online: { name: "Prints from online", color: 0xf08a24, metalness: 0.05, roughness: 0.6 },
   frame: { name: "Frame (open source)", color: 0x2a2c30, metalness: 0.25, roughness: 0.45 },
   pad: { name: "Battery pad", color: 0x4a4c50, metalness: 0, roughness: 0.9 },
