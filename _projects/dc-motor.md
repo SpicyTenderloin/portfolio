@@ -69,7 +69,7 @@ Spinning the finished motor as a generator gave its real motor constant. The mag
     </a>
     <figcaption>The magnetic circuit behind the design</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/simulated-run-up.png" | relative_url }}">
       <img src="{{ "/assets/img/dc-motor/simulated-run-up.png" | relative_url }}" alt="Simulated motor speed against time for air gaps of 1, 5.5 and 10 mm, settling at about 3360, 3930 and 4370 RPM, above the 2000 RPM limit">
     </a>

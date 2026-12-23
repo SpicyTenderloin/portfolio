@@ -41,13 +41,13 @@ The IF decides how close the two biggest threats, the image band and third-order
 ## Gallery
 
 <div class="gallery" style="--tile: 10 / 7">
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch1-high.png" | relative_url }}">
       <img src="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch1-high.png" | relative_url }}" alt="First, second and third order mixer products for channel 1 with the local oscillator at 4.1 GHz. Only the wanted second-order product reaches the IF">
     </a>
     <figcaption>Channel 1 with the oscillator at 4.1 GHz: only the wanted product reaches the IF</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch1-low.png" | relative_url }}">
       <img src="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch1-low.png" | relative_url }}" alt="First, second and third order mixer products for channel 1 with the local oscillator at 3.6 GHz. Only the wanted second-order product reaches the IF">
     </a>

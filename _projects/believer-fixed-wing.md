@@ -79,19 +79,19 @@ I tested the motors on a dedicated thrust stand to characterise their thrust cur
     </a>
     <figcaption>The test jig: an RCbenchmark thrust stand clamped to a table</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-static-thrust.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-static-thrust.png" | relative_url }}" alt="Thrust stand plot of static thrust against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>
     <figcaption>MN3110 static thrust against throttle: the 12x6 gives more thrust at every setting</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-motor-current.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-motor-current.png" | relative_url }}" alt="Thrust stand plot of motor current against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>
     <figcaption>MN3110 current draw against throttle, 11x7 and 12x6 propellers</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-thrust-efficiency.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-thrust-efficiency.png" | relative_url }}" alt="Thrust stand plot of thrust per watt against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>

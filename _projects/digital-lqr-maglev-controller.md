@@ -45,13 +45,13 @@ Beyond the step response, the controller tracked height changes well away from i
     </a>
     <figcaption>A step from 0.1 m to 0.3 m: the nonlinear plant follows the linear model it was designed on</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/reference-tracking.png" | relative_url }}">
       <img src="{{ "/assets/img/digital-lqr-maglev-controller/reference-tracking.png" | relative_url }}" alt="Height and coil voltage on the noisy plant. The height follows the target from 0.1 m to 0.3 m while the voltage rises from about 245 V to 730 V">
     </a>
     <figcaption>Following the same step on the realistic plant, with noise</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/disturbance-recovery.png" | relative_url }}">
       <img src="{{ "/assets/img/digital-lqr-maglev-controller/disturbance-recovery.png" | relative_url }}" alt="Height after a sudden 1 m/s downward push. It dips to about 0.08 m, rises to 0.126 m and settles back at 0.1 m within about three seconds">
     </a>
@@ -62,13 +62,13 @@ Beyond the step response, the controller tracked height changes well away from i
 ## Gallery
 
 <div class="gallery" style="--tile: 6 / 5">
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/operating-height.png" | relative_url }}">
       <img src="{{ "/assets/img/digital-lqr-maglev-controller/operating-height.png" | relative_url }}" alt="Power and stiffness ratio against operating height. Power grows from almost nothing at 0.1 m to 6.5 MW at 1 m, and the stiffness ratio climbs from 1000 to 1800">
     </a>
     <figcaption>Power use and stiffness both grow with height, which is why the design is centred on 0.1 m</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/kalman-estimates.png" | relative_url }}">
       <img src="{{ "/assets/img/digital-lqr-maglev-controller/kalman-estimates.png" | relative_url }}" alt="True and estimated velocity and coil current. The estimates follow the same shape with a small steady offset, about 0.02 m/s and 18 A">
     </a>

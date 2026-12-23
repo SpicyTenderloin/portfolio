@@ -52,19 +52,19 @@ A single efficiency figure doesn't explain how the converter behaves, so I group
     </a>
     <figcaption>The manufacturer's published block diagram</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/boost-losses.png" | relative_url }}">
       <img src="{{ "/assets/img/solar-inverter-reverse-engineering/boost-losses.png" | relative_url }}" alt="Constant, linear, and quadratic loss components plus total loss plotted against input current, with the customer's specified operating point marked">
     </a>
     <figcaption>Boost-stage losses grouped by how they scale with current</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/switching-harmonics.png" | relative_url }}">
       <img src="{{ "/assets/img/solar-inverter-reverse-engineering/switching-harmonics.png" | relative_url }}" alt="Bar chart of the switching harmonics around 33.3 kHz: 123 V at 50 Hz either side, 58 V at 150 Hz and 6 V at 250 Hz">
     </a>
     <figcaption>Switching harmonics landing where predicted, around 33.3 kHz and far from the 50 Hz output</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/inductor-ripple.png" | relative_url }}">
       <img src="{{ "/assets/img/solar-inverter-reverse-engineering/inductor-ripple.png" | relative_url }}" alt="Inductor ripple as a percentage of input current, falling from almost 600% at 1 A to 74% at the 8 A operating point. Below about 3 A the current reaches zero each cycle">
     </a>
@@ -76,7 +76,7 @@ A single efficiency figure doesn't explain how the converter behaves, so I group
     </a>
     <figcaption>A practice buck-converter simulation, building the modelling technique used on the boost stage</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/boost-converter-simulation.png" | relative_url }}">
       <img src="{{ "/assets/img/solar-inverter-reverse-engineering/boost-converter-simulation.png" | relative_url }}" alt="An online circuit simulator showing a boost converter schematic with a live output voltage waveform ramping up">
     </a>

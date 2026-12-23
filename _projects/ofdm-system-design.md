@@ -32,13 +32,13 @@ OFDM splits the data across many narrow subcarriers that overlap in frequency wi
 Every result depends on the channel model, so before reading anything into the error rates I checked that the simulated fading really followed a Rayleigh distribution and that the guard interval was longer than the channel's delay spread. With the model confirmed, the simulated error rates sat on the theoretical curves, and LDPC coding pulled the fading-channel curve most of the way back toward the clean-channel baseline.
 
 <div class="gallery" style="--tile: 10 / 7">
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/error-rate-theory.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/error-rate-theory.png" | relative_url }}" alt="Bit error rate against signal to noise ratio for clean and fading channels. Simulated points sit on the theoretical lines, scattering at the lowest error rates">
     </a>
     <figcaption>Simulated error rates against theory. The scatter at the far right comes from having very few errors to count</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/error-rate-ldpc.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/error-rate-ldpc.png" | relative_url }}" alt="Bit error rate for a clean channel, a fading channel, and a fading channel with LDPC coding. Coding cuts the error rate more than a hundredfold at 30 dB">
     </a>
@@ -55,19 +55,19 @@ Every result depends on the channel model, so before reading anything into the e
     </a>
     <figcaption>64-QAM constellation before and after channel equalisation</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/fading-distribution.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/fading-distribution.png" | relative_url }}" alt="Histogram of simulated channel gain lying along the theoretical Rayleigh curve">
     </a>
     <figcaption>Simulated fading matching the theoretical Rayleigh distribution</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/channel-echoes.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/channel-echoes.png" | relative_url }}" alt="Power and delay of each echo in the channel. The last arrives at about 250 ns, well before the guard interval ends at 1167 ns">
     </a>
     <figcaption>Every echo arrives well inside the guard interval</figcaption>
   </figure>
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/channel-gain.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/channel-gain.png" | relative_url }}" alt="Channel gain across the occupied band around 24 GHz, varying from +5 dB down to two deep nulls near -20 dB">
     </a>

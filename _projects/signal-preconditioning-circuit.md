@@ -39,7 +39,7 @@ Four op-amp stages in a row: a microphone interface, a buffer and pre-amplifier,
 The measured frequency response tracked the simulation, and with someone speaking into the microphone the output sat centred and used most of the ADC's input range, as designed.
 
 <div class="gallery" style="--tile: 14 / 9">
-  <figure class="plot plot-dark">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/simulated-gain.png" | relative_url }}">
       <img src="{{ "/assets/img/signal-preconditioning-circuit/simulated-gain.png" | relative_url }}" alt="Simulated gain from microphone to output: about 30 dB across the speech band, falling steeply above 3 kHz">
     </a>
