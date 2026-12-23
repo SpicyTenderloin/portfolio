@@ -10,9 +10,10 @@
 // out and lengthened by the printed part it passes through), which hides while it shows. The two share
 // the frame body's row in the legend (user, 2026-12-24), so a stand-in isn't listed under its own part.
 // Visibility is kept as a wanted flag per mesh, so the swap never fights the user's toggles.
-// A component label ending "(alternative)" starts hidden. The include's data-exclusive lists
-// groups of components (labels joined by "|", groups by ";") that never show together:
-// showing one hides the rest of its group.
+// A component label ending "(alternative)" starts hidden. The include's data-exclusive lists the
+// components that come in several versions, as "Folder name=label|label", groups split by ";". Only one
+// version of a group shows at a time, and the legend keeps them under one folder (user, 2026-12-24). The
+// folder's own button hides the version showing, or brings back the last one shown.
 // Viewers open with the parts list folded and, with data-livery, every control hidden but one
 // button (user, 2026-12-24). Clicking the model only paints while the controls show.
 // With data-livery set, a bar above the viewer switches between those category colours and a livery the
@@ -46,7 +47,7 @@ const PRINTED = ["mine", "claude", "online"]; // categories that can be painted
 const DEFAULT_PAINT = {
   body: [
     [/./, "w"],
-    [/bumper$|^Camera cover/, "p"],
+    [/bumper$|^Camera cap/, "p"],
     [/^(VTX guard|GPS and antenna mount|Capacitor)/, "c"],
     [/GPS pod$|Lower body|^XR4/, "y"],
     [/^Motor guards.*\/(Motor guard, f|F)ront/, "p"],
@@ -362,12 +363,23 @@ async function initViewer(container) {
       }
     }
 
-    const groups = (container.dataset.exclusive || "").split(";").filter(Boolean).map((g) => g.split("|"));
+    const groups = (container.dataset.exclusive || "").split(";").filter(Boolean).map((g) => {
+      const [name, labels] = g.split("=");
+      const versions = labels.split("|").map((label) => components.find((q) => plain(q.name) === label)).filter(Boolean);
+      // What the folder shows first: the version that starts visible, or else the newest (listed last).
+      const last = versions.find((q) => !/\(alternative\)$/.test(q.name)) || versions[versions.length - 1];
+      return { name, children: versions, last, folder: true };
+    }).filter((g) => g.children.length > 1);
+    const shows = (node) => meshesOf(node).some((m) => m.userData.wanted);
     const buttons = []; // [node, button]
 
     function refreshAll() {
       for (const [node, btn] of buttons) {
-        const meshes = meshesOf(node);
+        if (node.folder) {
+          node.last = node.children.find(shows) || node.last;
+          btn.firstChild.replaceWith(swatchFor(node.last.cat));
+        }
+        const meshes = meshesOf(node.folder ? node.last : node);
         const shown = meshes.filter((m) => m.userData.wanted).length;
         btn.setAttribute("aria-pressed", String(shown > 0));
         btn.classList.toggle("assembly-partial", shown > 0 && shown < meshes.length);
@@ -379,10 +391,10 @@ async function initViewer(container) {
       }
     }
     function hideRivals(comp) {
-      const group = groups.find((g) => g.includes(plain(comp.name)));
+      const group = groups.find((g) => g.children.includes(comp));
       if (!group) return;
-      components
-        .filter((q) => q !== comp && group.includes(plain(q.name)))
+      group.children
+        .filter((q) => q !== comp)
         .forEach((q) => meshesOf(q).forEach((m) => (m.userData.wanted = false)));
     }
     const glow = (surfaces, on) => surfaces.forEach((q) => q.material.emissive.setHex(on ? 0x333333 : 0x000000));
@@ -575,17 +587,20 @@ async function initViewer(container) {
       const btn = el("button", "assembly-toggle");
       btn.type = "button";
       btn.title = "Click to show or hide";
-      btn.append(swatchFor(node.cat), document.createTextNode(depth === 0 ? plain(node.name) : node.name));
-      const meshes = meshesOf(node);
+      // In a folder, "Motor guards v1" is just "v1".
+      const label = plain(node.name), short = comp && comp.folder && label.startsWith(`${comp.name} v`) ? label.slice(comp.name.length + 1) : label;
+      btn.append(swatchFor((node.folder ? node.last : node).cat), document.createTextNode(short));
+      const under = meshesOf(node);
       btn.addEventListener("click", () => {
-        const on = !meshes.some((m) => m.userData.wanted);
+        const on = !shows(node);
+        const meshes = node.folder && on ? meshesOf(node.last) : under;
         meshes.forEach((m) => (m.userData.wanted = on));
-        if (on) hideRivals(comp);
+        if (on && !node.folder) hideRivals(depth && !comp.folder ? comp : node);
         apply();
         refreshAll();
       });
-      btn.addEventListener("mouseenter", () => highlight(meshes, true));
-      btn.addEventListener("mouseleave", () => highlight(meshes, false));
+      btn.addEventListener("mouseenter", () => highlight(under, true));
+      btn.addEventListener("mouseleave", () => highlight(under, false));
       buttons.push([node, btn]);
       row.append(btn);
       li.append(row);
@@ -595,13 +610,13 @@ async function initViewer(container) {
       if (kids.length > 1 || (kids.length === 1 && !kids[0].mesh)) {
         const arrow = el("button", "assembly-expand", "▸");
         arrow.type = "button";
-        arrow.title = "Show the parts";
+        arrow.title = node.folder ? "Show the versions" : "Show the parts";
         arrow.setAttribute("aria-expanded", "false");
         const list = el("ul", "assembly-bodies");
         list.hidden = true;
-        const sorted = [...kids].sort((a, b) =>
+        const sorted = node.folder ? kids : [...kids].sort((a, b) =>
           !a.mesh === !b.mesh ? a.name.localeCompare(b.name, undefined, { numeric: true }) : a.mesh ? 1 : -1);
-        sorted.forEach((k) => list.append(render(k, comp, depth + 1)));
+        sorted.forEach((k) => list.append(render(k, node.folder || !comp || comp.folder ? node : comp, depth + 1)));
         arrow.addEventListener("click", () => {
           list.hidden = !list.hidden;
           arrow.setAttribute("aria-expanded", String(!list.hidden));
@@ -639,11 +654,11 @@ async function initViewer(container) {
     });
     legend.append(keyRow);
 
-    components.sort((a, b) => ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat));
-    for (const comp of components) {
-      if (/\(alternative\)$/.test(comp.name)) meshesOf(comp).forEach((m) => (m.userData.wanted = false));
-      legend.append(render(comp, comp, 0));
-    }
+    components.filter((c) => /\(alternative\)$/.test(c.name)).forEach((c) => meshesOf(c).forEach((m) => (m.userData.wanted = false)));
+    const rank = (node) => ORDER.indexOf((node.folder ? node.last : node).cat);
+    [...groups, ...components.filter((c) => !groups.some((g) => g.children.includes(c)))]
+      .sort((a, b) => rank(a) - rank(b))
+      .forEach((node) => legend.append(render(node, null, 0)));
     apply();
     refreshAll();
     fold.click();
