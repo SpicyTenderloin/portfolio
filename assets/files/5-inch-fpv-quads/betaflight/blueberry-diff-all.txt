@@ -13,7 +13,7 @@ defaults nosave
 board_name SPEEDYBEEF405V4
 manufacturer_id SPBE
 mcu_id 002c001b3433510830313938
-signature
+signature 
 
 # name: BlueBerry
 
@@ -72,6 +72,7 @@ set mag_align_pitch = 1580
 set mag_calibration = -81,-273,-29
 set fpv_mix_degrees = 20
 set blackbox_sample_rate = 1/2
+set motor_kv = 1855
 set dshot_bidir = ON
 set motor_pwm_protocol = DSHOT300
 set failsafe_procedure = GPS-RESCUE
@@ -87,33 +88,49 @@ set osd_rssi_dbm_alarm = -100
 set osd_alt_alarm = 120
 set osd_tim1 = 2562
 set osd_rssi_pos = 52
-set osd_link_quality_pos = 3109
+set osd_link_quality_pos = 3108
 set osd_rssi_dbm_pos = 3117
 set osd_tim_1_pos = 2081
 set osd_flymode_pos = 2104
-set osd_g_force_pos = 2626
+set osd_g_force_pos = 2628
 set osd_throttle_pos = 2562
 set osd_vtx_channel_pos = 42
-set osd_current_pos = 2594
-set osd_mah_drawn_pos = 3662
+set osd_current_pos = 2595
+set osd_mah_drawn_pos = 2653
 set osd_gps_speed_pos = 2498
-set osd_gps_sats_pos = 3149
-set osd_home_dir_pos = 2615
-set osd_home_dist_pos = 2617
+set osd_gps_sats_pos = 2094
+set osd_home_dir_pos = 2637
+set osd_home_dist_pos = 2638
 set osd_altitude_pos = 2530
 set osd_warnings_pos = 14708
-set osd_avg_cell_voltage_pos = 2647
-set osd_pos_hold_ready_pos = 2486
+set osd_avg_cell_voltage_pos = 2646
+set osd_pos_hold_ready_pos = 2113
 set osd_flip_arrow_pos = 2393
-set osd_core_temp_pos = 2089
-set osd_sys_warnings_pos = 2134
+set osd_core_temp_pos = 41
+set osd_sys_warnings_pos = 2132
 set osd_sys_vtx_temp_pos = 165
 set osd_stat_bitmask = 1080053304
 set i2c1_clockspeed_khz = 100
+set rpm_filter_q = 800
 set craft_name = BlueBerry
 set ap_hover_throttle = 1180
 
 profile 0
+
+# profile 0
+set dterm_lpf1_dyn_min_hz = 86
+set dterm_lpf1_dyn_max_hz = 172
+set dterm_lpf1_static_hz = 86
+set dterm_lpf2_static_hz = 172
+set i_pitch = 92
+set f_pitch = 137
+set i_roll = 88
+set f_roll = 132
+set i_yaw = 88
+set f_yaw = 132
+set simplified_i_gain = 110
+set simplified_feedforward_gain = 110
+set simplified_dterm_filter_multiplier = 115
 
 profile 1
 
