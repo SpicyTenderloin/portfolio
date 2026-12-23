@@ -883,6 +883,33 @@ a.lightbox-trigger {
   background: #0e1320;
 }
 
+/* RTTTL Quad Lab: the page takes the app's Jetski colours and width, so the two read as one */
+body:has(.quad-lab) {
+  --bg: #0b0d16;
+  --bg-card: #131622;
+  --border: #282d3d;
+  --accent: #20bce8;
+  --max-width: 1240px;
+}
+
+body:has(.quad-lab) .project-detail h1 {
+  font-style: italic;
+  font-weight: 800;
+}
+
+.app-embed.quad-lab iframe {
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+@media (min-width: 700px) {
+  .app-embed.quad-lab {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
 .app-embed-note {
   font-size: 0.9rem;
   color: var(--text-dim);
