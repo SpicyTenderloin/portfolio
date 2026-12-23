@@ -3,7 +3,7 @@ title: OFDM System Design
 description: Team-designed and simulated OFDM communications system, from QUT's Advanced Telecommunications unit.
 category: university
 status: "Analytical design study"
-thumbnail: /assets/img/ofdm-system-design/orthogonal-subcarriers.png
+thumbnail: /assets/img/ofdm-system-design/subcarrier-overlap.png
 skills:
   - MATLAB
   - Telecommunications
@@ -21,8 +21,8 @@ A small-team project from QUT's Advanced Telecommunications unit: design an OFDM
 OFDM splits the data across many narrow subcarriers that overlap in frequency without interfering, because each one peaks where all the others cross zero. Each subcarrier then sees a roughly flat slice of a channel that is far from flat overall, and a guard interval between symbols absorbs the multipath echoes.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/orthogonal-subcarriers.png" | relative_url }}">
-    <img src="{{ "/assets/img/ofdm-system-design/orthogonal-subcarriers.png" | relative_url }}" alt="Five OFDM subcarriers in the frequency domain, each a sinc-shaped spectrum peaking exactly where every other subcarrier crosses zero">
+  <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/subcarrier-overlap.png" | relative_url }}">
+    <img src="{{ "/assets/img/ofdm-system-design/subcarrier-overlap.png" | relative_url }}" alt="Three neighbouring OFDM subcarriers in the frequency domain, each peaking exactly where the others cross zero">
   </a>
   <figcaption>Each subcarrier's spectrum peaks exactly where every other subcarrier crosses zero</figcaption>
 </figure>
@@ -31,46 +31,46 @@ OFDM splits the data across many narrow subcarriers that overlap in frequency wi
 
 Every result depends on the channel model, so before reading anything into the error rates I checked that the simulated fading really followed a Rayleigh distribution and that the guard interval was longer than the channel's delay spread. With the model confirmed, the simulated error rates sat on the theoretical curves, and LDPC coding pulled the fading-channel curve most of the way back toward the clean-channel baseline.
 
-<div class="gallery" style="--tile: 4 / 3">
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/ber-awgn-vs-fading.png" | relative_url }}">
-      <img src="{{ "/assets/img/ofdm-system-design/ber-awgn-vs-fading.png" | relative_url }}" alt="Simulated vs theoretical bit-error-rate for AWGN and fading channels">
+<div class="gallery" style="--tile: 10 / 7">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/error-rate-theory.png" | relative_url }}">
+      <img src="{{ "/assets/img/ofdm-system-design/error-rate-theory.png" | relative_url }}" alt="Bit error rate against signal to noise ratio for clean and fading channels. Simulated points sit on the theoretical lines, scattering at the lowest error rates">
     </a>
-    <figcaption>Simulated against theoretical bit error rate, clean and fading channels</figcaption>
+    <figcaption>Simulated error rates against theory. The scatter at the far right comes from having very few errors to count</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/ber-with-ldpc.png" | relative_url }}">
-      <img src="{{ "/assets/img/ofdm-system-design/ber-with-ldpc.png" | relative_url }}" alt="Bit-error-rate improvement after adding LDPC forward error correction">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/error-rate-ldpc.png" | relative_url }}">
+      <img src="{{ "/assets/img/ofdm-system-design/error-rate-ldpc.png" | relative_url }}" alt="Bit error rate for a clean channel, a fading channel, and a fading channel with LDPC coding. Coding cuts the error rate more than a hundredfold at 30 dB">
     </a>
-    <figcaption>The improvement from LDPC coding</figcaption>
+    <figcaption>LDPC coding pays off above about 16 dB. Below that the two fading curves overlap, so only one is drawn</figcaption>
   </figure>
 </div>
 
 ## Gallery
 
-<div class="gallery" style="--tile: 16 / 9">
+<div class="gallery" style="--tile: 10 / 7">
   <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/qam-constellation.jpg" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/qam-constellation.jpg" | relative_url }}" alt="64-QAM constellation before and after channel equalisation">
     </a>
     <figcaption>64-QAM constellation before and after channel equalisation</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/rayleigh-envelope.png" | relative_url }}">
-      <img src="{{ "/assets/img/ofdm-system-design/rayleigh-envelope.png" | relative_url }}" alt="Histogram of simulated fading channel envelope amplitudes overlaid with the theoretical Rayleigh probability density function">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/fading-distribution.png" | relative_url }}">
+      <img src="{{ "/assets/img/ofdm-system-design/fading-distribution.png" | relative_url }}" alt="Histogram of simulated channel gain lying along the theoretical Rayleigh curve">
     </a>
     <figcaption>Simulated fading matching the theoretical Rayleigh distribution</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/channel-power-delay-profile.png" | relative_url }}">
-      <img src="{{ "/assets/img/ofdm-system-design/channel-power-delay-profile.png" | relative_url }}" alt="Power delay profile of the multipath channel used for simulation, compared against the guard interval length">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/channel-echoes.png" | relative_url }}">
+      <img src="{{ "/assets/img/ofdm-system-design/channel-echoes.png" | relative_url }}" alt="Power and delay of each echo in the channel. The last arrives at about 250 ns, well before the guard interval ends at 1167 ns">
     </a>
-    <figcaption>The channel's delay spread against the guard interval</figcaption>
+    <figcaption>Every echo arrives well inside the guard interval</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/channel-frequency-response.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/ofdm-system-design/channel-frequency-response.jpg" | relative_url }}" alt="Magnitude of the multipath channel's frequency response across the occupied bandwidth, showing deep frequency-selective nulls">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/channel-gain.png" | relative_url }}">
+      <img src="{{ "/assets/img/ofdm-system-design/channel-gain.png" | relative_url }}" alt="Channel gain across the occupied band around 24 GHz, varying from +5 dB down to two deep nulls near -20 dB">
     </a>
-    <figcaption>The multipath channel's frequency response, with the deep nulls OFDM is designed to cope with</figcaption>
+    <figcaption>The channel across the occupied band, with the deep nulls OFDM is designed to cope with</figcaption>
   </figure>
 </div>

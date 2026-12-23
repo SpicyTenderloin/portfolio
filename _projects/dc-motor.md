@@ -30,10 +30,10 @@ My part was the analysis. I wrote the MATLAB scripts that chose the wire gauge, 
 Spinning the finished motor as a generator gave its real motor constant. The magnetic circuit turned out far stronger than our model predicted, close to its physical limit. The real bottleneck was the home-made brushes and commutator: their resistance was many times the theoretical value, with visible arcing, and they kept peak efficiency below 1%.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/measured-motor-constant.png" | relative_url }}">
-    <img src="{{ "/assets/img/dc-motor/measured-motor-constant.png" | relative_url }}" alt="Measured supply voltage against angular speed, compared with the theoretical prediction and the physical upper bound on motor constant">
+  <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/voltage-vs-speed.png" | relative_url }}">
+    <img src="{{ "/assets/img/dc-motor/voltage-vs-speed.png" | relative_url }}" alt="Measured supply voltage against motor speed. The points climb from 5 V at 633 RPM to 19 V at 1416 RPM, far above the lines for the design prediction and the physical limit without losses">
   </a>
-  <figcaption>Measured data sitting much closer to the physical upper bound than the original prediction</figcaption>
+  <figcaption>Voltage needed to reach each speed. Everything above the lines was lost in the windings, brushes and commutator instead of turning into speed</figcaption>
 </figure>
 
 ## Gallery
@@ -69,10 +69,10 @@ Spinning the finished motor as a generator gave its real motor constant. The mag
     </a>
     <figcaption>The magnetic circuit behind the design</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/simulated-speed-transient.png" | relative_url }}">
-      <img src="{{ "/assets/img/dc-motor/simulated-speed-transient.png" | relative_url }}" alt="Simulated transient speed response of the motor across a sweep of air gap lengths">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/simulated-run-up.png" | relative_url }}">
+      <img src="{{ "/assets/img/dc-motor/simulated-run-up.png" | relative_url }}" alt="Simulated motor speed against time for air gaps of 1, 5.5 and 10 mm, settling at about 3360, 3930 and 4370 RPM, above the 2000 RPM limit">
     </a>
-    <figcaption>Simulated speed response across a range of air gaps</figcaption>
+    <figcaption>Simulated run-up at 5.3 V: a wider air gap weakens the field, so the motor spins faster</figcaption>
   </figure>
 </div>

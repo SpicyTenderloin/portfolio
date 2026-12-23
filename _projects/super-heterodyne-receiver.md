@@ -32,31 +32,31 @@ The receiver splits the band into four channels, each with its own switched filt
 The IF decides how close the two biggest threats, the image band and third-order mixer spurs, get to the wanted signal. Instead of picking it by rule of thumb, I wrote a MATLAB sweep that scored every candidate IF on its worst-case distance from both, across all four channels, and chose the best one. I then modelled a real mixer's unwanted products and confirmed none of them lands on the IF anywhere in the local oscillator's tuning range.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/if-sweep.png" | relative_url }}">
-    <img src="{{ "/assets/img/super-heterodyne-receiver/if-sweep.png" | relative_url }}" alt="Distance to the image band and distance to the nearest third-order spur band plotted against candidate IF, with the chosen IF marked at the crossover point">
+  <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/if-selection.png" | relative_url }}">
+    <img src="{{ "/assets/img/super-heterodyne-receiver/if-selection.png" | relative_url }}" alt="Smallest distance to the image band and to the nearest third-order spur band, plotted against intermediate frequency, with the chosen 0.6 GHz marked where the two lines cross">
   </a>
-  <figcaption>Distance to the image band rises with IF while distance to the nearest spur band falls; the chosen IF sits where the worst case is best</figcaption>
+  <figcaption>A higher IF moves the image band away but brings the spurs closer. The chosen IF is where the worse of the two is best</figcaption>
 </figure>
 
 ## Gallery
 
-<div class="gallery" style="--tile: 2 / 1">
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/spurs-channel1-max.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/super-heterodyne-receiver/spurs-channel1-max.jpg" | relative_url }}" alt="Mixer output spurious products with the local oscillator at its maximum value">
+<div class="gallery" style="--tile: 10 / 7">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch1-high.png" | relative_url }}">
+      <img src="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch1-high.png" | relative_url }}" alt="First, second and third order mixer products for channel 1 with the local oscillator at 4.1 GHz. Only the wanted second-order product reaches the IF">
     </a>
-    <figcaption>Mixer spurs on the lowest channel, local oscillator at its maximum</figcaption>
+    <figcaption>Channel 1 with the oscillator at 4.1 GHz: only the wanted product reaches the IF</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/spurs-channel1-min.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/super-heterodyne-receiver/spurs-channel1-min.jpg" | relative_url }}" alt="Mixer output spurious products with the local oscillator at its minimum value">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch1-low.png" | relative_url }}">
+      <img src="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch1-low.png" | relative_url }}" alt="First, second and third order mixer products for channel 1 with the local oscillator at 3.6 GHz. Only the wanted second-order product reaches the IF">
     </a>
-    <figcaption>The same channel, local oscillator at its minimum</figcaption>
+    <figcaption>The same channel with the oscillator at 3.6 GHz</figcaption>
   </figure>
   <figure class="wide">
-    <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/spurs-channel4-max.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/super-heterodyne-receiver/spurs-channel4-max.jpg" | relative_url }}" alt="Mixer output spurious products for the top channel, with the local oscillator at its maximum value">
+    <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch4-low.png" | relative_url }}">
+      <img src="{{ "/assets/img/super-heterodyne-receiver/mixer-products-ch4-low.png" | relative_url }}" alt="First, second and third order mixer products for channel 4 with the local oscillator at 3.9 GHz. Only the wanted second-order product reaches the IF">
     </a>
-    <figcaption>The top channel of the band</figcaption>
+    <figcaption>The top channel, with the oscillator at 3.9 GHz</figcaption>
   </figure>
 </div>

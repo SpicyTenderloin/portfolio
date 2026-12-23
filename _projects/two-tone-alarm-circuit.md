@@ -46,11 +46,11 @@ One hex Schmitt-trigger IC runs two relaxation oscillators. The slow one decides
 The datasheet's oscillator equations gave the starting values, but they assume a supply voltage the circuit's 3 V battery doesn't provide, so I refined the values in LTspice and checked them on the bench with an oscilloscope. The measured tone switching, control oscillator and switching edge all matched the simulation.
 
 <div class="gallery" style="--tile: 14 / 9">
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/sim-tone-switching.png" | relative_url }}">
-      <img src="{{ "/assets/img/two-tone-alarm-circuit/sim-tone-switching.png" | relative_url }}" alt="LTspice simulation of the buzzer switching between tones">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/simulated-tone-change.png" | relative_url }}">
+      <img src="{{ "/assets/img/two-tone-alarm-circuit/simulated-tone-change.png" | relative_url }}" alt="Simulated control and buzzer voltages. When the control goes high, the buzzer switches from about 2.2 kHz to 4.5 kHz">
     </a>
-    <figcaption>LTspice simulation of the buzzer switching between tones</figcaption>
+    <figcaption>The buzzer changing tone in the LTspice simulation</figcaption>
   </figure>
   <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/scope-tone-switching.png" | relative_url }}">
@@ -63,9 +63,9 @@ The datasheet's oscillator equations gave the starting values, but they assume a
 ## Gallery
 
 <div class="gallery" style="--tile: 14 / 9">
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/sim-control-oscillator.png" | relative_url }}">
-      <img src="{{ "/assets/img/two-tone-alarm-circuit/sim-control-oscillator.png" | relative_url }}" alt="LTspice simulation of the control oscillator frequency">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/simulated-control-oscillator.png" | relative_url }}">
+      <img src="{{ "/assets/img/two-tone-alarm-circuit/simulated-control-oscillator.png" | relative_url }}" alt="Simulated control oscillator: a 3 V square wave at about 10 Hz">
     </a>
     <figcaption>Control oscillator, simulated</figcaption>
   </figure>
@@ -75,9 +75,9 @@ The datasheet's oscillator equations gave the starting values, but they assume a
     </a>
     <figcaption>Control oscillator, measured</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/sim-falling-edge.png" | relative_url }}">
-      <img src="{{ "/assets/img/two-tone-alarm-circuit/sim-falling-edge.png" | relative_url }}" alt="LTspice simulation of the falling edge triggering a tone change">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/simulated-falling-edge.png" | relative_url }}">
+      <img src="{{ "/assets/img/two-tone-alarm-circuit/simulated-falling-edge.png" | relative_url }}" alt="Simulated control and buzzer voltages. When the control goes low, the buzzer drops from about 4.5 kHz back to 2.2 kHz">
     </a>
     <figcaption>The edge that triggers a tone change, simulated</figcaption>
   </figure>

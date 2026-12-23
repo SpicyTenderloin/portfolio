@@ -41,8 +41,8 @@ A single efficiency figure doesn't explain how the converter behaves, so I group
 
 <div class="gallery" style="--tile: 3 / 2">
   <figure class="wide">
-    <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/full-system-simulation.png" | relative_url }}">
-      <img src="{{ "/assets/img/solar-inverter-reverse-engineering/full-system-simulation.png" | relative_url }}" alt="Combined boost-plus-inverter simulation showing a clean AC output from the PV input">
+    <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/simulated-inverter-output.png" | relative_url }}">
+      <img src="{{ "/assets/img/solar-inverter-reverse-engineering/simulated-inverter-output.png" | relative_url }}" alt="Simulated voltages over one 20 ms mains cycle: a smooth AC output peaking near 308 V, with the DC bus steady near 392 V and the solar input near 282 V">
     </a>
     <figcaption>Both stages simulated together: clean AC out from the solar input</figcaption>
   </figure>
@@ -58,17 +58,17 @@ A single efficiency figure doesn't explain how the converter behaves, so I group
     </a>
     <figcaption>Boost-stage losses grouped by how they scale with current</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/harmonic-sidebands.png" | relative_url }}">
-      <img src="{{ "/assets/img/solar-inverter-reverse-engineering/harmonic-sidebands.png" | relative_url }}" alt="Simulated switching harmonic sidebands of the full-bridge inverter output">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/switching-harmonics.png" | relative_url }}">
+      <img src="{{ "/assets/img/solar-inverter-reverse-engineering/switching-harmonics.png" | relative_url }}" alt="Bar chart of the switching harmonics around 33.3 kHz: 123 V at 50 Hz either side, 58 V at 150 Hz and 6 V at 250 Hz">
     </a>
-    <figcaption>Switching harmonics landing where predicted, clear of the 50 Hz output</figcaption>
+    <figcaption>Switching harmonics landing where predicted, around 33.3 kHz and far from the 50 Hz output</figcaption>
   </figure>
-  <figure class="plot">
-    <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/inductor-ripple-analysis.png" | relative_url }}">
-      <img src="{{ "/assets/img/solar-inverter-reverse-engineering/inductor-ripple-analysis.png" | relative_url }}" alt="Boost converter inductor ripple analysis across the input current range">
+  <figure class="plot plot-dark">
+    <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/inductor-ripple.png" | relative_url }}">
+      <img src="{{ "/assets/img/solar-inverter-reverse-engineering/inductor-ripple.png" | relative_url }}" alt="Inductor ripple as a percentage of input current, falling from almost 600% at 1 A to 74% at the 8 A operating point. Below about 3 A the current reaches zero each cycle">
     </a>
-    <figcaption>Inductor ripple across the input current range</figcaption>
+    <figcaption>Inductor ripple across the input current range. The customer runs well clear of the point where current drops to zero</figcaption>
   </figure>
   <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/solar-inverter-reverse-engineering/buck-converter-practice-sim.png" | relative_url }}">

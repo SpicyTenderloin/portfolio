@@ -41,9 +41,9 @@ The Pixhawk handled flight control. The Pi ran ROS and the mission logic, took i
 
 A camera only sees a strip of ground at a time, so a hand-drawn flight path can easily leave gaps. I wrote a Python planner that spaces the passes from the camera's footprint at the planned altitude and a set overlap, so the whole area is covered, and builds the takeoff and return legs into the same plan.
 
-<figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/search-and-rescue-uas/flight-plan-topdown.png" | relative_url }}">
-    <img src="{{ "/assets/img/search-and-rescue-uas/flight-plan-topdown.png" | relative_url }}" alt="Top-down plot of the generated search pattern, showing the waypoint path and overlapping camera footprints covering the flight area">
+<figure class="figure-tall" style="--tall: 700px">
+  <a class="lightbox-trigger" href="{{ "/assets/img/search-and-rescue-uas/search-pattern.png" | relative_url }}">
+    <img src="{{ "/assets/img/search-and-rescue-uas/search-pattern.png" | relative_url }}" alt="Top-down plot of the generated search pattern: five passes with overlapping camera footprints covering the whole search area, starting and finishing at the same point">
   </a>
   <figcaption>The generated search pattern: overlapping camera footprints with no gaps</figcaption>
 </figure>
