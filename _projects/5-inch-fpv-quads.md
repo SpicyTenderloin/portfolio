@@ -54,7 +54,7 @@ Blueberry is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV mo
 
 I designed the blue parts in Fusion. The green ones (the camera mount and cover, the stack and VTX guards, and v2 of the GPS and antenna mount) are AI-assisted designs, made with Claude. They share one style, so the quad reads as a single piece from nose to tail. All of them except the original camera cover are prototypes and haven't been printed yet. The frame (the open-source TBS Source One V5) and the orange camera mount, which is the one on the quad now, aren't my designs.
 
-{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" exclusive="GPS and antenna mount v1|GPS and antenna mount v2 (AI enhanced, prototype);Camera mount and bumpers (prototype)|O4 Pro camera mount, not my design" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts. The camera mount and the GPS mount each show one version at a time." %}
+{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" livery="true" exclusive="GPS and antenna mount v1|GPS and antenna mount v2 (AI enhanced, prototype);Camera mount and bumpers (prototype)|O4 Pro camera mount, not my design" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts. The camera mount and the GPS mount each show one version at a time." %}
 
 <div class="parts-table" markdown="1">
 

@@ -748,6 +748,8 @@ a.lightbox-trigger {
   max-height: calc(100% - 1.2rem);
   max-width: 46%;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 .assembly-legend ul {
   list-style: none;
@@ -849,7 +851,7 @@ a.lightbox-trigger {
   cursor: pointer;
 }
 .livery-stripes { display: none; margin-left: 2.8rem; font-size: 0.75rem; color: var(--text-dim); }
-.livery-stripes span { margin-bottom: 0.25rem; }
+.livery-stripes span { margin-bottom: 0.25rem; padding: 0 0.35rem; border-radius: 4px; background: var(--bg-card); }
 .assembly-livery .livery-square { display: block; }
 .assembly-livery .livery-stripes { display: flex; }
 .assembly-livery .livery-paintable .assembly-swatch,

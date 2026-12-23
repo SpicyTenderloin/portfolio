@@ -36,7 +36,7 @@ const FILAMENTS = {
 };
 const PRINTED = ["mine", "claude", "online"]; // categories that can be painted
 const DEFAULT_PAINT = { body: "w", stripes: "k" };
-const STRIPED = /^(Stack guard,|VTX guard,|Camera cover|GPS pod)/;
+const STRIPED = /^(Stack guard,|VTX guard,|GPS pod)/;
 const clean = (s) => (s || "").replace(/_/g, " ").trim();
 const plain = (label) => label.replace(/ \(alternative\)$/, "");
 
@@ -158,7 +158,8 @@ async function initViewer(container) {
     renderer.setSize(container.clientWidth, container.clientHeight);
     container.prepend(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x444455, 1.1));
+    const sky = new THREE.HemisphereLight(0xffffff, 0x444455, 1.1);
+    scene.add(sky);
     const key = new THREE.DirectionalLight(0xffffff, 1.4);
     key.position.set(150, 250, 200);
     scene.add(key);
@@ -388,6 +389,9 @@ async function initViewer(container) {
         byDesigner.setAttribute("aria-pressed", String(!on));
         byLivery.setAttribute("aria-pressed", String(on));
         tools.hidden = !on;
+        // Brighter, more even light, so the colours look like the filament.
+        sky.intensity = on ? 2.4 : 1.1;
+        sky.groundColor.setHex(on ? 0x8a8a92 : 0x444455);
         hover([]);
         refresh();
       }
