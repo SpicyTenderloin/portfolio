@@ -20,6 +20,8 @@
 // raised (or sunken) stripes on the STRIPED parts take their own colour. The livery is kept in the
 // browser, and "Copy link" puts it in a ?livery= address, three characters of part name hash and
 // one of colour per painted piece, so renamed parts just fall back to the default.
+// A second GLB (the include's "extra") can add bought parts such as motors. Bodies in the "bought" category keep the
+// materials in their GLB, lit by a studio reflection so metal looks like metal, and can't be painted.
 const CATEGORIES = {
   mine: { name: "My designs", color: 0x2f7fe0, metalness: 0.05, roughness: 0.6 },
   claude: { name: "AI-assisted design", color: 0x19b996, metalness: 0.05, roughness: 0.6 },
@@ -27,8 +29,9 @@ const CATEGORIES = {
   frame: { name: "Frame (open source)", color: 0x2a2c30, metalness: 0.25, roughness: 0.45 },
   pad: { name: "Battery pad", color: 0x4a4c50, metalness: 0, roughness: 0.9 },
   screws: { name: "Screws", color: 0xc8ccd2, metalness: 0.85, roughness: 0.3 },
+  bought: { name: "Bought parts (real colours)", color: 0x6f7f95, metalness: 0.2, roughness: 0.5 },
 };
-const ORDER = ["mine", "claude", "online", "frame", "pad", "screws"];
+const ORDER = ["mine", "claude", "online", "bought", "frame", "pad", "screws"];
 // The PETG spools, plus black and white. The keys go in saved liveries and links: don't change them.
 const FILAMENTS = {
   c: { name: "Vivid Cyan", color: 0x14b2c0 },
@@ -217,12 +220,18 @@ async function initViewer(container) {
   container.appendChild(status);
 
   try {
-    const [THREE, { OrbitControls }, { GLTFLoader }] = await Promise.all([
+    const extraSrc = container.dataset.extraSrc;
+    const [THREE, { OrbitControls }, { GLTFLoader }, { RoomEnvironment }] = await Promise.all([
       import("three"),
       import("three/addons/controls/OrbitControls.js"),
       import("three/addons/loaders/GLTFLoader.js"),
+      extraSrc ? import("three/addons/environments/RoomEnvironment.js") : {},
     ]);
-    const gltf = await new GLTFLoader().loadAsync(container.dataset.glbSrc);
+    const [gltf, extra] = await Promise.all([
+      new GLTFLoader().loadAsync(container.dataset.glbSrc),
+      // The quad still shows if the bought parts don't load.
+      extraSrc ? new GLTFLoader().loadAsync(extraSrc).catch((err) => console.warn("Bought parts didn't load", err)) : null,
+    ]);
     status.remove();
 
     const scene = new THREE.Scene();
@@ -242,6 +251,12 @@ async function initViewer(container) {
     scene.add(fill);
 
     const model = gltf.scene;
+    let studio = null;
+    if (extra) {
+      model.add(...extra.scene.children);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      studio = pmrem.fromScene(new RoomEnvironment(renderer), 0.03).texture;
+    }
     scene.add(model);
 
     // Build the tree: components -> optional subgroups -> bodies.
@@ -273,7 +288,14 @@ async function initViewer(container) {
         }
       }
       const c = CATEGORIES[cat];
-      const material = () => new THREE.MeshStandardMaterial({ color: c.color, metalness: c.metalness, roughness: c.roughness });
+      const own = o.material;
+      const material = () => {
+        if (cat !== "bought") return new THREE.MeshStandardMaterial({ color: c.color, metalness: c.metalness, roughness: c.roughness });
+        const m = own.clone();
+        m.envMap = studio;
+        m.envMapIntensity = 0.8;
+        return m;
+      };
       const name = clean(body) || comp.name;
       const stripes = livery && PRINTED.includes(cat) && STRIPED.test(plain(name)) ? findStripes(o.geometry, plain(name).startsWith("Motor guard,")) : [];
       const normals = creasedNormals(o.geometry);
@@ -302,7 +324,7 @@ async function initViewer(container) {
     const box = new THREE.Box3().setFromObject(model);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3()).length();
-    camera.position.copy(center).add(new THREE.Vector3(0.55, 0.45, 0.7).multiplyScalar(size * 1.2));
+    camera.position.copy(center).add(new THREE.Vector3(0.55, 0.45, 0.7).multiplyScalar(size * (extra ? 0.95 * Math.max(1, 1.2 / camera.aspect) : 1.2))); // props reach the sides on a phone
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(center);
     controls.enableDamping = true;
