@@ -12,6 +12,11 @@
 // A component label ending "(alternative)" starts hidden. The include's data-exclusive lists
 // groups of components (labels joined by "|", groups by ";") that never show together:
 // showing one hides the rest of its group.
+// With data-livery set, a bar above the viewer switches from those category colours to a livery the
+// visitor paints: pick a filament, then click a part on the model or its square in the list. The
+// raised (or sunken) stripes on the STRIPED parts take their own colour. The livery is kept in the
+// browser, and "Copy link" puts it in a ?livery= address, three characters of part name hash and
+// one of colour per painted piece, so renamed parts just fall back to the default.
 const CATEGORIES = {
   mine: { name: "My designs", color: 0x2f7fe0, metalness: 0.05, roughness: 0.6 },
   claude: { name: "AI-assisted design", color: 0x19b996, metalness: 0.05, roughness: 0.6 },
@@ -21,6 +26,17 @@ const CATEGORIES = {
   screws: { name: "Screws", color: 0xc8ccd2, metalness: 0.85, roughness: 0.3 },
 };
 const ORDER = ["mine", "claude", "online", "frame", "pad", "screws"];
+// The PETG spools, plus black and white. The keys go in saved liveries and links: don't change them.
+const FILAMENTS = {
+  c: { name: "Vivid Cyan", color: 0x14b2c0 },
+  p: { name: "Hot Pink", color: 0xff007f },
+  y: { name: "Yellow", color: 0xffff00 },
+  k: { name: "Black", color: 0x17181a },
+  w: { name: "White", color: 0xf4f4f2 },
+};
+const PRINTED = ["mine", "claude", "online"]; // categories that can be painted
+const DEFAULT_PAINT = { body: "w", stripes: "k" };
+const STRIPED = /^(Stack guard,|VTX guard,|Camera cover|GPS pod)/;
 const clean = (s) => (s || "").replace(/_/g, " ").trim();
 const plain = (label) => label.replace(/ \(alternative\)$/, "");
 
@@ -31,6 +47,89 @@ function el(tag, cls, text) {
   return e;
 }
 
+const hex = (color) => `#${color.toString(16).padStart(6, "0")}`;
+const hash3 = (s) => {
+  let h = 2166136261;
+  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  return (h % 46656).toString(36).padStart(3, "0");
+};
+
+// Finds the stripes on a printed part from its triangles, so nothing in the CAD has to mark them.
+// Faces are grouped into smooth patches split at sharp edges. A stripe is a narrow patch with only
+// outside corners round it (a raised rib) or only inside corners (a groove). Its 0.6 mm side walls
+// go with it. Returns one flag per triangle.
+function findStripes(geometry) {
+  const pos = geometry.attributes.position, idx = geometry.index;
+  const n = idx.count / 3;
+  const ids = new Map(), weld = [];
+  for (let i = 0; i < pos.count; i++) {
+    const k = [pos.getX(i), pos.getY(i), pos.getZ(i)].map((v) => Math.round(v * 1000)).join();
+    if (!ids.has(k)) ids.set(k, i);
+    weld.push(ids.get(k));
+  }
+  const P = (i) => [pos.getX(i), pos.getY(i), pos.getZ(i)];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const faces = [], edges = new Map();
+  for (let f = 0; f < n; f++) {
+    const v = [0, 1, 2].map((k) => weld[idx.getX(3 * f + k)]);
+    const c = cross(sub(P(v[1]), P(v[0])), sub(P(v[2]), P(v[0])));
+    const len = Math.hypot(...c) || 1e-12;
+    faces.push({ v, area: len / 2, normal: c.map((q) => q / len) });
+    for (let k = 0; k < 3; k++) {
+      const a = v[k], b = v[(k + 1) % 3], key = a < b ? `${a},${b}` : `${b},${a}`;
+      if (!edges.has(key)) edges.set(key, []);
+      edges.get(key).push(f);
+    }
+  }
+  const root = faces.map((_, i) => i);
+  const find = (i) => {
+    while (root[i] !== i) i = root[i] = root[root[i]];
+    return i;
+  };
+  const sharp = [];
+  for (const [key, pair] of edges) {
+    if (pair.length !== 2) continue;
+    const [f, g] = pair, [a, b] = key.split(",").map(Number);
+    if (dot(faces[f].normal, faces[g].normal) > 0.9) root[find(f)] = find(g);
+    else {
+      const apex = faces[g].v.find((q) => q !== a && q !== b);
+      const convex = dot(faces[f].normal, sub(P(apex), P(a))) < 0;
+      sharp.push({ f, g, convex, length: Math.hypot(...sub(P(a), P(b))) });
+    }
+  }
+  const patches = new Map();
+  faces.forEach((face, f) => {
+    const id = find(f);
+    if (!patches.has(id)) patches.set(id, { area: 0, normal: [0, 0, 0], x: 0, out: 0, in: 0, next: new Map() });
+    const p = patches.get(id);
+    p.area += face.area;
+    face.normal.forEach((q, k) => (p.normal[k] += q * face.area));
+    p.x += (P(face.v[0])[0] + P(face.v[1])[0] + P(face.v[2])[0]) / 3 * face.area;
+  });
+  for (const { f, g, convex, length } of sharp) {
+    const a = find(f), b = find(g);
+    if (a === b) continue;
+    for (const [p, q] of [[a, b], [b, a]]) {
+      patches.get(p)[convex ? "out" : "in"] += length;
+      patches.get(p).next.set(q, (patches.get(p).next.get(q) || 0) + length);
+    }
+  }
+  const chosen = new Set();
+  for (const [id, p] of patches) {
+    const edge = p.out + p.in;
+    const outward = (p.normal[0] / p.area) * Math.sign(p.x);
+    const width = (2 * p.area) / edge;
+    const raised = p.in < 0.02 * edge && outward > 0.5;
+    const sunken = p.out < 0.02 * edge && p.normal[1] / p.area > 0.3;
+    if (!(raised || sunken) || p.area < 4 || p.area > 80 || width < 0.6 || width > 2.2) continue;
+    chosen.add(id);
+    for (const [q, shared] of p.next) if (patches.get(q).area < shared * 1.1) chosen.add(q);
+  }
+  return faces.map((_, f) => chosen.has(find(f)));
+}
+
 function meshesOf(node) {
   return node.mesh ? [node.mesh] : node.children.flatMap(meshesOf);
 }
@@ -39,6 +138,7 @@ async function initViewer(container) {
   if (container.dataset.ready) return;
   container.dataset.ready = "1";
   const legend = container.querySelector(".assembly-legend");
+  const livery = container.dataset.livery === "true";
   const status = el("p", "step-viewer-status", "Loading 3D model...");
   container.appendChild(status);
 
@@ -98,11 +198,27 @@ async function initViewer(container) {
         }
       }
       const c = CATEGORIES[cat];
-      o.material = new THREE.MeshStandardMaterial({ color: c.color, metalness: c.metalness, roughness: c.roughness });
+      const material = () => new THREE.MeshStandardMaterial({ color: c.color, metalness: c.metalness, roughness: c.roughness });
+      const name = clean(body) || comp.name;
+      const stripes = livery && PRINTED.includes(cat) && STRIPED.test(plain(name)) ? findStripes(o.geometry) : [];
       // Flat shading from the exact STL triangles, so sharp edges stay sharp.
       o.geometry = o.geometry.toNonIndexed();
+      const surfaces = [{ key: `${plain(comp.name)}/${plain(name)}`, kind: "body", cat, material: material() }];
+      if (stripes.includes(true)) {
+        // Body triangles first, then the stripes, each drawn with its own material.
+        const src = o.geometry.attributes.position.array, order = stripes.map((_, f) => f).sort((a, b) => stripes[a] - stripes[b]);
+        const out = new Float32Array(src.length);
+        order.forEach((f, i) => out.set(src.subarray(9 * f, 9 * f + 9), 9 * i));
+        o.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(out, 3));
+        const split = 3 * stripes.filter((q) => !q).length;
+        o.geometry.addGroup(0, split, 0);
+        o.geometry.addGroup(split, 3 * stripes.length - split, 1);
+        surfaces.push({ key: `${surfaces[0].key}#stripes`, kind: "stripes", cat, material: material() });
+      }
       o.geometry.computeVertexNormals();
-      parent.children.push({ name: clean(body) || comp.name, cat, mesh: o });
+      o.material = surfaces.length > 1 ? surfaces.map((q) => q.material) : surfaces[0].material;
+      o.userData.surfaces = surfaces;
+      parent.children.push({ name, cat, mesh: o });
     });
 
     const box = new THREE.Box3().setFromObject(model);
@@ -154,12 +270,183 @@ async function initViewer(container) {
         .filter((q) => q !== comp && group.includes(plain(q.name)))
         .forEach((q) => meshesOf(q).forEach((m) => (m.userData.wanted = false)));
     }
-    const highlight = (meshes, on) => meshes.forEach((m) => m.material.emissive.setHex(on ? 0x333333 : 0x000000));
+    const glow = (surfaces, on) => surfaces.forEach((q) => q.material.emissive.setHex(on ? 0x333333 : 0x000000));
+    const surfacesOf = (node) => meshesOf(node).flatMap((m) => m.userData.surfaces);
+    const highlight = (meshes, on) => glow(meshes.flatMap((m) => m.userData.surfaces), on);
+    const paint = livery ? createLivery() : null;
     const swatchFor = (cat) => {
       const sw = el("span", "assembly-swatch");
       sw.style.background = `#${new THREE.Color(CATEGORIES[cat].color).getHexString()}`;
       return sw;
     };
+
+    // The livery: which filament each printed surface has, the bar that switches it on, and painting.
+    function createLivery() {
+      const printed = components.flatMap(surfacesOf).filter((q) => PRINTED.includes(q.cat));
+      const storeKey = `livery:${container.dataset.glbSrc.split("?")[0]}`;
+      const squares = []; // [surfaces, button]
+      const history = [];
+      let brush = "c", on = false, design = {};
+      const of = (q) => design[q.key] || DEFAULT_PAINT[q.kind];
+
+      const fromLink = new URLSearchParams(location.search).get("livery");
+      const read = (code) => {
+        const found = {};
+        for (const [, h, f] of (code || "").matchAll(/([0-9a-z]{3})([a-z])/g)) {
+          const q = FILAMENTS[f] && printed.find((s) => hash3(s.key) === h);
+          if (q) found[q.key] = f;
+        }
+        return found;
+      };
+      const code = () => printed.map((q) => hash3(q.key) + of(q)).join("");
+      try {
+        design = read(fromLink || localStorage.getItem(storeKey));
+      } catch { /* storage blocked: start from the default */ }
+
+      function refresh() {
+        for (const q of printed) q.material.color.setHex(on ? FILAMENTS[of(q)].color : CATEGORIES[q.cat].color);
+        for (const [surfaces, btn] of squares) {
+          const used = [...new Set(surfaces.map(of))];
+          const step = 100 / used.length;
+          btn.style.background = `linear-gradient(135deg, ${used.map((f, i) => `${hex(FILAMENTS[f].color)} ${i * step}% ${(i + 1) * step}%`).join(", ")})`;
+          btn.setAttribute("aria-label", `Paint ${btn.dataset.part}, now ${used.map((f) => FILAMENTS[f].name).join(" and ")}`);
+        }
+        undo.disabled = !history.length;
+      }
+      function change(next) {
+        history.push(design);
+        design = next;
+        changed();
+      }
+      function changed() {
+        refresh();
+        try {
+          localStorage.setItem(storeKey, code());
+        } catch { /* storage blocked: the livery lasts until the page closes */ }
+        // Once it differs from the link it came from, the address must not bring the old one back.
+        const url = new URL(location.href);
+        if (url.searchParams.has("livery")) {
+          url.searchParams.delete("livery");
+          window.history.replaceState(null, "", url);
+        }
+      }
+      function apply(surfaces) {
+        if (surfaces.every((q) => of(q) === brush)) return;
+        change({ ...design, ...Object.fromEntries(surfaces.map((q) => [q.key, brush])) });
+      }
+
+      const bar = el("div", "livery-bar");
+      const button = (text, title, click) => {
+        const b = el("button", "livery-button", text);
+        b.type = "button";
+        b.title = title;
+        b.addEventListener("click", click);
+        return b;
+      };
+      const modes = el("div", "livery-group");
+      modes.setAttribute("role", "group");
+      modes.setAttribute("aria-label", "Colour the parts by");
+      const byDesigner = button("By designer", "Colour the parts by who designed them", () => setMode(false));
+      const byLivery = button("Livery", "Colour the parts as they will be printed", () => setMode(true));
+      modes.append(byDesigner, byLivery);
+
+      const tools = el("div", "livery-group livery-tools");
+      const brushes = Object.entries(FILAMENTS).map(([f, { name, color }]) => {
+        const b = button("", name, () => {
+          brush = f;
+          refreshBrush();
+        });
+        b.className = "livery-filament";
+        b.style.background = hex(color);
+        b.setAttribute("aria-label", name);
+        return [f, b];
+      });
+      const refreshBrush = () => brushes.forEach(([f, b]) => b.setAttribute("aria-pressed", String(f === brush)));
+      const undo = button("Undo", "Undo the last change", () => {
+        design = history.pop();
+        changed();
+      });
+      const reset = button("Reset", "Back to white parts with black stripes (Undo brings yours back)", () => change({}));
+      const copy = button("Copy link", "Copy a link that opens this livery", async () => {
+        const url = new URL(location.href);
+        url.searchParams.set("livery", code());
+        try {
+          await navigator.clipboard.writeText(url.href);
+          copy.textContent = "Copied";
+          setTimeout(() => (copy.textContent = "Copy link"), 1500);
+        } catch {
+          window.prompt("Copy this link:", url.href);
+        }
+      });
+      tools.append(...brushes.map(([, b]) => b), undo, reset, copy, el("span", "livery-hint", "Pick a colour, then click a part."));
+      bar.append(modes, tools);
+      container.before(bar);
+
+      function setMode(value) {
+        on = value;
+        container.classList.toggle("assembly-livery", on);
+        byDesigner.setAttribute("aria-pressed", String(!on));
+        byLivery.setAttribute("aria-pressed", String(on));
+        tools.hidden = !on;
+        hover([]);
+        refresh();
+      }
+
+      // Painting on the model: a click that didn't turn the view.
+      const canvas = renderer.domElement, ray = new THREE.Raycaster();
+      let hovered = [], down = null, waiting = null;
+      function hover(surfaces) {
+        if (surfaces[0] === hovered[0]) return;
+        glow(hovered, false);
+        glow(surfaces, true);
+        hovered = surfaces;
+        canvas.style.cursor = surfaces.length ? "pointer" : "";
+      }
+      function under(e) {
+        const r = canvas.getBoundingClientRect();
+        ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
+        const hit = ray.intersectObjects(allBodies.map((b) => b.mesh).filter((m) => m.visible), false)[0];
+        const q = hit && hit.object.userData.surfaces[hit.face.materialIndex || 0];
+        return q && PRINTED.includes(q.cat) ? [q] : [];
+      }
+      canvas.addEventListener("pointerdown", (e) => {
+        down = e.isPrimary && e.button === 0 ? [e.clientX, e.clientY] : null;
+      });
+      canvas.addEventListener("pointerup", (e) => {
+        if (on && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) apply(under(e));
+        down = null;
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!on || e.buttons || e.pointerType === "touch") return;
+        if (!waiting) requestAnimationFrame(() => {
+          if (on && waiting) hover(under(waiting));
+          waiting = null;
+        });
+        waiting = e;
+      });
+      canvas.addEventListener("pointerleave", () => {
+        waiting = null;
+        hover([]);
+      });
+
+      // A square in the parts list that paints everything it stands for.
+      function square(surfaces, part) {
+        const b = button("", `Paint ${part}`, () => apply(surfaces));
+        b.className = "livery-square";
+        b.dataset.part = part;
+        b.addEventListener("mouseenter", () => glow(surfaces, true));
+        b.addEventListener("mouseleave", () => glow(surfaces, false));
+        squares.push([surfaces, b]);
+        return b;
+      }
+      return {
+        square,
+        start() {
+          refreshBrush();
+          setMode(Boolean(fromLink));
+        },
+      };
+    }
 
     function render(node, comp, depth) {
       const li = el("li");
@@ -179,8 +466,20 @@ async function initViewer(container) {
       btn.addEventListener("mouseenter", () => highlight(meshes, true));
       btn.addEventListener("mouseleave", () => highlight(meshes, false));
       buttons.push([node, btn]);
+      const label = depth === 0 ? plain(node.name) : node.name;
+      const surfaces = paint ? surfacesOf(node).filter((q) => PRINTED.includes(q.cat)) : [];
+      const stripes = surfaces.filter((q) => q.kind === "stripes");
+      if (surfaces.length) {
+        row.classList.add("livery-paintable");
+        row.append(paint.square(surfaces.filter((q) => q.kind === "body"), label));
+      }
       row.append(btn);
       li.append(row);
+      if (stripes.length) {
+        const extra = el("div", "assembly-row livery-stripes");
+        extra.append(paint.square(stripes, `the stripes on ${label}`), el("span", "", "Stripes"));
+        li.append(extra);
+      }
 
       // A component whose only child is its one body needs no arrow.
       const kids = node.children || [];
@@ -238,6 +537,7 @@ async function initViewer(container) {
     }
     apply();
     refreshAll();
+    if (paint) paint.start();
 
     const resize = () => {
       const w = container.clientWidth, h = container.clientHeight;
