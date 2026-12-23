@@ -35,7 +35,20 @@ const FILAMENTS = {
   w: { name: "White", color: 0xf4f4f2 },
 };
 const PRINTED = ["mine", "claude", "online"]; // categories that can be painted
-const DEFAULT_PAINT = { body: "w", stripes: "k" };
+// The colourway a design starts from: Blueberry's, chosen by the user. Each rule paints the bodies (or
+// stripes) whose "component/body" it matches, later rules over earlier ones.
+const DEFAULT_PAINT = {
+  body: [
+    [/./, "w"],
+    [/bumper$|^Camera cover/, "p"],
+    [/^(VTX guard|GPS and antenna mount|Capacitor)/, "c"],
+    [/GPS pod$|Lower body|^XR4/, "y"],
+    [/^Motor guards\/Front/, "p"],
+    [/^Motor guards\/Rear/, "y"],
+  ],
+  stripes: [[/^Camera mount/, "p"], [/^Stack guards/, "c"], [/^VTX guard/, "y"], [/^GPS and antenna mount/, "c"]],
+};
+const defaultPaint = (q) => DEFAULT_PAINT[q.kind].reduce((f, [match, next]) => (match.test(q.key) ? next : f), "w");
 const STRIPED = /^(Stack guard,|VTX guard,|GPS pod|Camera mount side,)/;
 const clean = (s) => (s || "").replace(/_/g, " ").trim();
 const plain = (label) => label.replace(/ \(alternative\)$/, "");
@@ -341,7 +354,7 @@ async function initViewer(container) {
       const squares = []; // [surfaces, button]
       const history = [];
       let brush = "c", on = false, design = {};
-      const of = (q) => design[q.key] || DEFAULT_PAINT[q.kind];
+      const of = (q) => design[q.key] || defaultPaint(q);
 
       const fromLink = new URLSearchParams(location.search).get("livery");
       const read = (code) => {
@@ -420,7 +433,7 @@ async function initViewer(container) {
         design = history.pop();
         changed();
       });
-      const reset = button("Reset", "Back to white parts with black stripes (Undo brings yours back)", () => change({}));
+      const reset = button("Reset", "Back to the default colours (Undo brings yours back)", () => change({}));
       const copy = button("Copy link", "Copy a link that opens these colours", async () => {
         const url = new URL(location.href);
         url.searchParams.set("livery", code());
