@@ -12,7 +12,7 @@
 // A component label ending "(alternative)" starts hidden. The include's data-exclusive lists
 // groups of components (labels joined by "|", groups by ";") that never show together:
 // showing one hides the rest of its group.
-// With data-livery set, a bar above the viewer switches from those category colours to a livery the
+// With data-livery set, a bar above the viewer switches between those category colours and a livery the
 // visitor paints: pick a filament, then click a part on the model or its square in the list. The
 // raised (or sunken) stripes on the STRIPED parts take their own colour. The livery is kept in the
 // browser, and "Copy link" puts it in a ?livery= address, three characters of part name hash and
@@ -513,7 +513,7 @@ async function initViewer(container) {
         square,
         start() {
           refreshBrush();
-          setMode(Boolean(fromLink));
+          setMode(true);
         },
       };
     }
