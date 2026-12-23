@@ -1,19 +1,30 @@
-// Tabs that swap between sections of a page (used for one tab per quad on 5" FPV Quads).
+// Tabs that swap between sections of a page (one tab per quad on 5" FPV Quads, with sub tabs inside).
 // Markup: .quad-tabs holds buttons with data-tab="<panel id>"; panels are .quad-panel elements.
-// A URL hash naming a panel opens that tab.
-document.querySelectorAll(".quad-tabs").forEach((bar) => {
-  const buttons = [...bar.querySelectorAll("[data-tab]")];
-  const show = (id) => {
-    buttons.forEach((b) => {
-      const on = b.dataset.tab === id;
-      b.setAttribute("aria-selected", String(on));
-      document.getElementById(b.dataset.tab).hidden = !on;
+// Tabs can be nested. A URL hash naming a panel, or anything inside one, opens every tab leading to it.
+(() => {
+  const bars = [...document.querySelectorAll(".quad-tabs")].map((el) => ({
+    buttons: [...el.querySelectorAll("[data-tab]")],
+  }));
+  const panel = (button) => document.getElementById(button.dataset.tab);
+  const show = (bar, button) => {
+    bar.buttons.forEach((b) => {
+      b.setAttribute("aria-selected", String(b === button));
+      panel(b).hidden = b !== button;
     });
   };
-  buttons.forEach((b) => b.addEventListener("click", () => {
-    show(b.dataset.tab);
+  const openHash = () => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const leading = bars
+      .map((bar) => [bar, bar.buttons.find((b) => panel(b).contains(target))])
+      .filter(([, button]) => button);
+    leading.forEach(([bar, button]) => show(bar, button));
+    if (leading.length) target.scrollIntoView();
+  };
+  bars.forEach((bar) => bar.buttons.forEach((b) => b.addEventListener("click", () => {
+    show(bar, b);
     history.replaceState(null, "", "#" + b.dataset.tab);
-  }));
-  const fromHash = location.hash.slice(1);
-  if (buttons.some((b) => b.dataset.tab === fromHash)) show(fromHash);
-});
+  })));
+  window.addEventListener("hashchange", openHash);
+  openHash();
+})();

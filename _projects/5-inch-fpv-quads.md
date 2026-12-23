@@ -20,7 +20,7 @@ skills:
 
 <div class="quad-panel" id="blueberry" markdown="1">
 
-Blueberry is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV motors, a SpeedyBee F405 V4 stack and DJI O4 Pro video.
+Blueberry is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV motors, a SpeedyBee F405 V4 stack and DJI O4 Pro video. [Tuning it from flight logs](#blueberry-tuning) cut its pitch overshoot from 16% to 7%.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}">
@@ -28,6 +28,14 @@ Blueberry is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV mo
   </a>
   <figcaption>Blueberry with a 6S pack strapped on</figcaption>
 </figure>
+
+<div class="quad-tabs" role="tablist" aria-label="Blueberry sections">
+  <button type="button" role="tab" data-tab="blueberry-build" aria-selected="true">Build</button>
+  <button type="button" role="tab" data-tab="blueberry-tuning" aria-selected="false">Tuning</button>
+  <button type="button" role="tab" data-tab="blueberry-files" aria-selected="false">Files</button>
+</div>
+
+<div class="quad-panel" id="blueberry-build" markdown="1">
 
 | Subsystem | Hardware |
 |---|---|
@@ -42,20 +50,13 @@ Blueberry is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV mo
 | Batteries | 6S, 1300 and 1480 mAh packs |
 | GPS | GEPRC GEP-M10-DQ: u-blox M10 GPS, rear-mounted on a 30° tilted mount |
 
-### Betaflight configuration
-
-Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI restores my setup; `dump all` lists every setting, defaults included.
-
-<div class="download-row">
-  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-diff-all.txt" | relative_url }}" download>Download diff all</a>
-  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-dump-all.txt" | relative_url }}" download>Download dump all</a>
-</div>
-
 ### Parts on Blueberry
 
 I designed the blue parts in Fusion. The green ones (the camera cover, the stack and VTX guards, and v2 of the GPS and antenna mount) are AI-assisted designs, made with Claude. The guards and the v2 mount are prototypes and haven't been printed yet. The orange camera mount and the frame (the open-source TBS Source One V5) aren't my designs, and are shown so the parts sit where they mount.
 
 {% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" exclusive="GPS and antenna mount v1|GPS and antenna mount v2 (AI enhanced, prototype)" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts. The GPS and antenna mount shows one version at a time." %}
+
+<div class="parts-table" markdown="1">
 
 | Part | What it does | STL |
 |---|---|---|
@@ -68,7 +69,73 @@ I designed the blue parts in Fusion. The green ones (the camera cover, the stack
 | Stack and VTX guards (prototype) | Side panels that keep grass, dust and rain off the flight stack and video transmitter, with some protection in a crash. Slim gills let a little air through to the transmitter, and flush press-in covers close the openings for the USB-C ports and microSD card. The top tabs sit in the battery pad's cut-outs and are held by M3x12 pan head screws. The motor wires need tying flat against the ESC, within about 2 mm of its sides. Print the guards in PETG and the three covers in TPU, no supports. Not test printed yet, and the fit is worked out from the makers' drawings and measurements on the quad. Eight parts in one zip, including a camera cover with shorter straps to fit beside them. | [Download]({{ "/assets/files/5-inch-fpv-quads/electronics-guards-prototype.zip" | relative_url }}) |
 | O4 Pro camera mount (not my design) | Holds the DJI O4 Pro camera, in place of the frame's carbon camera plates and front two standoffs | [Download](https://cults3d.com/en/3d-model/game/tbs-source-one-v5-o4-pro-camera-gps-airnunit-sma){:target="_blank" rel="noopener"} |
 
+</div>
+
+</div>
+
+<div class="quad-panel" id="blueberry-tuning" markdown="1" hidden>
+
+### Tuning from flight logs
+
+Blueberry logs its gyro, motor speeds and stick commands while it flies. I used those logs to tune it, with Claude doing the analysis. Two things stood out on the starting settings: pitch overshot sharp stick moves by 16%, and the lowpass filters were adding delay for little benefit, because the RPM filter was already removing most of the motor noise.
+
+I raised the gyro filter cutoffs by 30%, flew a pack, then raised the D-term cutoffs by 15% and flew another. Pitch overshoot fell to 7% with the PID gains unchanged. The likely reason is that the damping term now acts sooner. It also slows the start of each move, so roll and pitch take 3 to 5 ms longer to reach half the requested rate.
+
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry-step-response.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-step-response.png" | relative_url }}" alt="Pitch and roll step response with the original filters, with the gyro filters raised, and with the gyro and D-term filters raised. Pitch overshoot falls from 16% to 7%">
+  </a>
+  <figcaption>Average response to a stick step, from flights on 16 and 18 December 2026. 1.0 is the rate the stick asked for, and the PID gains are the same in all three.</figcaption>
+</figure>
+
+### Where the delay goes
+
+With an instant pilot, it takes about 67 ms from the camera seeing something to the quad reaching half the pitch rate I ask for. The video link is the largest part.
+
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry-delay-chain.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-delay-chain.png" | relative_url }}" alt="Waterfall chart of the delay from camera to quad: video link 25 ms, wait for radio packet 7, radio transmission 5, receiver to controller 1, stick smoothing 9, quad response 20, total 67 ms">
+  </a>
+  <figcaption>As flown on 18 December 2026, leaving out my reaction time. The video figure is an estimate.</figcaption>
+</figure>
+
+The filters and PID loop are part of that 20 ms quad response. Raising the filter cutoffs saved just over 0.5 ms on the D term. That is tiny beside the video delay, but the stabilisation loop is sensitive to it, because a late correction lets a wobble grow.
+
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry-loop-delay.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-loop-delay.png" | relative_url }}" alt="Stacked bars of filter and PID delay for the P and D terms before and after the filter changes, falling from 3.5 to 3.3 ms and from 6.3 to 5.7 ms">
+  </a>
+  <figcaption>Calculated from the filter settings at hover, with an estimate for the PID, mixer and ESC.</figcaption>
+</figure>
+
+### Tracking down a compass fault
+
+The compass heading never made sense, so I logged the raw readings while turning the quad by hand. The chip turned out to be mounted upside down, which the alignment setting now corrects. About 1.8% of the readings were also corrupted, nearly all of them shifted by exactly one byte. That pointed to the data bus, which was running at 800 kHz with a chip rated for 400 kHz. At 400 kHz, bad readings on the bench dropped to 0.03%.
+
+### Still to solve
+
+The barometer reads cleanly on the bench but jumps by tens of metres in flight, so altitude hold has to wait. The main suspect is electrical noise on the GPS cable, which runs beside the battery leads. There is also a 205 Hz vibration on pitch that I haven't traced to a part yet.
+
+</div>
+
+<div class="quad-panel" id="blueberry-files" markdown="1" hidden>
+
+### Betaflight configuration
+
+Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI restores my setup; `dump all` lists every setting, defaults included.
+
+<div class="download-row">
+  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-diff-all.txt" | relative_url }}" download>Download diff all</a>
+  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-dump-all.txt" | relative_url }}" download>Download dump all</a>
+</div>
+
+### Printed parts
+
+All of my own Blueberry parts in one zip. The parts table under Build has each one separately, with print notes.
+
 <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/blueberry-stls.zip" | relative_url }}" download>Download all of my Blueberry STLs (zip)</a>
+
+</div>
 
 </div>
 
@@ -103,12 +170,16 @@ SpeedyBee shares Blueberry's XR4 antenna mount and motor guards, and carries the
 
 {% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/speedybee-assembly.glb" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts." %}
 
+<div class="parts-table" markdown="1">
+
 | Part | What it does | STL |
 |---|---|---|
 | GPS mount | Slides over the rear standoffs and holds the GPS out behind the frame, tilted up. Two parts, in one zip. | [Download]({{ "/assets/files/5-inch-fpv-quads/speedybee-gps-mount.zip" | relative_url }}) |
 | Analogue Antenna Mount | Holds the analogue video antenna upright at the rear, on the top plate | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/analogue-antenna-mount.stl" | relative_url }}) |
 | XR4 antenna mount | Holds the receiver's two antennas out to the sides, under the bottom plate | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/xr4-antenna-mount.stl" | relative_url }}) |
 | Motor guard | Protects the motor bells | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/motor-guard.stl" | relative_url }}) |
+
+</div>
 
 <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/speedybee-stls.zip" | relative_url }}" download>Download all SpeedyBee STLs (zip)</a>
 

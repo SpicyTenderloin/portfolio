@@ -667,6 +667,8 @@ a.lightbox-trigger {
   margin-bottom: -1px;
 }
 .quad-tabs button:hover { color: var(--text); }
+/* Linking to a panel leaves its tab bar in view */
+.quad-panel { scroll-margin-top: 5rem; }
 /* Tabs that stand in for the page's section heading */
 .quad-tabs-heading { margin-top: 2rem; }
 .quad-tabs-heading button { font-size: 1.45rem; padding: 0.45rem 1.2rem; }
@@ -674,6 +676,15 @@ a.lightbox-trigger {
   color: var(--text);
   background: var(--bg-card);
   border-color: var(--border);
+}
+
+/* Parts tables: on phones each part becomes its own block instead of three thin columns */
+@media (max-width: 600px) {
+  .parts-table table, .parts-table tbody, .parts-table tr, .parts-table td { display: block; width: auto; }
+  .parts-table thead { display: none; }
+  .parts-table tr { padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+  .parts-table td { padding: 0.15rem 0; border: 0; }
+  .parts-table td:first-child { font-weight: 600; }
 }
 
 .assembly-viewer-wrapper { margin: 1.5rem 0; }
