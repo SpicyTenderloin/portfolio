@@ -130,6 +130,56 @@ function findStripes(geometry) {
   return faces.map((_, f) => chosen.has(find(f)));
 }
 
+// Normals for smooth curves with crisp edges: each corner averages the triangles round its vertex
+// that face within CREASE of its own, weighted by area so slivers don't smear the flat faces.
+// Points within about 0.04 mm count as one, which bridges hairline strips and unjoined corners in the CAD.
+const CREASE = Math.cos((28 * Math.PI) / 180);
+function creasedNormals(geometry) {
+  const pos = geometry.attributes.position.array, corners = geometry.index.array;
+  const n = corners.length / 3, count = pos.length / 3;
+  const seen = new Map(), weld = new Uint32Array(count);
+  const grid = (v) => Math.round(v * 25) + 8192;
+  for (let i = 0; i < count; i++) {
+    const key = (grid(pos[3 * i]) * 16384 + grid(pos[3 * i + 1])) * 16384 + grid(pos[3 * i + 2]);
+    if (!seen.has(key)) seen.set(key, i);
+    weld[i] = seen.get(key);
+  }
+  const area = new Float32Array(3 * n), unit = new Float32Array(3 * n);
+  const start = new Uint32Array(count + 1), fill = new Uint32Array(count), around = new Uint32Array(3 * n);
+  for (let f = 0; f < n; f++) {
+    const a = 3 * corners[3 * f], b = 3 * corners[3 * f + 1], c = 3 * corners[3 * f + 2];
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const q = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    const len = Math.hypot(...q) || 1;
+    for (let k = 0; k < 3; k++) {
+      area[3 * f + k] = q[k];
+      unit[3 * f + k] = q[k] / len;
+      start[weld[corners[3 * f + k]] + 1]++;
+    }
+  }
+  for (let i = 0; i < count; i++) start[i + 1] += start[i];
+  for (let i = 0; i < 3 * n; i++) {
+    const v = weld[corners[i]];
+    around[start[v] + fill[v]++] = Math.floor(i / 3);
+  }
+  const out = new Float32Array(9 * n);
+  for (let i = 0; i < 3 * n; i++) {
+    const v = weld[corners[i]], f = 3 * Math.floor(i / 3), x = unit[f], y = unit[f + 1], z = unit[f + 2];
+    let nx = 0, ny = 0, nz = 0;
+    for (let j = start[v]; j < start[v + 1]; j++) {
+      const g = 3 * around[j];
+      if (x * unit[g] + y * unit[g + 1] + z * unit[g + 2] < CREASE) continue;
+      nx += area[g];
+      ny += area[g + 1];
+      nz += area[g + 2];
+    }
+    const len = Math.hypot(nx, ny, nz);
+    out.set(len ? [nx / len, ny / len, nz / len] : [x, y, z], 3 * i);
+  }
+  return out;
+}
+
 function meshesOf(node) {
   return node.mesh ? [node.mesh] : node.children.flatMap(meshesOf);
 }
@@ -202,21 +252,24 @@ async function initViewer(container) {
       const material = () => new THREE.MeshStandardMaterial({ color: c.color, metalness: c.metalness, roughness: c.roughness });
       const name = clean(body) || comp.name;
       const stripes = livery && PRINTED.includes(cat) && STRIPED.test(plain(name)) ? findStripes(o.geometry) : [];
-      // Flat shading from the exact STL triangles, so sharp edges stay sharp.
+      const normals = creasedNormals(o.geometry);
       o.geometry = o.geometry.toNonIndexed();
+      o.geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
       const surfaces = [{ key: `${plain(comp.name)}/${plain(name)}`, kind: "body", cat, material: material() }];
       if (stripes.includes(true)) {
         // Body triangles first, then the stripes, each drawn with its own material.
         const src = o.geometry.attributes.position.array, order = stripes.map((_, f) => f).sort((a, b) => stripes[a] - stripes[b]);
-        const out = new Float32Array(src.length);
-        order.forEach((f, i) => out.set(src.subarray(9 * f, 9 * f + 9), 9 * i));
-        o.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(out, 3));
+        const sorted = (from) => {
+          const out = new Float32Array(from.length);
+          order.forEach((f, i) => out.set(from.subarray(9 * f, 9 * f + 9), 9 * i));
+          return new THREE.BufferAttribute(out, 3);
+        };
+        o.geometry = new THREE.BufferGeometry().setAttribute("position", sorted(src)).setAttribute("normal", sorted(normals));
         const split = 3 * stripes.filter((q) => !q).length;
         o.geometry.addGroup(0, split, 0);
         o.geometry.addGroup(split, 3 * stripes.length - split, 1);
         surfaces.push({ key: `${surfaces[0].key}#stripes`, kind: "stripes", cat, material: material() });
       }
-      o.geometry.computeVertexNormals();
       o.material = surfaces.length > 1 ? surfaces.map((q) => q.material) : surfaces[0].material;
       o.userData.surfaces = surfaces;
       parent.children.push({ name, cat, mesh: o });
