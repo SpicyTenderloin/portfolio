@@ -108,19 +108,6 @@
     .zoom-readout { color:#969cb3; font-size:11px; min-width:70px; }
     input.reference-pan { display:block; width:100%; padding:0; margin:8px 0 0; accent-color:var(--cyan); }
     .reference-pan:disabled { opacity:.35; }
-    .detect-box { margin-top:15px; padding:14px; border:1px solid #0a5a72; border-radius:11px; background:linear-gradient(100deg,#0c2430,#171a27); }
-    .detect-head { display:flex; align-items:center; justify-content:space-between; gap:13px; flex-wrap:wrap; }
-    .detect-head .panel-title { color:#f8fcf8; }
-    .detect-controls { display:flex; gap:11px 16px; flex-wrap:wrap; align-items:center; margin:13px 0 10px; }
-    .detect-controls label { display:flex; gap:7px; align-items:center; font-size:12px; color:#cccfda; }
-    .detect-controls input[type="number"],.detect-controls select { color:#f3f3f6; background:#12141e; border:1px solid #585e79; border-radius:7px; padding:8px; font-size:12px; }
-    .detect-controls input[type="number"] { width:66px; }
-    .detect-controls input[type="range"] { width:94px; }
-    .detect-actions { display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
-    .detect-progress { width:100%; height:5px; border-radius:20px; overflow:hidden; accent-color:#00bca8; }
-    .detect-status { margin-top:8px; color:#b0b4c6; font-size:11px; line-height:1.6; }
-    .detected-note { position:absolute; z-index:2; height:calc(var(--row,20px) - 3px); border:1px dashed #2ff0d8; border-radius:4px; background:#44ebbb55; color:#d6fff9; font:700 var(--row-font,10px)/calc(var(--row,20px) - 5px) ui-monospace,monospace; padding-left:4px; overflow:hidden; white-space:nowrap; cursor:pointer; box-shadow:0 0 5px #5be9c755; }
-    .detected-note:hover { background:#44ebbb88; box-shadow:0 0 9px #5be9c7aa; }
     .midi-mapping { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 15px; margin:13px 0; }
     .midi-mapping label { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; }
     .midi-mapping select { min-width:0; max-width:75%; flex:1; }
@@ -404,21 +391,6 @@
       <canvas class="reference-wave empty" id="referenceWave" height="116" aria-label="Audio waveform with highlighted selected clip"></canvas>
       <input class="reference-pan" id="refPan" type="range" min="0" max="1000" value="0" disabled aria-label="Scroll the zoomed waveform">
       <p class="reference-note">Click the waveform to move the playhead; drag to select a range or its yellow edges to adjust it. Ctrl + scroll zooms, Shift + scroll pans.</p>
-      <div class="detect-box" aria-label="Automatic pitch detection">
-        <div class="detect-head">
-          <div><div class="panel-title">✧ Automatic pitch detection <span style="color:#8d96a8">· Basic Pitch</span></div><p class="reference-note">Analyse the selected clip locally. Suggested notes appear as mint-green outlines on the piano roll; your RTTTL is unchanged until you apply them.</p></div>
-          <div class="detect-actions"><button class="secondary" id="detectPitch" type="button" disabled>✧ Detect notes</button><button class="tiny" id="clearDetected" type="button" disabled>Clear suggestions</button></div>
-        </div>
-        <div class="detect-controls">
-          <label>Sensitivity <input id="pitchSensitivity" type="range" min="0" max="100" value="55" step="5"><output id="pitchSensitivityValue">55%</output></label>
-          <label>Lowest note <select id="pitchMin"><option value="51">D#3</option><option value="55">G3</option><option value="60" selected>C4</option><option value="64">E4</option><option value="69">A4</option><option value="72">C5</option></select></label>
-          <label>Highest note <select id="pitchMax"><option value="72">C5</option><option value="83">B5</option><option value="95" selected>B6</option><option value="98">D7</option></select></label>
-          <label>Min. note <input id="pitchMinMs" type="number" min="30" max="1000" step="10" value="110"> ms</label>
-          <button class="tiny" id="applyDetected" type="button" disabled>↓ Apply to selected ESC</button>
-        </div>
-        <progress id="detectProgress" class="detect-progress" max="100" value="0" hidden></progress>
-        <div class="detect-status" id="detectStatus" role="status" aria-live="polite">Load audio, select a short clip, then click Detect notes. Full songs and dense mixes may yield extra notes; inspect before applying.</div>
-      </div>
     </section>
 
     <section class="panel piano-panel" id="pianoPanel" aria-label="Piano roll note editor">
@@ -606,14 +578,6 @@
     const referenceVolumeInput=document.getElementById('referenceVolume');
     const referenceMixInput=document.getElementById('referenceMix');
     const refPan=document.getElementById('refPan'),refZoomReadout=document.getElementById('refZoomReadout');
-    const pitchSensitivity=document.getElementById('pitchSensitivity');
-    const pitchMin=document.getElementById('pitchMin');
-    const pitchMax=document.getElementById('pitchMax');
-    const pitchMinMs=document.getElementById('pitchMinMs');
-    const detectButton=document.getElementById('detectPitch');
-    const detectStatus=document.getElementById('detectStatus');
-    const detectProgress=document.getElementById('detectProgress');
-    const applyDetectedButton=document.getElementById('applyDetected');
     const midiFile=document.getElementById('midiFile');
     const midiMapping=document.getElementById('midiMapping');
     let pendingMidi=null,refBuffer=null,refFileName='',referencePreview=false,referenceDrag=false;
@@ -621,7 +585,6 @@
     let refView=null,refChannel=null,viewPeaks=null; // refView: {start,end} in seconds, null = whole file
     let refPlayhead=0,scrubSource=null,scrubStartedAt=0,scrubFrom=0,scrubRaf=0; // whole-file play/pause transport
     let trimHistory=[],trimOrigin=0; // earlier buffers for Undo trim; trimOrigin = start of the current audio within the original file
-    let pitchRaw=null,pitchSelection=null,suggestionNotes=[],pitchBusy=false,pitchScriptPromise=null;
     const settings={bpm:125,signature:'4/4',metronome:false,mode:'motor',stereo:65,ripple:false,snap:.125,endPause:'bar',endPauseCount:1,endPauseNote:1,armBeeps:'off',beepOnBeat:false,slideStep:.125,...savedSettings};
     if(!['4/4','3/4','6/8','2/4'].includes(settings.signature))settings.signature='4/4';
     if(settings.pianoZoom){beatPx=clamp(Number(settings.pianoZoom.x)||92,...PIANO_BEAT_PX);rowPx=clamp(Math.round(Number(settings.pianoZoom.y))||20,...PIANO_ROW_PX);}
@@ -1044,7 +1007,6 @@
     function tick(){const e=elapsed();renderClock(Math.min(e,length));drawTimeline();drawReferenceWave();updatePianoTransport();if(e>Math.max(length,playEnd)+.08){pianoPos=0;halt();return;}raf=requestAnimationFrame(tick);}
 
     function syncReferenceInputs(){
-      const previousStart=refStart,previousDuration=refDuration;
       const limit=refBuffer?.duration||600;
       refStart=clamp(Number(referenceStartInput.value)||0,0,Math.max(0,limit-.05));
       refDuration=clamp(Number(referenceDurationInput.value)||.05,.05,Math.max(.05,limit-refStart));
@@ -1052,7 +1014,6 @@
       referenceStartInput.value=refStart.toFixed(2);
       referenceDurationInput.value=refDuration.toFixed(2);
       referenceOffsetInput.value=refOffset.toFixed(2);
-      if(Math.abs(refStart-previousStart)>.01||Math.abs(refDuration-previousDuration)>.01)clearPitchSuggestions('Clip selection changed. Detect notes again for the new selection.');
       drawReferenceWave();
       renderPiano();
     }
@@ -1217,14 +1178,12 @@
       refPlayhead=clamp(refPlayhead-from/rate,0,(to-from)/rate);
       trimOrigin+=from/rate;
       setReferenceBuffer(next,0,next.duration);
-      clearPitchSuggestions('Clip trimmed. Detect notes again for the new clip.');
       notify(`Trimmed to ${next.duration.toFixed(2)} s`);
     }
     function undoReferenceTrim(){
       const last=trimHistory.pop();if(!last)return;
       halt();refPlayhead+=trimOrigin-last.origin;trimOrigin=last.origin;
       setReferenceBuffer(last.buffer,last.start,last.duration);
-      clearPitchSuggestions('Trim undone. Detect notes again if needed.');
       notify('Trim undone');
     }
     async function loadReferenceAudio(file){
@@ -1235,120 +1194,10 @@
         const next=await ctx.decodeAudioData(await file.arrayBuffer());
         halt();refFileName=file.name;refOffset=0;trimHistory=[];trimOrigin=0;refPlayhead=0;
         setReferenceBuffer(next,0,Math.min(8,next.duration));
-        clearPitchSuggestions('Reference loaded. Choose a clip and click Detect notes.');
         referenceOffsetInput.value='0';
         document.getElementById('playReference').disabled=false;document.getElementById('clearReference').disabled=false;
-        detectButton.disabled=false;
         referenceWave.classList.remove('empty');notify('Reference audio loaded');
       }catch(err){notify('Could not decode audio: '+(err.message||'unsupported format'));}
-    }
-
-    // Basic Pitch runs entirely in this browser. The bundled JS embeds the
-    // model weights, allowing both a hosted static Site and local file:// use.
-    let pitchRequestId=0;
-    function clearPitchSuggestions(message='Suggestions cleared. Your RTTTL melodies were not changed.'){
-      pitchRequestId++;
-      pitchRaw=null;pitchSelection=null;suggestionNotes=[];
-      applyDetectedButton.disabled=true;document.getElementById('clearDetected').disabled=true;
-      detectStatus.textContent=message;
-      if(tracks[editMotor]?.parsed)renderPiano();
-    }
-    function loadPitchScript(){
-      if(window.QuadPitch)return Promise.resolve(window.QuadPitch);
-      if(!pitchScriptPromise){
-        pitchScriptPromise=new Promise((resolve,reject)=>{
-          const script=document.createElement('script');script.src='pitch-model.js';
-          script.onload=()=>window.QuadPitch?resolve(window.QuadPitch):reject(Error('Pitch analyser did not initialise'));
-          script.onerror=()=>reject(Error('Could not load the bundled pitch analyser'));
-          document.head.append(script);
-        }).catch(err=>{pitchScriptPromise=null;throw err;});
-      }
-      return pitchScriptPromise;
-    }
-    async function monoReferenceClip(){
-      // Spotify's model expects mono, 22050 Hz PCM; mix channels then resample.
-      const sampleRate=refBuffer.sampleRate;
-      const offset=Math.floor(refStart*sampleRate);
-      const frames=Math.min(refBuffer.length-offset,Math.ceil(refDuration*sampleRate));
-      if(frames<=0)throw Error('Select a non-empty audio clip.');
-      const mono=new Float32Array(frames);
-      for(let channel=0;channel<refBuffer.numberOfChannels;channel++){
-        const data=refBuffer.getChannelData(channel),gain=1/refBuffer.numberOfChannels;
-        for(let i=0;i<frames;i++)mono[i]+=data[offset+i]*gain;
-      }
-      if(sampleRate===22050)return mono;
-      const offline=new OfflineAudioContext(1,Math.ceil(frames*22050/sampleRate),22050);
-      const buffer=offline.createBuffer(1,frames,sampleRate);
-      buffer.copyToChannel(mono,0);
-      const source=offline.createBufferSource();source.buffer=buffer;source.connect(offline.destination);source.start();
-      const rendered=await offline.startRendering();
-      return rendered.getChannelData(0).slice();
-    }
-    function refreshPitchSuggestions(){
-      if(!pitchRaw||!window.QuadPitch)return;
-      const lowest=Number(pitchMin.value),highest=Number(pitchMax.value);
-      if(lowest>highest){suggestionNotes=[];detectStatus.textContent='Lowest note must be below highest note.';applyDetectedButton.disabled=true;renderPiano();return;}
-      const minMs=clamp(Number(pitchMinMs.value)||110,30,1000);
-      pitchMinMs.value=String(minMs);
-      suggestionNotes=window.QuadPitch.transcribe(pitchRaw,{sensitivity:Number(pitchSensitivity.value),minMidi:lowest,maxMidi:highest,minMs});
-      document.getElementById('clearDetected').disabled=false;
-      applyDetectedButton.disabled=!suggestionNotes.length;
-      detectStatus.textContent=`${suggestionNotes.length} suggested note${suggestionNotes.length===1?'':'s'} from a ${pitchSelection.duration.toFixed(2)} s clip. Mint outlines are suggestions; they may include accompaniment and harmonics. Apply to replace only the selected ESC, or adjust the filters.`;
-      renderPiano();
-    }
-    async function detectReferencePitch(){
-      if(pitchBusy||!refBuffer)return;
-      if(refDuration>20){detectStatus.textContent='Select a clip of 20 seconds or less for responsive browser analysis.';return;}
-      const request=++pitchRequestId;
-      pitchBusy=true;detectButton.disabled=true;detectProgress.hidden=false;detectProgress.value=0;
-      detectStatus.textContent='Preparing audio and loading the local pitch model (first run may take a moment)…';
-      try{
-        const api=await loadPitchScript();
-        if(request!==pitchRequestId)return;
-        const samples=await monoReferenceClip();
-        if(request!==pitchRequestId)return;
-        detectStatus.textContent=`Analysing ${refDuration.toFixed(2)} s of audio on this device…`;
-        const result=await api.detect(samples,percent=>{
-          if(request!==pitchRequestId)return;
-          detectProgress.value=percent;detectStatus.textContent=`Pitch analysis ${percent}% · audio stays on your device`;
-        });
-        if(request!==pitchRequestId)return;
-        pitchRaw=result;pitchSelection={buffer:refBuffer,start:refStart,duration:refDuration};
-        refreshPitchSuggestions();
-        notify(`Found ${suggestionNotes.length} possible notes`);
-      }catch(err){
-        if(request===pitchRequestId){
-          detectStatus.textContent=`Pitch detection failed: ${err.message||'Unknown error'}. Try a shorter clip or a desktop browser.`;
-          notify('Pitch detection failed');
-        }
-        console.error('Basic Pitch analysis failed',err);
-      }finally{pitchBusy=false;detectButton.disabled=!refBuffer;detectProgress.hidden=true;}
-    }
-    function applyPitchSuggestions(){
-      const parsed=tracks[editMotor].parsed;
-      if(!parsed||!suggestionNotes.length)return;
-      const raw=suggestionNotes.map(n=>({
-        start:Math.max(0,snapValue((refOffset+n.start)*parsed.bpm/60)),
-        duration:closestDuration(Math.max(.0625,n.duration*parsed.bpm/60)),
-        midi:n.midi,confidence:n.confidence
-      })).sort((a,b)=>a.start-b.start||b.confidence-a.confidence);
-      const result=[];let end=0,skipped=0;
-      for(const n of raw){
-        if(n.start<end-.00001){skipped++;continue;}
-        result.push({start:roundBeat(n.start),duration:n.duration,midi:n.midi});
-        end=roundBeat(n.start+n.duration);
-      }
-      if(!result.length){notify('No non-overlapping notes found');return;}
-      try{
-        // Validate every rest and note before changing any user data.
-        const encoded=serializeEvents(result,endPauseTail(editMotor,eventsEnd(result)),parsed);
-        parseRTTTL(encoded);
-        const warning=skipped?` ${skipped} overlapping suggestion(s) will be skipped because one ESC can play only one tone at a time.`:'';
-        if(!window.confirm(`Replace ESC ${editMotor+1} (${tracks[editMotor].name}) with ${result.length} detected notes? This preserves the other three ESCs.${warning}\n\nYou can undo this change.`))return;
-        halt();saveHistory();commitEvents(result,0);selectOnly(0);renderPiano();
-        detectStatus.textContent=`Applied ${result.length} notes to ESC ${editMotor+1}; ${skipped} overlapping suggestions skipped. The other ESCs keep their notes (only their end pause may change). You can still refine pitch and timing by hand.`;
-        notify(`ESC ${editMotor+1}: ${result.length} notes applied`);
-      }catch(err){detectStatus.textContent=`Could not apply notes: ${err.message}. Try narrowing the clip or increasing minimum note length.`;notify('Suggestions exceed RTTTL limits');}
     }
 
     function selectionAtPointer(e){
@@ -1638,12 +1487,10 @@
       pianoSelection=new Set([...pianoSelection].filter(i=>i>=0&&i<events.length));
       if(selectedNote>=0&&!pianoSelection.has(selectedNote))pianoSelection=new Set([selectedNote]);
       const targetBeat=showTimeGuide.checked?guideSeconds()*t.parsed.bpm/60:0;
-      const proposals=suggestionNotes.map(n=>({start:(refOffset+n.start)*t.parsed.bpm/60,duration:n.duration*t.parsed.bpm/60,midi:n.midi}));
-      const proposedEnd=proposals.length?Math.max(...proposals.map(n=>n.start+n.duration)):0;
       const bar=barBeats(),songBeats=eventsEnd(events)+tail,overlaps=overlapIndices(events);
       const others=[...pianoShown].filter(m=>m!==editMotor&&tracks[m].parsed).map(m=>({motor:m,...voiceEvents(m)}));
       const othersEnd=Math.max(0,...others.map(o=>eventsEnd(o.events)+o.tail));
-      const maxBeat=Math.max(8,Math.ceil((Math.max(songBeats,othersEnd,targetBeat,proposedEnd)+1)/bar)*bar);
+      const maxBeat=Math.max(8,Math.ceil((Math.max(songBeats,othersEnd,targetBeat)+1)/bar)*bar);
       // Always lay out Bluejay's whole range; zoom and scrolling decide how much of it is visible
       pianoMinPitch=BLUEJAY_MIN_MIDI;pianoMaxPitch=BLUEJAY_MAX_MIDI;
       pianoScroll.style.setProperty('--row',`${rowPx}px`);pianoScroll.style.setProperty('--row-font',`${clamp(rowPx-8,7,10)}px`);
@@ -1660,10 +1507,6 @@
       const gridStep=beatPx<24?1:beatPx>=180?.25:.5;
       for(let beat=0;beat<=maxBeat;beat+=gridStep){const type=Math.abs(beat/bar-Math.round(beat/bar))<.001?'bar':'';background.push(`<div class="gridline ${type}" style="left:${beat*beatPx}px"></div>`);}
       if(showTimeGuide.checked){background.push(`<div class="guide-marker" style="left:${targetBeat*beatPx}px"><span>${guideSeconds().toFixed(2)}s</span></div>`);}
-      for(const n of proposals){
-        const x=n.start*beatPx,y=(pianoMaxPitch-n.midi)*rowPx+1,w=Math.max(7,n.duration*beatPx-2);
-        notes.push(`<div class="detected-note" data-midi="${n.midi}" data-seconds="${(n.duration*60/t.parsed.bpm).toFixed(3)}" style="left:${x}px;top:${y}px;width:${w}px" title="Suggested ${pitchLabel(n.midi)} (click to hear it)"></div>`);
-      }
       for(const o of others)o.events.forEach((n,j)=>{
         const x=n.start*beatPx,y=(pianoMaxPitch-n.midi)*rowPx+1,w=Math.max(10,n.duration*beatPx-2);
         notes.push(`<div class="ghost-note" data-motor="${o.motor}" data-note="${j}" style="--track-color:${tracks[o.motor].color};left:${x}px;top:${y}px;width:${w}px" title="ESC ${o.motor+1} · ${escapeHTML(tracks[o.motor].name)}: ${pitchLabel(n.midi)} (click to edit this channel)">${pitchLabel(n.midi)}</div>`);
@@ -2045,7 +1888,6 @@
       (fs&&fs!==document.documentElement?fs:document.body).appendChild(document.getElementById('toast')); // keep toasts visible over a full-screen panel
       renderPiano();
     });
-    pianoGrid.addEventListener('pointerdown',e=>{const n=e.target.closest('.detected-note');if(n&&e.button===0)previewNote(Number(n.dataset.midi),Number(n.dataset.seconds));});
     pianoKeys.addEventListener('pointerdown',e=>{if(!e.target.closest('.piano-key')||e.button!==0)return;const rect=pianoKeys.getBoundingClientRect();previewNote(pianoMaxPitch-Math.floor((e.clientY-rect.top)/rowPx),.4);});
     pianoGrid.addEventListener('pointermove',moveNoteDrag);
     pianoGrid.addEventListener('pointerup',endNoteDrag);
@@ -2054,7 +1896,7 @@
       if(dragState||e.shiftKey||e.ctrlKey||e.metaKey)return;
       const n=e.target.closest('.midi-note');
       if(n){if(pianoDragChanged){pianoDragChanged=false;return;}selectOnly(Number(n.dataset.note));renderPiano();return;}
-      if(e.target.closest('.ghost-note,.detected-note'))return;
+      if(e.target.closest('.ghost-note'))return;
       // Clicking empty grid places the playhead (where Paste lands)
       const bpm=tracks[editMotor]?.parsed?.bpm;if(!bpm)return;
       seekPiano(Math.max(0,snapValue((e.clientX-pianoGrid.getBoundingClientRect().left)/beatPx))*60/bpm);
@@ -2141,7 +1983,6 @@
     document.getElementById('clearReference').addEventListener('click',()=>{
       halt();refBuffer=null;refFileName='';wavePeaks=[];refChannel=null;refView=null;viewPeaks=null;trimHistory=[];trimOrigin=0;refPlayhead=0;updateZoomControls();updateRefTransport();
       document.getElementById('trimReference').disabled=true;document.getElementById('undoTrim').disabled=true;
-      detectButton.disabled=true;clearPitchSuggestions('Reference cleared. Load audio to analyse another clip.');
       document.getElementById('referenceStatus').textContent='Reference cleared. Load your own audio to compare it with the motor arrangement.';
       document.getElementById('playReference').disabled=true;document.getElementById('clearReference').disabled=true;
       referenceWave.classList.add('empty');drawReferenceWave();
@@ -2171,14 +2012,6 @@
         setReferenceView(v.start+delta/rect.width*span,v.end+delta/rect.width*span);
       }
     },{passive:false});
-    detectButton.addEventListener('click',detectReferencePitch);
-    document.getElementById('clearDetected').addEventListener('click',()=>clearPitchSuggestions());
-    applyDetectedButton.addEventListener('click',applyPitchSuggestions);
-    pitchSensitivity.addEventListener('input',()=>{
-      document.getElementById('pitchSensitivityValue').textContent=`${pitchSensitivity.value}%`;
-      if(pitchRaw)refreshPitchSuggestions();
-    });
-    for(const input of [pitchMin,pitchMax,pitchMinMs])input.addEventListener('change',refreshPitchSuggestions);
 
     document.getElementById('loadMidi').addEventListener('click',()=>midiFile.click());
     midiFile.addEventListener('change',async()=>{
