@@ -53,13 +53,14 @@ Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI re
 
 ### Parts on Blueberry
 
-I designed the blue parts in Fusion. The green ones (the camera cover and the stack and VTX guards) are AI-assisted designs, made with Claude. The guards are a prototype and haven't been printed yet. The orange camera mount and the frame (the open-source TBS Source One V5) aren't my designs, and are shown so the parts sit where they mount.
+I designed the blue parts in Fusion. The green ones (the camera cover, the stack and VTX guards, and v2 of the GPS and antenna mount) are AI-assisted designs, made with Claude. The guards and the v2 mount are prototypes and haven't been printed yet. The orange camera mount and the frame (the open-source TBS Source One V5) aren't my designs, and are shown so the parts sit where they mount.
 
-{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts." %}
+{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" exclusive="GPS and antenna mount v1|GPS and antenna mount v2 (AI enhanced, prototype)" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts. The GPS and antenna mount shows one version at a time." %}
 
 | Part | What it does | STL |
 |---|---|---|
-| GPS and antenna mount | Clamps onto the rear standoffs between the plates, holding the GPS low at the back and both DJI O4 Pro antennas angled up and back. Two parts, in one zip. | [Download]({{ "/assets/files/5-inch-fpv-quads/gps-and-antenna-mount.zip" | relative_url }}) |
+| GPS and antenna mount v1 | My original, and the one on the quad now. Clamps onto the rear standoffs between the plates, holding the GPS low at the back and both DJI O4 Pro antennas angled up and back. Two parts, in one zip. | [Download]({{ "/assets/files/5-inch-fpv-quads/gps-and-antenna-mount.zip" | relative_url }}) |
+| GPS and antenna mount v2 (AI enhanced, prototype) | A reworked version of my v1, made with Claude, that carries on from the VTX guard in one rounded shape. It keeps v1's antenna angle and GPS position. The antennas go in first, then the GPS slides into a closed pod that fixes on with the two rear bolts, which need to be 2 mm longer. The battery leads and antenna cables pass between the tubes. Print both parts in TPU, no supports. Not test printed yet. | [Download]({{ "/assets/files/5-inch-fpv-quads/gps-and-antenna-mount-v2.zip" | relative_url }}) |
 | XR4 antenna mount | Holds the RadioMaster XR4's two receiver antennas out to the sides, under the bottom plate | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/xr4-antenna-mount.stl" | relative_url }}) |
 | Capacitor mount | Holds the ESC's low-ESR capacitor between the plates | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/capacitor-mount.stl" | relative_url }}) |
 | Motor guard | Protects the motor bells | [Download]({{ "/assets/files/5-inch-fpv-quads/stl/motor-guard.stl" | relative_url }}) |
