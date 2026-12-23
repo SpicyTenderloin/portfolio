@@ -12,8 +12,10 @@
 // A component label ending "(alternative)" starts hidden. The include's data-exclusive lists
 // groups of components (labels joined by "|", groups by ";") that never show together:
 // showing one hides the rest of its group.
+// Viewers open with their controls hidden: the parts list folded or, with data-livery, everything but one
+// button (user, 2026-12-24). Clicking the model only paints while the controls show.
 // With data-livery set, a bar above the viewer switches between those category colours and a livery the
-// visitor paints: pick a filament, then click a part on the model or its square in the list. The
+// visitor paints: pick a filament, then click a part on the model. The parts list only shows with the category colours. The
 // raised (or sunken) stripes on the STRIPED parts take their own colour. The livery is kept in the
 // browser, and "Copy link" puts it in a ?livery= address, three characters of part name hash and
 // one of colour per painted piece, so renamed parts just fall back to the default.
@@ -43,13 +45,13 @@ const DEFAULT_PAINT = {
     [/bumper$|^Camera cover/, "p"],
     [/^(VTX guard|GPS and antenna mount|Capacitor)/, "c"],
     [/GPS pod$|Lower body|^XR4/, "y"],
-    [/^Motor guards\/Front/, "p"],
-    [/^Motor guards\/Rear/, "y"],
+    [/^Motor guards.*\/(Motor guard, f|F)ront/, "p"],
+    [/^Motor guards.*\/(Motor guard, r|R)ear/, "y"],
   ],
   stripes: [[/^Camera mount/, "p"], [/^Stack guards/, "c"], [/^VTX guard/, "y"], [/^GPS and antenna mount/, "c"]],
 };
 const defaultPaint = (q) => DEFAULT_PAINT[q.kind].reduce((f, [match, next]) => (match.test(q.key) ? next : f), "w");
-const STRIPED = /^(Stack guard,|VTX guard,|GPS pod|Camera mount side,)/;
+const STRIPED = /^(Stack guard,|VTX guard,|GPS pod|Camera mount side,|Motor guard,)/;
 const clean = (s) => (s || "").replace(/_/g, " ").trim();
 const plain = (label) => label.replace(/ \(alternative\)$/, "");
 
@@ -71,7 +73,8 @@ const hash3 = (s) => {
 // Faces are grouped into smooth patches split at sharp edges. A stripe is a narrow patch with only
 // outside corners round it (a raised rib) or only inside corners (a groove). Its 0.6 mm side walls
 // go with it. Returns one flag per triangle.
-function findStripes(geometry) {
+// "round" is for the motor guards, whose ribs face away from the part's own middle rather than sideways.
+function findStripes(geometry, round) {
   const pos = geometry.attributes.position, idx = geometry.index;
   const n = idx.count / 3;
   const ids = new Map(), weld = [];
@@ -115,11 +118,12 @@ function findStripes(geometry) {
   const patches = new Map();
   faces.forEach((face, f) => {
     const id = find(f);
-    if (!patches.has(id)) patches.set(id, { area: 0, normal: [0, 0, 0], x: 0, out: 0, in: 0, next: new Map() });
+    if (!patches.has(id)) patches.set(id, { area: 0, normal: [0, 0, 0], x: 0, z: 0, out: 0, in: 0, next: new Map() });
     const p = patches.get(id);
     p.area += face.area;
     face.normal.forEach((q, k) => (p.normal[k] += q * face.area));
     p.x += (P(face.v[0])[0] + P(face.v[1])[0] + P(face.v[2])[0]) / 3 * face.area;
+    p.z += (P(face.v[0])[2] + P(face.v[1])[2] + P(face.v[2])[2]) / 3 * face.area;
   });
   for (const { f, g, convex, length } of sharp) {
     const a = find(f), b = find(g);
@@ -129,10 +133,16 @@ function findStripes(geometry) {
       patches.get(p).next.set(q, (patches.get(p).next.get(q) || 0) + length);
     }
   }
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox, mid = [(min.x + max.x) / 2, (min.z + max.z) / 2];
   const chosen = new Set();
   for (const [id, p] of patches) {
     const edge = p.out + p.in;
-    const outward = (p.normal[0] / p.area) * Math.sign(p.x);
+    let outward = (p.normal[0] / p.area) * Math.sign(p.x);
+    if (round) {
+      const x = p.x / p.area - mid[0], z = p.z / p.area - mid[1];
+      outward = (p.normal[0] * x + p.normal[2] * z) / (p.area * (Math.hypot(x, z) || 1));
+    }
     const width = (2 * p.area) / edge;
     const raised = p.in < 0.02 * edge && outward > 0.5;
     const sunken = p.out < 0.02 * edge && (p.normal[1] / p.area > 0.3 || outward > 0.5);
@@ -264,7 +274,7 @@ async function initViewer(container) {
       const c = CATEGORIES[cat];
       const material = () => new THREE.MeshStandardMaterial({ color: c.color, metalness: c.metalness, roughness: c.roughness });
       const name = clean(body) || comp.name;
-      const stripes = livery && PRINTED.includes(cat) && STRIPED.test(plain(name)) ? findStripes(o.geometry) : [];
+      const stripes = livery && PRINTED.includes(cat) && STRIPED.test(plain(name)) ? findStripes(o.geometry, plain(name).startsWith("Motor guard,")) : [];
       const normals = creasedNormals(o.geometry);
       o.geometry = o.geometry.toNonIndexed();
       o.geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
@@ -351,7 +361,6 @@ async function initViewer(container) {
     function createLivery() {
       const printed = components.flatMap(surfacesOf).filter((q) => PRINTED.includes(q.cat));
       const storeKey = `livery:${container.dataset.glbSrc.split("?")[0]}`;
-      const squares = []; // [surfaces, button]
       const history = [];
       let brush = "c", on = false, design = {};
       const of = (q) => design[q.key] || defaultPaint(q);
@@ -372,12 +381,6 @@ async function initViewer(container) {
 
       function refresh() {
         for (const q of printed) q.material.color.setHex(on ? FILAMENTS[of(q)].color : CATEGORIES[q.cat].color);
-        for (const [surfaces, btn] of squares) {
-          const used = [...new Set(surfaces.map(of))];
-          const step = 100 / used.length;
-          btn.style.background = `linear-gradient(135deg, ${used.map((f, i) => `${hex(FILAMENTS[f].color)} ${i * step}% ${(i + 1) * step}%`).join(", ")})`;
-          btn.setAttribute("aria-label", `Paint ${btn.dataset.part}, now ${used.map((f) => FILAMENTS[f].name).join(" and ")}`);
-        }
         undo.disabled = !history.length;
       }
       function change(next) {
@@ -449,12 +452,32 @@ async function initViewer(container) {
       bar.append(modes, tools);
       container.before(bar);
 
+      // Everything starts hidden except this button, which sits on the model and moves into the bar once opened.
+      let open = false;
+      const painting = () => on && open;
+      const controlsButton = button("", "", () => showControls(!open));
+      // The parts list belongs to "By designer": in the painter you click the model itself.
+      const showList = () => (legend.style.display = open && !on ? "" : "none");
+      function showControls(value) {
+        open = value;
+        bar.style.display = open ? "" : "none";
+        showList();
+        controlsButton.textContent = open ? "Hide controls" : "Show controls";
+        controlsButton.title = open ? "Show only the model" : "Choose which parts show, and try other colours";
+        controlsButton.setAttribute("aria-expanded", String(open));
+        controlsButton.style.cssText = open ? "" : "position:absolute;right:0.75rem;bottom:0.75rem;z-index:2";
+        const focused = document.activeElement === controlsButton;
+        (open ? modes : container).append(controlsButton);
+        if (focused) controlsButton.focus();
+        hover([]);
+      }
+
       function setMode(value) {
         on = value;
-        container.classList.toggle("assembly-livery", on);
         byDesigner.setAttribute("aria-pressed", String(!on));
         byLivery.setAttribute("aria-pressed", String(on));
         tools.hidden = !on;
+        showList();
         // Brighter, more even light, so the colours look like the filament.
         sky.intensity = on ? 2.4 : 1.1;
         sky.groundColor.setHex(on ? 0x8a8a92 : 0x444455);
@@ -483,13 +506,13 @@ async function initViewer(container) {
         down = e.isPrimary && e.button === 0 ? [e.clientX, e.clientY] : null;
       });
       canvas.addEventListener("pointerup", (e) => {
-        if (on && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) apply(under(e));
+        if (painting() && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) apply(under(e));
         down = null;
       });
       canvas.addEventListener("pointermove", (e) => {
-        if (!on || e.buttons || e.pointerType === "touch") return;
+        if (!painting() || e.buttons || e.pointerType === "touch") return;
         if (!waiting) requestAnimationFrame(() => {
-          if (on && waiting) hover(under(waiting));
+          if (painting() && waiting) hover(under(waiting));
           waiting = null;
         });
         waiting = e;
@@ -499,21 +522,11 @@ async function initViewer(container) {
         hover([]);
       });
 
-      // A square in the parts list that paints everything it stands for.
-      function square(surfaces, part) {
-        const b = button("", `Paint ${part}`, () => apply(surfaces));
-        b.className = "livery-square";
-        b.dataset.part = part;
-        b.addEventListener("mouseenter", () => glow(surfaces, true));
-        b.addEventListener("mouseleave", () => glow(surfaces, false));
-        squares.push([surfaces, b]);
-        return b;
-      }
       return {
-        square,
         start() {
           refreshBrush();
           setMode(true);
+          showControls(false);
         },
       };
     }
@@ -536,20 +549,8 @@ async function initViewer(container) {
       btn.addEventListener("mouseenter", () => highlight(meshes, true));
       btn.addEventListener("mouseleave", () => highlight(meshes, false));
       buttons.push([node, btn]);
-      const label = depth === 0 ? plain(node.name) : node.name;
-      const surfaces = paint ? surfacesOf(node).filter((q) => PRINTED.includes(q.cat)) : [];
-      const stripes = surfaces.filter((q) => q.kind === "stripes");
-      if (surfaces.length) {
-        row.classList.add("livery-paintable");
-        row.append(paint.square(surfaces.filter((q) => q.kind === "body"), label));
-      }
       row.append(btn);
       li.append(row);
-      if (stripes.length) {
-        const extra = el("div", "assembly-row livery-stripes");
-        extra.append(paint.square(stripes, `the stripes on ${label}`), el("span", "", "Stripes"));
-        li.append(extra);
-      }
 
       // A component whose only child is its one body needs no arrow.
       const kids = node.children || [];
@@ -608,6 +609,7 @@ async function initViewer(container) {
     apply();
     refreshAll();
     if (paint) paint.start();
+    else fold.click();
 
     const resize = () => {
       const w = container.clientWidth, h = container.clientHeight;
