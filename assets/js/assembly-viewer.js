@@ -7,12 +7,13 @@
 // subgroup, then body. Every entry has a button that shows or hides everything under it, and
 // entries with more than one body get an arrow that expands the level below.
 // A body name may end "~<frame body>": it stands in for that frame body (a frame screw moved
-// out and lengthened by the printed part it passes through), which hides while it shows.
+// out and lengthened by the printed part it passes through), which hides while it shows. The two share
+// the frame body's row in the legend (user, 2026-12-24), so a stand-in isn't listed under its own part.
 // Visibility is kept as a wanted flag per mesh, so the swap never fights the user's toggles.
 // A component label ending "(alternative)" starts hidden. The include's data-exclusive lists
 // groups of components (labels joined by "|", groups by ";") that never show together:
 // showing one hides the rest of its group.
-// Viewers open with their controls hidden: the parts list folded or, with data-livery, everything but one
+// Viewers open with the parts list folded and, with data-livery, every control hidden but one
 // button (user, 2026-12-24). Clicking the model only paints while the controls show.
 // With data-livery set, a bar above the viewer switches between those category colours and a livery the
 // visitor paints: pick a filament, then click a part on the model. The parts list only shows with the category colours. The
@@ -311,22 +312,32 @@ async function initViewer(container) {
     const allBodies = [];
     const collect = (n) => (n.mesh ? allBodies.push(n) : n.children.forEach(collect));
     components.forEach(collect);
-    // A stand-in (a frame screw moved out and lengthened for a printed part) only shows while
-    // that part does; then it takes the frame screw's place. Otherwise the frame screw shows.
-    const standIns = components.flatMap((comp) => {
+    // A stand-in (a frame screw moved out and lengthened for a printed part) takes the frame screw's
+    // place while that part shows. It leaves its part's tree and follows the frame screw's button.
+    const swaps = new Map(); // frame body -> [{ mesh, parts, owner }]
+    for (const comp of components) {
       const parts = meshesOf(comp).filter((m) => !m.userData.replaces);
-      return meshesOf(comp)
-        .filter((m) => m.userData.replaces)
-        .map((m) => ({ mesh: m, parts, target: allBodies.find((t) => t.name === m.userData.replaces && t.mesh !== m) }))
-        .filter((r) => r.target);
-    });
+      const moveOut = (node) => {
+        node.children = node.children.filter((c) => {
+          if (!c.mesh) return moveOut(c).children.length;
+          const target = c.mesh.userData.replaces && allBodies.find((t) => t.name === c.mesh.userData.replaces && t !== c);
+          if (!target) return true;
+          if (!swaps.has(target.mesh)) swaps.set(target.mesh, []);
+          swaps.get(target.mesh).push({ mesh: c.mesh, parts, owner: plain(comp.name) });
+          return false;
+        });
+        return node;
+      };
+      moveOut(comp);
+    }
+    const swapFor = (mesh) => (swaps.get(mesh) || []).find((q) => q.parts.some((m) => m.userData.wanted));
     function apply() {
       allBodies.forEach((b) => (b.mesh.visible = b.mesh.userData.wanted));
-      standIns.forEach((r) => {
-        const active = r.mesh.userData.wanted && r.parts.some((m) => m.userData.wanted);
-        r.mesh.visible = active;
-        if (active) r.target.mesh.visible = false;
-      });
+      for (const [mesh, options] of swaps) {
+        const active = swapFor(mesh);
+        options.forEach((q) => (q.mesh.visible = q === active && mesh.userData.wanted));
+        if (active) mesh.visible = false;
+      }
     }
 
     const groups = (container.dataset.exclusive || "").split(";").filter(Boolean).map((g) => g.split("|"));
@@ -338,6 +349,11 @@ async function initViewer(container) {
         const shown = meshes.filter((m) => m.userData.wanted).length;
         btn.setAttribute("aria-pressed", String(shown > 0));
         btn.classList.toggle("assembly-partial", shown > 0 && shown < meshes.length);
+        if (swaps.has(node.mesh)) {
+          const active = swapFor(node.mesh);
+          btn.lastChild.textContent = active ? `${node.name}, longer` : node.name;
+          btn.title = active ? `Longer to go through: ${active.owner}. Click to show or hide` : "Click to show or hide";
+        }
       }
     }
     function hideRivals(comp) {
@@ -349,7 +365,7 @@ async function initViewer(container) {
     }
     const glow = (surfaces, on) => surfaces.forEach((q) => q.material.emissive.setHex(on ? 0x333333 : 0x000000));
     const surfacesOf = (node) => meshesOf(node).flatMap((m) => m.userData.surfaces);
-    const highlight = (meshes, on) => glow(meshes.flatMap((m) => m.userData.surfaces), on);
+    const highlight = (meshes, on) => glow(meshes.flatMap((m) => [m, ...(swaps.get(m) || []).map((q) => q.mesh)]).flatMap((m) => m.userData.surfaces), on);
     const paint = livery ? createLivery() : null;
     const swatchFor = (cat) => {
       const sw = el("span", "assembly-swatch");
@@ -608,8 +624,8 @@ async function initViewer(container) {
     }
     apply();
     refreshAll();
+    fold.click();
     if (paint) paint.start();
-    else fold.click();
 
     const resize = () => {
       const w = container.clientWidth, h = container.clientHeight;
