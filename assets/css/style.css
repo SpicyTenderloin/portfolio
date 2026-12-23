@@ -729,6 +729,7 @@ a.lightbox-trigger {
 }
 .assembly-toggle[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }
 .assembly-toggle.assembly-partial { border-style: dashed; }
+.assembly-folded > li:not(.assembly-head) { display: none; }
 .assembly-expand,
 .assembly-expand-spacer {
   flex: none;

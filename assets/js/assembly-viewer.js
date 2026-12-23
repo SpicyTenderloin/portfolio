@@ -207,6 +207,21 @@ async function initViewer(container) {
       return li;
     }
 
+    // Button that folds the whole list away, so it doesn't cover the model.
+    const headRow = el("li", "assembly-head");
+    const fold = el("button", "assembly-toggle assembly-minimise", "▾ Parts");
+    fold.type = "button";
+    fold.title = "Hide the parts list";
+    fold.setAttribute("aria-expanded", "true");
+    fold.addEventListener("click", () => {
+      const folded = legend.classList.toggle("assembly-folded");
+      fold.textContent = folded ? "▸ Parts" : "▾ Parts";
+      fold.title = folded ? "Show the parts list" : "Hide the parts list";
+      fold.setAttribute("aria-expanded", String(!folded));
+    });
+    headRow.append(fold);
+    legend.append(headRow);
+
     // Key for the colour categories in use.
     const keyRow = el("li", "assembly-key");
     ORDER.filter((c) => usedCats.has(c)).forEach((c) => {
