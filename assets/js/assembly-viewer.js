@@ -49,8 +49,7 @@ const PRINTED = ["mine", "claude", "online"]; // categories that can be painted
 const DEFAULT_PAINT = {
   body: [
     [/./, "w"],
-    [/bumper$|^Camera cap/, "p"],
-    [/^Capacitor/, "c"],
+    [/bumper$|^Camera cap|^XR4.*Centre bridge$/, "p"],
     [/^Motor guards.*\/(Motor guard, f|F)ront/, "p"],
     [/^Motor guards.*\/(Motor guard, r|R)ear/, "y"],
   ],
