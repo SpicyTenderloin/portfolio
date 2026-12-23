@@ -18,7 +18,7 @@ A small-team project from QUT's Electromagnetics and Machines unit: design, simu
 
 My part was the analysis. I wrote the MATLAB scripts that chose the wire gauge, number of turns and supply voltage, and the transient simulation that predicted the motor's behaviour before anything was built. My teammates led the construction.
 
-<figure>
+<figure class="figure-tall">
   <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/test-bench-setup.jpg" | relative_url }}">
     <img src="{{ "/assets/img/dc-motor/test-bench-setup.jpg" | relative_url }}" alt="The full test bench: oscilloscopes and a multimeter wired up to the motor rig, with a drill clamped to its shaft">
   </a>
@@ -46,6 +46,12 @@ Spinning the finished motor as a generator gave its real motor constant. The mag
     <figcaption>The hand-wound rotor</figcaption>
   </figure>
   <figure>
+    <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/shaping-back-iron-poles.jpg" | relative_url }}">
+      <img src="{{ "/assets/img/dc-motor/shaping-back-iron-poles.jpg" | relative_url }}" alt="Shaping the back-iron pole pieces from steel pipe with an angle grinder">
+    </a>
+    <figcaption>Shaping the back-iron pole pieces from steel pipe</figcaption>
+  </figure>
+  <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/commutator-iteration-wear.jpg" | relative_url }}">
       <img src="{{ "/assets/img/dc-motor/commutator-iteration-wear.jpg" | relative_url }}" alt="An early 3D-printed commutator iteration showing thermal wear after testing">
     </a>
@@ -57,28 +63,16 @@ Spinning the finished motor as a generator gave its real motor constant. The mag
     </a>
     <figcaption>The first brushes: brass plates on copper pipe supports</figcaption>
   </figure>
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/shaping-back-iron-poles.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/dc-motor/shaping-back-iron-poles.jpg" | relative_url }}" alt="Shaping the back-iron pole pieces from steel pipe with an angle grinder">
-    </a>
-    <figcaption>Shaping the back-iron pole pieces from steel pipe</figcaption>
-  </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/magnetic-flux-circuit.png" | relative_url }}">
       <img src="{{ "/assets/img/dc-motor/magnetic-flux-circuit.png" | relative_url }}" alt="Magnetic circuit diagram of the two-pole permanent magnet machine, with the flux path through the magnets, air gap, and back-iron, and the magnetic-circuit equations relating flux, magnetomotive force, and reluctance">
     </a>
     <figcaption>The magnetic circuit behind the design</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/simulated-speed-transient.png" | relative_url }}">
       <img src="{{ "/assets/img/dc-motor/simulated-speed-transient.png" | relative_url }}" alt="Simulated transient speed response of the motor across a sweep of air gap lengths">
     </a>
     <figcaption>Simulated speed response across a range of air gaps</figcaption>
-  </figure>
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/dc-motor/motor-constant-derivation.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/dc-motor/motor-constant-derivation.jpg" | relative_url }}" alt="A drill clamped to the motor's shaft, spinning it as a generator to measure voltage and speed">
-    </a>
-    <figcaption>Spinning the motor as a generator to measure its motor constant</figcaption>
   </figure>
 </div>

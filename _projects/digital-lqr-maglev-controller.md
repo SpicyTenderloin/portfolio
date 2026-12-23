@@ -38,14 +38,20 @@ I modelled the system from first principles and linearised it at an operating he
 
 Beyond the step response, the controller tracked height changes well away from its design point and recovered from a disturbance equivalent to a sudden 10 kN force without the carriage touching the track.
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 6 / 5">
+  <figure class="wide">
     <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/step-response.jpg" | relative_url }}">
       <img src="{{ "/assets/img/digital-lqr-maglev-controller/step-response.jpg" | relative_url }}" alt="Closed-loop step response, position and velocity">
     </a>
     <figcaption>Closed-loop step response</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
+    <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/reference-tracking-test.jpg" | relative_url }}">
+      <img src="{{ "/assets/img/digital-lqr-maglev-controller/reference-tracking-test.jpg" | relative_url }}" alt="Controller tracking a large reference step on the full nonlinear plant">
+    </a>
+    <figcaption>Tracking a large reference step on the full nonlinear plant</figcaption>
+  </figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/perturbation-response.jpg" | relative_url }}">
       <img src="{{ "/assets/img/digital-lqr-maglev-controller/perturbation-response.jpg" | relative_url }}" alt="Controller response to a large disturbance impulse">
     </a>
@@ -55,20 +61,14 @@ Beyond the step response, the controller tracked height changes well away from i
 
 ## Gallery
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 7 / 5">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/system-characteristics.jpg" | relative_url }}">
       <img src="{{ "/assets/img/digital-lqr-maglev-controller/system-characteristics.jpg" | relative_url }}" alt="Power consumption, pole locations, and stiffness across the operating range, used to choose the linearisation point">
     </a>
     <figcaption>Power, pole locations and stiffness across the operating range, used to choose where to linearise</figcaption>
   </figure>
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/reference-tracking-test.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/digital-lqr-maglev-controller/reference-tracking-test.jpg" | relative_url }}" alt="Controller tracking a large reference step on the full nonlinear plant">
-    </a>
-    <figcaption>Tracking a large reference step on the full nonlinear plant</figcaption>
-  </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/digital-lqr-maglev-controller/kalman-filter-performance.jpg" | relative_url }}">
       <img src="{{ "/assets/img/digital-lqr-maglev-controller/kalman-filter-performance.jpg" | relative_url }}" alt="Kalman filter observer tracking the true plant states">
     </a>

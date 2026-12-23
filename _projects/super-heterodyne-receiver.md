@@ -40,20 +40,20 @@ The IF decides how close the two biggest threats, the image band and third-order
 
 ## Gallery
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 2 / 1">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/spurs-channel1-max.jpg" | relative_url }}">
       <img src="{{ "/assets/img/super-heterodyne-receiver/spurs-channel1-max.jpg" | relative_url }}" alt="Mixer output spurious products with the local oscillator at its maximum value">
     </a>
     <figcaption>Mixer spurs on the lowest channel, local oscillator at its maximum</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/spurs-channel1-min.jpg" | relative_url }}">
       <img src="{{ "/assets/img/super-heterodyne-receiver/spurs-channel1-min.jpg" | relative_url }}" alt="Mixer output spurious products with the local oscillator at its minimum value">
     </a>
     <figcaption>The same channel, local oscillator at its minimum</figcaption>
   </figure>
-  <figure>
+  <figure class="wide">
     <a class="lightbox-trigger" href="{{ "/assets/img/super-heterodyne-receiver/spurs-channel4-max.jpg" | relative_url }}">
       <img src="{{ "/assets/img/super-heterodyne-receiver/spurs-channel4-max.jpg" | relative_url }}" alt="Mixer output spurious products for the top channel, with the local oscillator at its maximum value">
     </a>

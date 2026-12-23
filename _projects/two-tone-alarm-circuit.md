@@ -26,14 +26,14 @@ An individual assignment from QUT's Electronic Design unit: a battery-powered al
 
 One hex Schmitt-trigger IC runs two relaxation oscillators. The slow one decides when the tone changes, and a transistor switches an extra capacitor into the second oscillator to flip it between two pitches. The LED also limits the transistor's base current, which saved a component on a design where every part counted.
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 7 / 4">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/schematic.png" | relative_url }}">
       <img src="{{ "/assets/img/two-tone-alarm-circuit/schematic.png" | relative_url }}" alt="Full circuit schematic of the two-tone alarm">
     </a>
     <figcaption>Full circuit schematic</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/pcb-layout.png" | relative_url }}">
       <img src="{{ "/assets/img/two-tone-alarm-circuit/pcb-layout.png" | relative_url }}" alt="PCB layout of the two-tone alarm">
     </a>
@@ -45,14 +45,14 @@ One hex Schmitt-trigger IC runs two relaxation oscillators. The slow one decides
 
 The datasheet's oscillator equations gave the starting values, but they assume a supply voltage the circuit's 3 V battery doesn't provide, so I refined the values in LTspice and checked them on the bench with an oscilloscope. The measured tone switching, control oscillator and switching edge all matched the simulation.
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 14 / 9">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/sim-tone-switching.png" | relative_url }}">
       <img src="{{ "/assets/img/two-tone-alarm-circuit/sim-tone-switching.png" | relative_url }}" alt="LTspice simulation of the buzzer switching between tones">
     </a>
     <figcaption>LTspice simulation of the buzzer switching between tones</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/scope-tone-switching.png" | relative_url }}">
       <img src="{{ "/assets/img/two-tone-alarm-circuit/scope-tone-switching.png" | relative_url }}" alt="Oscilloscope capture of the buzzer switching between tones on the real circuit">
     </a>
@@ -62,26 +62,26 @@ The datasheet's oscillator equations gave the starting values, but they assume a
 
 ## Gallery
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 14 / 9">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/sim-control-oscillator.png" | relative_url }}">
       <img src="{{ "/assets/img/two-tone-alarm-circuit/sim-control-oscillator.png" | relative_url }}" alt="LTspice simulation of the control oscillator frequency">
     </a>
     <figcaption>Control oscillator, simulated</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/scope-control-oscillator.png" | relative_url }}">
       <img src="{{ "/assets/img/two-tone-alarm-circuit/scope-control-oscillator.png" | relative_url }}" alt="Oscilloscope capture of the control oscillator frequency on the real circuit">
     </a>
     <figcaption>Control oscillator, measured</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/sim-falling-edge.png" | relative_url }}">
       <img src="{{ "/assets/img/two-tone-alarm-circuit/sim-falling-edge.png" | relative_url }}" alt="LTspice simulation of the falling edge triggering a tone change">
     </a>
     <figcaption>The edge that triggers a tone change, simulated</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/two-tone-alarm-circuit/scope-falling-edge.png" | relative_url }}">
       <img src="{{ "/assets/img/two-tone-alarm-circuit/scope-falling-edge.png" | relative_url }}" alt="Oscilloscope capture of the same falling-edge tone change on the real circuit">
     </a>

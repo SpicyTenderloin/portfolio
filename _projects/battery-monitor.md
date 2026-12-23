@@ -27,7 +27,7 @@ At Second Life Battery Sales, part of the job was deciding whether a used batter
 
 The ESP32 measures discharge current through a shunt and current-sense amplifier, calibrates out its own offset at start-up and locks that calibration for the rest of the test, then streams readings to a Python app that plots the current live, totals the amp-hours and logs everything to a file. A pack can show a healthy total voltage while one group of cells inside it is weak, so the harness buffers several tap points along the pack and reads each one through the same ADC during charge and discharge.
 
-<figure>
+<figure class="figure-tall">
   <a class="lightbox-trigger" href="{{ "/assets/img/battery-monitor/voltage-tap-harness-schematic.jpg" | relative_url }}">
     <img src="{{ "/assets/img/battery-monitor/voltage-tap-harness-schematic.jpg" | relative_url }}" alt="Schematic of the voltage tap harness: a resistor divider and op-amp buffer for each battery voltage tap, feeding separate ADC channels">
   </a>

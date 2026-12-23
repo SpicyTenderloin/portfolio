@@ -26,7 +26,7 @@ Believer is a long-range, V-tail, twin-motor UAV that I revived and lead through
 
 I wrote a phased test plan that built from basic airworthiness through cruise, glide and stall checks to auto-tune and an autonomous mission. A BNEMAC pilot flew while I ran the ground station, and Believer landed without damage after almost 25 minutes in the air.
 
-<div class="gallery">
+<div class="gallery gallery-three">
   <figure>
     <video controls muted playsinline preload="metadata" src="{{ "/assets/video/believer-fixed-wing/maiden-flight-launch.mp4" | relative_url }}"></video>
     <figcaption>Launch</figcaption>
@@ -72,26 +72,26 @@ I replaced the original flight controller with a Pixhawk 6X running PX4 and desi
 
 I tested the motors on a dedicated thrust stand to characterise their thrust curve and current draw. I tried two different motors and several propeller sizes and pitches before finding a combination that gave enough thrust.
 
-<div class="gallery">
+<div class="gallery" style="--tile: 7 / 5">
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}">
-      <img src="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}" alt="MN3110 motor and propeller on an RCbenchmark thrust stand clamped to a table edge, with the stand's control box and laptop behind">
+      <img src="{{ "/assets/img/believer-fixed-wing/thrust-stand-jig.jpg" | relative_url }}" alt="MN3110 motor and propeller on an RCbenchmark thrust stand clamped to a table edge, with the stand's control box and laptop behind" style="object-position: 50% 62%">
     </a>
     <figcaption>The test jig: an RCbenchmark thrust stand clamped to a table</figcaption>
   </figure>
-  <figure>
+  <figure class="plot plot-dark">
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-static-thrust.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-static-thrust.png" | relative_url }}" alt="Thrust stand plot of static thrust against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>
     <figcaption>MN3110 static thrust against throttle: the 12x6 gives more thrust at every setting</figcaption>
   </figure>
-  <figure>
+  <figure class="plot plot-dark">
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-motor-current.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-motor-current.png" | relative_url }}" alt="Thrust stand plot of motor current against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>
     <figcaption>MN3110 current draw against throttle, 11x7 and 12x6 propellers</figcaption>
   </figure>
-  <figure>
+  <figure class="plot plot-dark">
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/mn3110-thrust-efficiency.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/mn3110-thrust-efficiency.png" | relative_url }}" alt="Thrust stand plot of thrust per watt against ESC command for the MN3110 KV700 with 11x7 and 12x6 propellers">
     </a>
@@ -106,7 +106,7 @@ Nothing is glued in. I modelled every mount in Fusion and 3D printed it, includi
 
 Click a mount to rotate and zoom it in 3D; the links below each one download its STL files.
 
-<div class="gallery">
+<div class="gallery gallery-three">
   <figure>
     <a href="#" data-model="{{ "/assets/models/believer-fixed-wing/avionics-bay-v4/" | relative_url }}" data-title="Avionics bay plate">
       <img src="{{ "/assets/img/believer-fixed-wing/cad-avionics-bay-v3.png" | relative_url }}" alt="Render of the avionics bay plate: the 142 x 148 mm plate that carries the flight controller, modem, receiver and GPS">
@@ -175,14 +175,14 @@ The flight logs showed the hand launch left little margin above stall, so I wrot
 
 I designed a decal set in the society's navy and orange so Believer reads as a QUTAS aircraft at the field and in photos: wingtip roundels, a "QA BLV" side identification, tail flashes and CG marks. Each decal is sized from measurements of the airframe, with a 1:1 paper template to test-fit the tail flash before printing. The roundels and side identification are printed and applied, and the mockup sets out the rest of the set.
 
-<div class="gallery">
+<div class="gallery" style="--tile: 4 / 3">
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/livery-applied.jpg" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/livery-applied.jpg" | relative_url }}" alt="Believer on a deck table with its orange and navy decals applied, sitting on the launch dolly">
     </a>
     <figcaption>The decals applied, with Believer on its launch dolly</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/believer-fixed-wing/livery-mockup.png" | relative_url }}">
       <img src="{{ "/assets/img/believer-fixed-wing/livery-mockup.png" | relative_url }}" alt="Livery mockup showing top, underside and side views with every numbered decal position">
     </a>

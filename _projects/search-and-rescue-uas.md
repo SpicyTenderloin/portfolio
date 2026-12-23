@@ -30,7 +30,7 @@ I worked on the Autopilot and Navigation subsystem, connecting the Pixhawk fligh
 
 The Pixhawk handled flight control. The Pi ran ROS and the mission logic, took images from an OAK-D depth camera for a teammate's YOLOv5 person detector, kept an occupancy grid for avoiding obstacles, and streamed the mission state to a ground station so the team could watch a flight with nobody on the sticks.
 
-<figure>
+<figure class="figure-tall">
   <a class="lightbox-trigger" href="{{ "/assets/img/search-and-rescue-uas/drone-closeup.jpg" | relative_url }}">
     <img src="{{ "/assets/img/search-and-rescue-uas/drone-closeup.jpg" | relative_url }}" alt="Close-up of the aircraft on the bench, with its companion computer, flight controller, and connectors visible">
   </a>
@@ -50,8 +50,8 @@ A camera only sees a strip of ground at a time, so a hand-drawn flight path can 
 
 ## Gallery
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 16 / 10">
+  <figure class="wide">
     <a class="lightbox-trigger" href="{{ "/assets/img/search-and-rescue-uas/gcs-visualisation.jpg" | relative_url }}">
       <img src="{{ "/assets/img/search-and-rescue-uas/gcs-visualisation.jpg" | relative_url }}" alt="RViz showing the detected target and occupancy grid with a planned path, next to a tmux session SSH'd into the onboard Pi showing live ROS logs">
     </a>

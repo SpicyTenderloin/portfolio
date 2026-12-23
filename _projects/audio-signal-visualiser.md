@@ -16,7 +16,7 @@ skills:
 
 I launched and lead this project with the Electrical Engineering Student Society (EESS) at QUT. It is a low-cost, hot-swappable demo that takes live audio, conditions it through an analog front end and draws the waveform on a screen in real time, giving members hands-on analog and embedded experience beyond their core units. The breadboard prototype runs end to end, and I've designed and built two custom boards for it, a signal pre-conditioning PCB and a microphone board. Members keep building on it as an ongoing club project.
 
-<figure>
+<figure class="figure-tall">
   <a class="lightbox-trigger" href="{{ "/assets/img/audio-signal-visualiser/AudioSignalVisualiser.jpg" | relative_url }}">
     <img src="{{ "/assets/img/audio-signal-visualiser/AudioSignalVisualiser.jpg" | relative_url }}" alt="Breadboard prototype showing live audio waveform on the display">
   </a>
@@ -27,14 +27,14 @@ I launched and lead this project with the Electrical Engineering Student Society
 
 A microphone feeds an analog filter and amplifier, which prepares the signal for a microcontroller that samples it and draws it live on a small LCD.
 
-<div class="gallery">
+<div class="gallery" style="--tile: 16 / 9">
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/audio-signal-visualiser/what-is-it-slide.jpg" | relative_url }}">
       <img src="{{ "/assets/img/audio-signal-visualiser/what-is-it-slide.jpg" | relative_url }}" alt="Labelled diagram of the breadboard prototype: electret microphone, signal conditioning filter, microcontroller, and TFT LCD screen showing the live waveform">
     </a>
     <figcaption>The signal path: microphone, filter, microcontroller, live display</figcaption>
   </figure>
-  <figure>
+  <figure class="plot plot-dark">
     <a class="lightbox-trigger" href="{{ "/assets/img/audio-signal-visualiser/pcb-render.jpg" | relative_url }}">
       <img src="{{ "/assets/img/audio-signal-visualiser/pcb-render.jpg" | relative_url }}" alt="3D render of the signal pre-conditioning circuit PCB, showing the pre-amp, filter, and final amplifier stages">
     </a>
@@ -48,7 +48,7 @@ Choosing real resistor and capacitor values for a multi-stage active filter is s
 
 ## Gallery
 
-<div class="gallery">
+<div class="gallery" style="--tile: 16 / 9">
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/audio-signal-visualiser/reflow-microphone-pcb.jpg" | relative_url }}">
       <img src="{{ "/assets/img/audio-signal-visualiser/reflow-microphone-pcb.jpg" | relative_url }}" alt="An SMD microphone IC being reflow-soldered onto the custom microphone PCB using a hot-air rework station">

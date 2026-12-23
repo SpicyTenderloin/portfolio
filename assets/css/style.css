@@ -59,8 +59,9 @@ header.site-header {
   padding: 2rem 1.5rem 1.5rem;
 }
 
+/* main's max width includes its 1.5rem side padding, so take it off here to line the two up */
 header.site-header .inner {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) - 3rem);
   margin: 0 auto;
 }
 
@@ -154,8 +155,9 @@ main {
 }
 
 .back-link {
-  display: inline-block;
-  margin-bottom: 1.5rem;
+  display: block;
+  width: fit-content;
+  margin-bottom: 1rem;
   font-size: 0.9rem;
 }
 
@@ -165,9 +167,20 @@ main {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
   margin: 1.5rem 0;
+}
+
+/* Matching small tiles only (screenshots, part renders, clips) */
+.gallery-three {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+@media (max-width: 600px) {
+  .gallery:not(.gallery-three) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .gallery figure {
@@ -179,6 +192,34 @@ main {
   border-radius: 8px;
   border: 1px solid var(--border);
   display: block;
+}
+
+/* Every tile in a gallery shares one shape: set --tile on the gallery to change it.
+   Photos are cropped to fit; .plot shows the whole image; .wide spans the row uncropped. */
+.gallery:not(.gallery-three) img {
+  aspect-ratio: var(--tile, 4 / 3);
+  object-fit: cover;
+}
+
+.gallery .plot img {
+  object-fit: contain;
+  background: #fff;
+}
+
+.gallery .plot-dark img {
+  background: var(--bg-card);
+}
+
+.gallery .wide {
+  grid-column: 1 / -1;
+}
+
+.gallery:not(.gallery-three) .wide img {
+  aspect-ratio: auto;
+}
+
+.gallery figcaption {
+  text-align: left;
 }
 
 figure {
@@ -532,7 +573,6 @@ a.lightbox-trigger {
 
 /* Showcase gallery: even tiles, captions on hover */
 .gallery-showcase {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 0.75rem;
 }
 
@@ -841,6 +881,14 @@ a.lightbox-trigger {
 @media (max-width: 560px) {
   .at-a-glance { grid-template-columns: 1fr; }
   .at-a-glance dd { margin-bottom: 0.4rem; }
+}
+
+/* Tall images: keep the whole picture on one screen. Set --tall for a different limit. */
+.figure-tall img {
+  width: auto;
+  max-width: 100%;
+  max-height: var(--tall, 620px);
+  margin: 0 auto;
 }
 
 .figure-narrow img {

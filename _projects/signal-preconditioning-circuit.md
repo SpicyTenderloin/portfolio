@@ -16,7 +16,7 @@ skills:
 
 An individual assignment from QUT's Electronic Design unit: the analog front end for a digital voice recorder built around a microcontroller's ADC. The circuit takes a microphone signal and centres, filters and amplifies it so it uses the ADC's full input range without clipping or aliasing, while keeping the frequencies that matter most for speech. I designed it, simulated it in LTspice, and built and tested it on a breadboard, ending with a live voice signal sitting cleanly across most of the ADC's range.
 
-<figure>
+<figure class="figure-tall">
   <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/breadboard-prototype.jpg" | relative_url }}">
     <img src="{{ "/assets/img/signal-preconditioning-circuit/breadboard-prototype.jpg" | relative_url }}" alt="Breadboard prototype of the signal pre-conditioning circuit">
   </a>
@@ -27,7 +27,7 @@ An individual assignment from QUT's Electronic Design unit: the analog front end
 
 Four op-amp stages in a row: a microphone interface, a buffer and pre-amplifier, a multi-stage anti-aliasing filter and a final gain stage. I calculated the component values with my own MATLAB scripts and checked each stage in LTspice before building it.
 
-<figure>
+<figure class="figure-tall" style="--tall: 780px">
   <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/schematic.png" | relative_url }}">
     <img src="{{ "/assets/img/signal-preconditioning-circuit/schematic.png" | relative_url }}" alt="Full circuit schematic, broken into its four cascaded op-amp stages">
   </a>
@@ -38,14 +38,20 @@ Four op-amp stages in a row: a microphone interface, a buffer and pre-amplifier,
 
 The measured frequency response tracked the simulation, and with someone speaking into the microphone the output sat centred and used most of the ADC's input range, as designed.
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 14 / 9">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/sim-frequency-response.png" | relative_url }}">
       <img src="{{ "/assets/img/signal-preconditioning-circuit/sim-frequency-response.png" | relative_url }}" alt="Simulated frequency response of the full cascaded circuit">
     </a>
     <figcaption>Simulated frequency response of the full circuit</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
+    <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/scope-bode-plot.png" | relative_url }}">
+      <img src="{{ "/assets/img/signal-preconditioning-circuit/scope-bode-plot.png" | relative_url }}" alt="Measured bode plot of a filter stage on the bench">
+    </a>
+    <figcaption>Measured bode plot of a filter stage on the bench</figcaption>
+  </figure>
+  <figure class="wide">
     <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/scope-voice-signal.png" | relative_url }}">
       <img src="{{ "/assets/img/signal-preconditioning-circuit/scope-voice-signal.png" | relative_url }}" alt="Oscilloscope capture of the conditioned signal while speaking into the microphone">
     </a>
@@ -55,20 +61,14 @@ The measured frequency response tracked the simulation, and with someone speakin
 
 ## Gallery
 
-<div class="gallery">
-  <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/scope-bode-plot.png" | relative_url }}">
-      <img src="{{ "/assets/img/signal-preconditioning-circuit/scope-bode-plot.png" | relative_url }}" alt="Measured bode plot of a filter stage on the bench">
-    </a>
-    <figcaption>Measured bode plot of a filter stage on the bench</figcaption>
-  </figure>
-  <figure>
+<div class="gallery" style="--tile: 14 / 9">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/scope-no-decoupling.png" | relative_url }}">
       <img src="{{ "/assets/img/signal-preconditioning-circuit/scope-no-decoupling.png" | relative_url }}" alt="Power supply noise without a decoupling capacitor">
     </a>
     <figcaption>Supply-rail noise before adding a decoupling capacitor at the op-amp</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/signal-preconditioning-circuit/scope-with-decoupling.png" | relative_url }}">
       <img src="{{ "/assets/img/signal-preconditioning-circuit/scope-with-decoupling.png" | relative_url }}" alt="Power supply noise with a decoupling capacitor added">
     </a>

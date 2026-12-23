@@ -24,7 +24,7 @@ Tiny whoops are small FPV quads with ducted props, light enough to fly around th
 
 Whoops crash constantly, and motors are usually the first thing to go. Swapping one means desoldering the old leads from a tiny flight controller and soldering the new ones on without bridging the pads next to them, so I check every joint under magnification before flying again.
 
-<figure>
+<figure class="figure-tall">
   <a class="lightbox-trigger" href="{{ "/assets/img/tiny-whoops/motor-repair.jpg" | relative_url }}">
     <img src="{{ "/assets/img/tiny-whoops/motor-repair.jpg" | relative_url }}" alt="Magnified view of a tiny whoop flight controller board, checking the solder joints after a motor replacement">
   </a>

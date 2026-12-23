@@ -24,13 +24,13 @@ The classical pipeline cleans up each image so real boundaries stand out and fal
 Looking at individual scenes, not just the averages, showed that the lowest-scoring result was actually segmented better than the highest-scoring one. The benchmark's own labels were coarse for that scene, so the prediction lost marks for finding real detail.
 
 <div class="gallery">
-  <figure>
+  <figure class="wide">
     <a class="lightbox-trigger" href="{{ "/assets/img/semantic-image-segmentation-software/sun-worst-case.jpg" | relative_url }}">
       <img src="{{ "/assets/img/semantic-image-segmentation-software/sun-worst-case.jpg" | relative_url }}" alt="Lowest-IoU scene: the prediction actually captures more real detail than the coarse ground truth labels do">
     </a>
     <figcaption>Lowest IoU score, despite capturing more real detail than the coarse labels</figcaption>
   </figure>
-  <figure>
+  <figure class="wide">
     <a class="lightbox-trigger" href="{{ "/assets/img/semantic-image-segmentation-software/sun-best-case.jpg" | relative_url }}">
       <img src="{{ "/assets/img/semantic-image-segmentation-software/sun-best-case.jpg" | relative_url }}" alt="Highest-IoU scene, despite some real boundaries being missed by the edge detector">
     </a>

@@ -19,7 +19,7 @@ This was mostly a vibe-coded project. I used AI to help shape the Lua widgets, t
 
 Blueberry, my FPV quad, has separate pages for flying, GPS navigation and the useful figures from the current session.
 
-<div class="gallery">
+<div class="gallery gallery-three">
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/radiomaster-tx16s-mk3/blueberry-flight-dashboard.png" | relative_url }}">
       <img src="{{ "/assets/img/radiomaster-tx16s-mk3/blueberry-flight-dashboard.png" | relative_url }}" alt="Blueberry EdgeTX flight dashboard with flight mode, electrical telemetry and battery information">
@@ -42,7 +42,7 @@ Blueberry, my FPV quad, has separate pages for flying, GPS navigation and the us
 
 Mojave, my RC truck, uses the same visual style for its driving dashboard, session statistics and telemetry logger.
 
-<div class="gallery">
+<div class="gallery gallery-three">
   <figure>
     <a class="lightbox-trigger" href="{{ "/assets/img/radiomaster-tx16s-mk3/mojave-dashboard.png" | relative_url }}">
       <img src="{{ "/assets/img/radiomaster-tx16s-mk3/mojave-dashboard.png" | relative_url }}" alt="Mojave EdgeTX driving dashboard with vehicle artwork, temperature, current, throttle rate and battery information">

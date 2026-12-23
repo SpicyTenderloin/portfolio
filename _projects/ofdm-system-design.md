@@ -31,14 +31,14 @@ OFDM splits the data across many narrow subcarriers that overlap in frequency wi
 
 Every result depends on the channel model, so before reading anything into the error rates I checked that the simulated fading really followed a Rayleigh distribution and that the guard interval was longer than the channel's delay spread. With the model confirmed, the simulated error rates sat on the theoretical curves, and LDPC coding pulled the fading-channel curve most of the way back toward the clean-channel baseline.
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 4 / 3">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/ber-awgn-vs-fading.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/ber-awgn-vs-fading.png" | relative_url }}" alt="Simulated vs theoretical bit-error-rate for AWGN and fading channels">
     </a>
     <figcaption>Simulated against theoretical bit error rate, clean and fading channels</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/ber-with-ldpc.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/ber-with-ldpc.png" | relative_url }}" alt="Bit-error-rate improvement after adding LDPC forward error correction">
     </a>
@@ -48,26 +48,26 @@ Every result depends on the channel model, so before reading anything into the e
 
 ## Gallery
 
-<div class="gallery">
-  <figure>
+<div class="gallery" style="--tile: 16 / 9">
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/qam-constellation.jpg" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/qam-constellation.jpg" | relative_url }}" alt="64-QAM constellation before and after channel equalisation">
     </a>
     <figcaption>64-QAM constellation before and after channel equalisation</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/rayleigh-envelope.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/rayleigh-envelope.png" | relative_url }}" alt="Histogram of simulated fading channel envelope amplitudes overlaid with the theoretical Rayleigh probability density function">
     </a>
     <figcaption>Simulated fading matching the theoretical Rayleigh distribution</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/channel-power-delay-profile.png" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/channel-power-delay-profile.png" | relative_url }}" alt="Power delay profile of the multipath channel used for simulation, compared against the guard interval length">
     </a>
     <figcaption>The channel's delay spread against the guard interval</figcaption>
   </figure>
-  <figure>
+  <figure class="plot">
     <a class="lightbox-trigger" href="{{ "/assets/img/ofdm-system-design/channel-frequency-response.jpg" | relative_url }}">
       <img src="{{ "/assets/img/ofdm-system-design/channel-frequency-response.jpg" | relative_url }}" alt="Magnitude of the multipath channel's frequency response across the occupied bandwidth, showing deep frequency-selective nulls">
     </a>
