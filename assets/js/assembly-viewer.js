@@ -50,12 +50,12 @@ const DEFAULT_PAINT = {
   body: [
     [/./, "w"],
     [/bumper$|^Camera cap/, "p"],
-    [/^(VTX guard|GPS and antenna mount|Capacitor)/, "c"],
+    [/^Capacitor/, "c"],
     [/GPS pod$|Lower body|^XR4/, "y"],
     [/^Motor guards.*\/(Motor guard, f|F)ront/, "p"],
     [/^Motor guards.*\/(Motor guard, r|R)ear/, "y"],
   ],
-  stripes: [[/^Camera mount/, "p"], [/^Stack guards/, "c"], [/^VTX guard/, "y"], [/^GPS and antenna mount/, "c"], [/^Motor guards.*\/Motor guard, rear/, "c"]],
+  stripes: [[/^Camera mount/, "p"], [/^Stack guards/, "c"], [/^VTX guard/, "c"], [/^GPS and antenna mount/, "c"], [/^Motor guards.*\/Motor guard, rear/, "c"]],
 };
 const defaultPaint = (q) => DEFAULT_PAINT[q.kind].reduce((f, [match, next]) => (match.test(q.key) ? next : f), "w");
 const STRIPED = /^(Stack guard,|VTX guard,|GPS pod|Camera mount side,|Motor guard,)/;
