@@ -36,7 +36,7 @@ const FILAMENTS = {
 };
 const PRINTED = ["mine", "claude", "online"]; // categories that can be painted
 const DEFAULT_PAINT = { body: "w", stripes: "k" };
-const STRIPED = /^(Stack guard,|VTX guard,|GPS pod)/;
+const STRIPED = /^(Stack guard,|VTX guard,|GPS pod|Camera mount side,)/;
 const clean = (s) => (s || "").replace(/_/g, " ").trim();
 const plain = (label) => label.replace(/ \(alternative\)$/, "");
 
@@ -122,7 +122,7 @@ function findStripes(geometry) {
     const outward = (p.normal[0] / p.area) * Math.sign(p.x);
     const width = (2 * p.area) / edge;
     const raised = p.in < 0.02 * edge && outward > 0.5;
-    const sunken = p.out < 0.02 * edge && p.normal[1] / p.area > 0.3;
+    const sunken = p.out < 0.02 * edge && (p.normal[1] / p.area > 0.3 || outward > 0.5);
     if (!(raised || sunken) || p.area < 4 || p.area > 80 || width < 0.6 || width > 2.2) continue;
     chosen.add(id);
     for (const [q, shared] of p.next) if (patches.get(q).area < shared * 1.1) chosen.add(q);
@@ -348,7 +348,7 @@ async function initViewer(container) {
       modes.setAttribute("role", "group");
       modes.setAttribute("aria-label", "Colour the parts by");
       const byDesigner = button("By designer", "Colour the parts by who designed them", () => setMode(false));
-      const byLivery = button("Livery", "Colour the parts as they will be printed", () => setMode(true));
+      const byLivery = button("Part painter", "Paint the parts in the colours they will be printed in", () => setMode(true));
       modes.append(byDesigner, byLivery);
 
       const tools = el("div", "livery-group livery-tools");
@@ -368,7 +368,7 @@ async function initViewer(container) {
         changed();
       });
       const reset = button("Reset", "Back to white parts with black stripes (Undo brings yours back)", () => change({}));
-      const copy = button("Copy link", "Copy a link that opens this livery", async () => {
+      const copy = button("Copy link", "Copy a link that opens these colours", async () => {
         const url = new URL(location.href);
         url.searchParams.set("livery", code());
         try {
