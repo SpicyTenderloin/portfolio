@@ -53,7 +53,7 @@ Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI re
 
 ### Parts on Blueberry
 
-I designed the blue parts in Fusion, except the camera cover and the stack and VTX guards, which I made with Claude. The guards are a prototype and haven't been printed yet. The orange camera mount and the frame (the open-source TBS Source One V5) aren't my designs, and are shown so the parts sit where they mount.
+I designed the blue parts in Fusion, and made the green ones (the camera cover and the stack and VTX guards) with Claude. The guards are a prototype and haven't been printed yet. The orange camera mount and the frame (the open-source TBS Source One V5) aren't my designs, and are shown so the parts sit where they mount.
 
 {% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" caption="Drag to rotate, scroll to zoom. Click a name to show or hide it, or its arrow to list its parts." %}
 
