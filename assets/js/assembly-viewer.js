@@ -51,7 +51,6 @@ const DEFAULT_PAINT = {
     [/./, "w"],
     [/bumper$|^Camera cap/, "p"],
     [/^Capacitor/, "c"],
-    [/GPS pod$|Lower body|^XR4/, "y"],
     [/^Motor guards.*\/(Motor guard, f|F)ront/, "p"],
     [/^Motor guards.*\/(Motor guard, r|R)ear/, "y"],
   ],
