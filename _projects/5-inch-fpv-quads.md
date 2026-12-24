@@ -104,6 +104,21 @@ I raised the gyro filter cutoffs by 30%, flew a pack, then raised the D-term cut
   <figcaption>Average response to a stick step, from flights on 16 and 18 December 2026. 1.0 is the rate the stick asked for, and the PID gains are the same in all three.</figcaption>
 </figure>
 
+### Tuning the PIDs
+
+On the starting gains, roll got to about 95% of the rate I asked for within 50 ms, then crept the rest of the way over the next 100 ms or so. The I term and feedforward deal with that kind of lag, so I raised both by 10%. On the next two packs roll reached the full rate in about 60 ms.
+
+Pitch still overshoots, by 9% on one pack and 16% on the other. Both packs had the same settings, so a single pack isn't enough to judge a change. I've raised pitch damping (D) by 10% for the next flights, aiming for under 8%.
+
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/sunchaser-pid-step-response.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/sunchaser-pid-step-response.png" | relative_url }}" alt="Roll and pitch step response before and after raising I and feedforward by 10%. Roll no longer sits near 0.95 before reaching the target; pitch overshoot is 9% on one pack and 16% on the other">
+  </a>
+  <figcaption>Average response to a stick step before the I and feedforward change (18 December 2026) and on two packs after it (23 and 24 December). 1.0 is the rate the stick asked for.</figcaption>
+</figure>
+
+I also tried narrower RPM filter notches, which cut the calculated delay by about 0.5 ms. The logs showed slightly more motor noise getting past them and no improvement I could measure, so I put them back.
+
 ### Where the delay goes
 
 With an instant pilot, it takes about 67 ms from the camera seeing something to the quad reaching half the pitch rate I ask for. The video link is the largest part.
@@ -130,7 +145,7 @@ The compass heading never made sense, so I logged the raw readings while turning
 
 ### Still to solve
 
-The barometer reads cleanly on the bench but jumps by tens of metres in flight, so altitude hold has to wait. The main suspect is electrical noise on the GPS cable, which runs beside the battery leads. There is also a 205 Hz vibration on pitch that I haven't traced to a part yet.
+The barometer reads cleanly on the bench but jumps by up to about 230 m in flight. The main suspect is electrical noise on the GPS cable, which runs beside the battery leads. Until that's fixed, altitude hold and GPS Rescue take their height from GPS alone. There is also a 205 Hz vibration on pitch that I haven't traced to a part yet.
 
 </div>
 

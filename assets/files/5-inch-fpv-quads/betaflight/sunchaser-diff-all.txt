@@ -113,8 +113,8 @@ set osd_sys_warnings_pos = 2132
 set osd_sys_vtx_temp_pos = 165
 set osd_stat_bitmask = 1080053304
 set i2c1_clockspeed_khz = 100
-set rpm_filter_q = 800
 set craft_name = BlueBerry
+set altitude_source = GPS_ONLY
 set ap_hover_throttle = 1180
 
 profile 0
@@ -125,13 +125,16 @@ set dterm_lpf1_dyn_max_hz = 172
 set dterm_lpf1_static_hz = 86
 set dterm_lpf2_static_hz = 172
 set i_pitch = 92
+set d_pitch = 37
 set f_pitch = 137
 set i_roll = 88
 set f_roll = 132
 set i_yaw = 88
 set f_yaw = 132
+set d_max_pitch = 50
 set simplified_i_gain = 110
 set simplified_feedforward_gain = 110
+set simplified_pitch_d_gain = 110
 set simplified_dterm_filter_multiplier = 115
 
 profile 1
