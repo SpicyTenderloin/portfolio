@@ -14,22 +14,22 @@ skills:
 ---
 
 <div class="quad-tabs quad-tabs-heading" role="tablist" aria-label="Quads">
-  <button type="button" role="tab" data-tab="blueberry" aria-selected="true">Blueberry</button>
+  <button type="button" role="tab" data-tab="blueberry" aria-selected="true">Sunchaser</button>
   <button type="button" role="tab" data-tab="speedybee" aria-selected="false">SpeedyBee</button>
 </div>
 
 <div class="quad-panel" id="blueberry" markdown="1">
 
-Blueberry is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV motors, a SpeedyBee F405 V4 stack and DJI O4 Pro video. [Tuning it from flight logs](#blueberry-tuning) cut its pitch overshoot from 16% to 7%.
+Sunchaser (previously Blueberry) is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV motors, a SpeedyBee F405 V4 stack and DJI O4 Pro video. [Tuning it from flight logs](#blueberry-tuning) cut its pitch overshoot from 16% to 7%.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}">
-    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}" alt="Blueberry, a 5-inch FPV quad on a carbon TBS Source One V5 frame with teal and grey props, an orange 6S battery strapped on top and the DJI O4 Pro camera at the front">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}" alt="Sunchaser, a 5-inch FPV quad on a carbon TBS Source One V5 frame with teal and grey props, an orange 6S battery strapped on top and the DJI O4 Pro camera at the front">
   </a>
-  <figcaption>Blueberry with a 6S pack strapped on</figcaption>
+  <figcaption>Sunchaser with a 6S pack strapped on</figcaption>
 </figure>
 
-<div class="quad-tabs" role="tablist" aria-label="Blueberry sections">
+<div class="quad-tabs" role="tablist" aria-label="Sunchaser sections">
   <button type="button" role="tab" data-tab="blueberry-build" aria-selected="true">Build</button>
   <button type="button" role="tab" data-tab="blueberry-tuning" aria-selected="false">Tuning</button>
   <button type="button" role="tab" data-tab="blueberry-files" aria-selected="false">Files</button>
@@ -50,15 +50,15 @@ Blueberry is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV mo
 | Batteries | 6S, 1300 and 1480 mAh packs |
 | GPS | GEPRC GEP-M10-DQ: u-blox M10 GPS, rear-mounted on a 30° tilted mount |
 
-### Parts on Blueberry
+### Parts on Sunchaser
 
 The viewer opens in the colours I chose for the printed parts. To see who designed what, click "Show controls", then "By designer". I designed the blue parts in Fusion. The green ones (the camera mount and caps, the stack and VTX guards, and v2 of the motor guards and the GPS and antenna mount) are AI-assisted designs, made with Claude. They share one style, so the quad reads as a single piece from nose to tail. All of them except camera cap v1 are prototypes and haven't been printed yet. The frame (the open-source TBS Source One V5) and the orange camera mount, which is the one on the quad now, aren't my designs. The motors, props, flight stack, receiver, GPS, DJI O4 Pro and capacitor were modelled with Claude from datasheets, makers' and shops' listings, and my photos. Their main sizes are real, but small details and the wiring are approximate.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry-render.jpg" | relative_url }}">
-    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-render.jpg" | relative_url }}" alt="Render of Blueberry from the front: white body panels with cyan stripes, pink camera bumpers and front motor guards, yellow rear motor guards, blue props and two antennas angled up at the back">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-render.jpg" | relative_url }}" alt="Render of Sunchaser from the front: white body panels with cyan stripes, pink camera bumpers and front motor guards, yellow rear motor guards, blue props and two antennas angled up at the back">
   </a>
-  <figcaption>A render of Blueberry with the prototype parts fitted, in the colours I plan to print them in</figcaption>
+  <figcaption>A render of Sunchaser with the prototype parts fitted, in the colours I plan to print them in</figcaption>
 </figure>
 
 {% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" extra="/assets/models/5-inch-fpv-quads/blueberry-components.glb" livery="true" exclusive="GPS and antenna mount=GPS and antenna mount v1|GPS and antenna mount v2 (AI enhanced, prototype);Motor guards=Motor guards v1|Motor guards v2 (AI enhanced, prototype);Camera mount=O4 Pro camera mount, not my design|Camera mount and bumpers (prototype);Camera cap=Camera cap v1|Camera cap v2 (prototype);GPS module=GPS (GEPRC GEP-M10-DQ) in mount v1|GPS (GEPRC GEP-M10-DQ) in mount v2" pairs="Camera cap v1|O4 Pro camera mount, not my design;Camera cap v2 (prototype)|Camera mount and bumpers (prototype);GPS and antenna mount v1|GPS (GEPRC GEP-M10-DQ) in mount v1;GPS and antenna mount v2 (AI enhanced, prototype)|GPS (GEPRC GEP-M10-DQ) in mount v2" caption="Drag to rotate, scroll to zoom. The colours are the ones I plan to print in. Show controls lets you try your own colours, or switch to By designer to hide and show parts. Parts with more than one version share a folder in the list and show one version at a time. Each camera cap shows with the mount it fits." %}
@@ -87,7 +87,7 @@ The viewer opens in the colours I chose for the printed parts. To see who design
 
 ### Tuning from flight logs
 
-Blueberry logs its gyro, motor speeds and stick commands while it flies. I used those logs to tune it, with Claude doing the analysis. Two things stood out on the starting settings: pitch overshot sharp stick moves by 16%, and the lowpass filters were adding delay for little benefit, because the RPM filter was already removing most of the motor noise.
+Sunchaser logs its gyro, motor speeds and stick commands while it flies. I used those logs to tune it, with Claude doing the analysis. Two things stood out on the starting settings: pitch overshot sharp stick moves by 16%, and the lowpass filters were adding delay for little benefit, because the RPM filter was already removing most of the motor noise.
 
 I raised the gyro filter cutoffs by 30%, flew a pack, then raised the D-term cutoffs by 15% and flew another. Pitch overshoot fell to 7% with the PID gains unchanged. The likely reason is that the damping term now acts sooner. It also slows the start of each move, so roll and pitch take 3 to 5 ms longer to reach half the requested rate.
 
@@ -141,9 +141,9 @@ Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI re
 
 ### Printed parts
 
-All of my own Blueberry parts in one zip. The parts table under Build has each one separately, with print notes.
+All of my own Sunchaser parts in one zip. The parts table under Build has each one separately, with print notes.
 
-<a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/blueberry-stls.zip" | relative_url }}" download>Download all of my Blueberry STLs (zip)</a>
+<a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/blueberry-stls.zip" | relative_url }}" download>Download all of my Sunchaser STLs (zip)</a>
 
 </div>
 
@@ -176,7 +176,7 @@ SpeedyBee is a 4S build on a TBS Source One V5 frame, with EMAX ECO 2306 motors,
 
 ### Parts on SpeedyBee
 
-SpeedyBee shares Blueberry's XR4 antenna mount and motor guards, and carries the analogue antenna mount and its own GPS mount at the rear.
+SpeedyBee shares Sunchaser's XR4 antenna mount and motor guards, and carries the analogue antenna mount and its own GPS mount at the rear.
 
 {% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/speedybee-assembly.glb" caption="Drag to rotate, scroll to zoom. Open Parts to show or hide each one." %}
 
