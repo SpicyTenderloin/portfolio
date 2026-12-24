@@ -718,6 +718,13 @@ a.lightbox-trigger {
   border-color: var(--border);
 }
 
+/* Section tabs shrink to share one row on phones, and wrap if they still do not fit */
+@media (max-width: 600px) {
+  .quad-tabs { flex-wrap: wrap; }
+  .quad-tabs:not(.quad-tabs-heading) { gap: 0; }
+  .quad-tabs:not(.quad-tabs-heading) button { padding: 0.45rem 0.55rem; font-size: 0.88rem; }
+}
+
 /* Parts tables: on phones each part becomes its own block instead of three thin columns */
 @media (max-width: 600px) {
   .parts-table table, .parts-table tbody, .parts-table tr, .parts-table td { display: block; width: auto; }
