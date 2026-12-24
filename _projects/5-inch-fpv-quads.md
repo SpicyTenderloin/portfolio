@@ -3,7 +3,7 @@ title: '5" FPV Quads'
 description: "My 5-inch FPV quadcopters: the build spec for each quad, the mounts I've designed for them, and their Betaflight configuration backups."
 category: personal
 status: "Flying"
-thumbnail: /assets/img/5-inch-fpv-quads/blueberry.jpg
+thumbnail: /assets/img/5-inch-fpv-quads/sunchaser.jpg
 skills:
   - FPV
   - Drone Building
@@ -14,28 +14,28 @@ skills:
 ---
 
 <div class="quad-tabs quad-tabs-heading" role="tablist" aria-label="Quads">
-  <button type="button" role="tab" data-tab="blueberry" aria-selected="true">Sunchaser</button>
+  <button type="button" role="tab" data-tab="sunchaser" aria-selected="true">Sunchaser</button>
   <button type="button" role="tab" data-tab="speedybee" aria-selected="false">SpeedyBee</button>
 </div>
 
-<div class="quad-panel" id="blueberry" markdown="1">
+<div class="quad-panel" id="sunchaser" markdown="1">
 
-Sunchaser is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV motors, a SpeedyBee F405 V4 stack and DJI O4 Pro video. [Tuning it from flight logs](#blueberry-tuning) cut its pitch overshoot from 16% to 7%.
+Sunchaser is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV motors, a SpeedyBee F405 V4 stack and DJI O4 Pro video. [Tuning it from flight logs](#sunchaser-tuning) cut its pitch overshoot from 16% to 7%.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}">
-    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}" alt="Sunchaser, a 5-inch FPV quad on a carbon TBS Source One V5 frame with teal and grey props, an orange 6S battery strapped on top and the DJI O4 Pro camera at the front">
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/sunchaser.jpg" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/sunchaser.jpg" | relative_url }}" alt="Sunchaser, a 5-inch FPV quad on a carbon TBS Source One V5 frame with teal and grey props, an orange 6S battery strapped on top and the DJI O4 Pro camera at the front">
   </a>
   <figcaption>Sunchaser with a 6S pack strapped on</figcaption>
 </figure>
 
 <div class="quad-tabs" role="tablist" aria-label="Sunchaser sections">
-  <button type="button" role="tab" data-tab="blueberry-build" aria-selected="true">Build</button>
-  <button type="button" role="tab" data-tab="blueberry-tuning" aria-selected="false">Tuning</button>
-  <button type="button" role="tab" data-tab="blueberry-files" aria-selected="false">Files</button>
+  <button type="button" role="tab" data-tab="sunchaser-build" aria-selected="true">Build</button>
+  <button type="button" role="tab" data-tab="sunchaser-tuning" aria-selected="false">Tuning</button>
+  <button type="button" role="tab" data-tab="sunchaser-files" aria-selected="false">Files</button>
 </div>
 
-<div class="quad-panel" id="blueberry-build" markdown="1">
+<div class="quad-panel" id="sunchaser-build" markdown="1">
 
 | Subsystem | Hardware |
 |---|---|
@@ -55,13 +55,13 @@ Sunchaser is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV mo
 The viewer opens in the colours I chose for the printed parts. To see who designed what, click "Show controls", then "By designer". I designed the blue parts in Fusion. The green ones (the camera mount and caps, the stack and VTX guards, and v2 of the motor guards and the GPS and antenna mount) are AI-assisted designs, made with Claude. They share one style, so the quad reads as a single piece from nose to tail. All of them except camera cap v1 are prototypes and haven't been printed yet. The frame (the open-source TBS Source One V5) and the orange camera mount, which is the one on the quad now, aren't my designs. The motors, props, flight stack, receiver, GPS, DJI O4 Pro and capacitor were modelled with Claude from datasheets, makers' and shops' listings, and my photos. Their main sizes are real, but small details and the wiring are approximate.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry-render.jpg" | relative_url }}">
-    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-render.jpg" | relative_url }}" alt="Render of Sunchaser from the front: white body panels with cyan stripes, pink camera bumpers and front motor guards, yellow rear motor guards, blue props and two antennas angled up at the back">
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/sunchaser-render.jpg" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/sunchaser-render.jpg" | relative_url }}" alt="Render of Sunchaser from the front: white body panels with cyan stripes, pink camera bumpers and front motor guards, yellow rear motor guards, blue props and two antennas angled up at the back">
   </a>
   <figcaption>A render of Sunchaser with the prototype parts fitted, in the colours I plan to print them in</figcaption>
 </figure>
 
-{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/blueberry-assembly.glb" extra="/assets/models/5-inch-fpv-quads/blueberry-components.glb" livery="true" exclusive="GPS and antenna mount=GPS and antenna mount v1|GPS and antenna mount v2 (AI enhanced, prototype);Motor guards=Motor guards v1|Motor guards v2 (AI enhanced, prototype);Camera mount=O4 Pro camera mount, not my design|Camera mount and bumpers (prototype);Camera cap=Camera cap v1|Camera cap v2 (prototype);GPS module=GPS (GEPRC GEP-M10-DQ) in mount v1|GPS (GEPRC GEP-M10-DQ) in mount v2" pairs="Camera cap v1|O4 Pro camera mount, not my design;Camera cap v2 (prototype)|Camera mount and bumpers (prototype);GPS and antenna mount v1|GPS (GEPRC GEP-M10-DQ) in mount v1;GPS and antenna mount v2 (AI enhanced, prototype)|GPS (GEPRC GEP-M10-DQ) in mount v2" caption="Drag to rotate, scroll to zoom. The colours are the ones I plan to print in. Show controls lets you try your own colours, or switch to By designer to hide and show parts. Parts with more than one version share a folder in the list and show one version at a time. Each camera cap shows with the mount it fits." %}
+{% include assembly-viewer.html src="/assets/models/5-inch-fpv-quads/sunchaser-assembly.glb" extra="/assets/models/5-inch-fpv-quads/sunchaser-components.glb" livery="true" exclusive="GPS and antenna mount=GPS and antenna mount v1|GPS and antenna mount v2 (AI enhanced, prototype);Motor guards=Motor guards v1|Motor guards v2 (AI enhanced, prototype);Camera mount=O4 Pro camera mount, not my design|Camera mount and bumpers (prototype);Camera cap=Camera cap v1|Camera cap v2 (prototype);GPS module=GPS (GEPRC GEP-M10-DQ) in mount v1|GPS (GEPRC GEP-M10-DQ) in mount v2" pairs="Camera cap v1|O4 Pro camera mount, not my design;Camera cap v2 (prototype)|Camera mount and bumpers (prototype);GPS and antenna mount v1|GPS (GEPRC GEP-M10-DQ) in mount v1;GPS and antenna mount v2 (AI enhanced, prototype)|GPS (GEPRC GEP-M10-DQ) in mount v2" caption="Drag to rotate, scroll to zoom. The colours are the ones I plan to print in. Show controls lets you try your own colours, or switch to By designer to hide and show parts. Parts with more than one version share a folder in the list and show one version at a time. Each camera cap shows with the mount it fits." %}
 
 <div class="parts-table" markdown="1">
 
@@ -83,7 +83,7 @@ The viewer opens in the colours I chose for the printed parts. To see who design
 
 </div>
 
-<div class="quad-panel" id="blueberry-tuning" markdown="1" hidden>
+<div class="quad-panel" id="sunchaser-tuning" markdown="1" hidden>
 
 ### Tuning from flight logs
 
@@ -92,8 +92,8 @@ Sunchaser logs its gyro, motor speeds and stick commands while it flies. I used 
 I raised the gyro filter cutoffs by 30%, flew a pack, then raised the D-term cutoffs by 15% and flew another. Pitch overshoot fell to 7% with the PID gains unchanged. The likely reason is that the damping term now acts sooner. It also slows the start of each move, so roll and pitch take 3 to 5 ms longer to reach half the requested rate.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry-step-response.png" | relative_url }}">
-    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-step-response.png" | relative_url }}" alt="Pitch and roll step response with the original filters, with the gyro filters raised, and with the gyro and D-term filters raised. Pitch overshoot falls from 16% to 7%">
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/sunchaser-step-response.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/sunchaser-step-response.png" | relative_url }}" alt="Pitch and roll step response with the original filters, with the gyro filters raised, and with the gyro and D-term filters raised. Pitch overshoot falls from 16% to 7%">
   </a>
   <figcaption>Average response to a stick step, from flights on 16 and 18 December 2026. 1.0 is the rate the stick asked for, and the PID gains are the same in all three.</figcaption>
 </figure>
@@ -103,8 +103,8 @@ I raised the gyro filter cutoffs by 30%, flew a pack, then raised the D-term cut
 With an instant pilot, it takes about 67 ms from the camera seeing something to the quad reaching half the pitch rate I ask for. The video link is the largest part.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry-delay-chain.png" | relative_url }}">
-    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-delay-chain.png" | relative_url }}" alt="Waterfall chart of the delay from camera to quad: video link 25 ms, wait for radio packet 7, radio transmission 5, receiver to controller 1, stick smoothing 9, quad response 20, total 67 ms">
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/sunchaser-delay-chain.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/sunchaser-delay-chain.png" | relative_url }}" alt="Waterfall chart of the delay from camera to quad: video link 25 ms, wait for radio packet 7, radio transmission 5, receiver to controller 1, stick smoothing 9, quad response 20, total 67 ms">
   </a>
   <figcaption>As flown on 18 December 2026, leaving out my reaction time. The video figure is an estimate.</figcaption>
 </figure>
@@ -112,8 +112,8 @@ With an instant pilot, it takes about 67 ms from the camera seeing something to 
 The filters and PID loop are part of that 20 ms quad response. Raising the filter cutoffs saved just over 0.5 ms on the D term. That is tiny beside the video delay, but the stabilisation loop is sensitive to it, because a late correction lets a wobble grow.
 
 <figure>
-  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry-loop-delay.png" | relative_url }}">
-    <img src="{{ "/assets/img/5-inch-fpv-quads/blueberry-loop-delay.png" | relative_url }}" alt="Stacked bars of filter and PID delay for the P and D terms before and after the filter changes, falling from 3.5 to 3.3 ms and from 6.3 to 5.7 ms">
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/sunchaser-loop-delay.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/sunchaser-loop-delay.png" | relative_url }}" alt="Stacked bars of filter and PID delay for the P and D terms before and after the filter changes, falling from 3.5 to 3.3 ms and from 6.3 to 5.7 ms">
   </a>
   <figcaption>Calculated from the filter settings at hover, with an estimate for the PID, mixer and ESC.</figcaption>
 </figure>
@@ -128,22 +128,22 @@ The barometer reads cleanly on the bench but jumps by tens of metres in flight, 
 
 </div>
 
-<div class="quad-panel" id="blueberry-files" markdown="1" hidden>
+<div class="quad-panel" id="sunchaser-files" markdown="1" hidden>
 
 ### Betaflight configuration
 
 Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI restores my setup; `dump all` lists every setting, defaults included.
 
 <div class="download-row">
-  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-diff-all.txt" | relative_url }}" download="sunchaser-diff-all.txt">Download diff all</a>
-  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-dump-all.txt" | relative_url }}" download="sunchaser-dump-all.txt">Download dump all</a>
+  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/sunchaser-diff-all.txt" | relative_url }}" download>Download diff all</a>
+  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/sunchaser-dump-all.txt" | relative_url }}" download>Download dump all</a>
 </div>
 
 ### Printed parts
 
 All of my own Sunchaser parts in one zip. The parts table under Build has each one separately, with print notes.
 
-<a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/blueberry-stls.zip" | relative_url }}" download="sunchaser-stls.zip">Download all of my Sunchaser STLs (zip)</a>
+<a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/sunchaser-stls.zip" | relative_url }}" download>Download all of my Sunchaser STLs (zip)</a>
 
 </div>
 

@@ -21,20 +21,20 @@ Sunchaser, my FPV quad, has separate pages for flying, GPS navigation and the us
 
 <div class="gallery gallery-three">
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/radiomaster-tx16s-mk3/blueberry-flight-dashboard.png" | relative_url }}">
-      <img src="{{ "/assets/img/radiomaster-tx16s-mk3/blueberry-flight-dashboard.png" | relative_url }}" alt="Sunchaser EdgeTX flight dashboard with flight mode, electrical telemetry and battery information">
+    <a class="lightbox-trigger" href="{{ "/assets/img/radiomaster-tx16s-mk3/sunchaser-flight-dashboard.png" | relative_url }}">
+      <img src="{{ "/assets/img/radiomaster-tx16s-mk3/sunchaser-flight-dashboard.png" | relative_url }}" alt="Sunchaser EdgeTX flight dashboard with flight mode, electrical telemetry and battery information">
     </a>
     <figcaption>Sunchaser flight dashboard</figcaption>
   </figure>
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/radiomaster-tx16s-mk3/blueberry-gps-navigation.png" | relative_url }}">
-      <img src="{{ "/assets/img/radiomaster-tx16s-mk3/blueberry-gps-navigation.png" | relative_url }}" alt="Sunchaser EdgeTX GPS page with a home direction display and navigation telemetry cards">
+    <a class="lightbox-trigger" href="{{ "/assets/img/radiomaster-tx16s-mk3/sunchaser-gps-navigation.png" | relative_url }}">
+      <img src="{{ "/assets/img/radiomaster-tx16s-mk3/sunchaser-gps-navigation.png" | relative_url }}" alt="Sunchaser EdgeTX GPS page with a home direction display and navigation telemetry cards">
     </a>
     <figcaption>Sunchaser GPS navigation</figcaption>
   </figure>
   <figure>
-    <a class="lightbox-trigger" href="{{ "/assets/img/radiomaster-tx16s-mk3/blueberry-session-statistics.png" | relative_url }}">
-      <img src="{{ "/assets/img/radiomaster-tx16s-mk3/blueberry-session-statistics.png" | relative_url }}" alt="Sunchaser EdgeTX session page with retained flight and battery statistics">
+    <a class="lightbox-trigger" href="{{ "/assets/img/radiomaster-tx16s-mk3/sunchaser-session-statistics.png" | relative_url }}">
+      <img src="{{ "/assets/img/radiomaster-tx16s-mk3/sunchaser-session-statistics.png" | relative_url }}" alt="Sunchaser EdgeTX session page with retained flight and battery statistics">
     </a>
     <figcaption>Sunchaser session statistics</figcaption>
   </figure>
