@@ -239,7 +239,7 @@ async function initViewer(container) {
     status.remove();
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 1, 5000);
+    const camera = new THREE.PerspectiveCamera(40, 1, 1, 5000);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.setSize(container.clientWidth, container.clientHeight);
@@ -328,11 +328,10 @@ async function initViewer(container) {
     const box = new THREE.Box3().setFromObject(model);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3()).length();
-    camera.position.copy(center).add(new THREE.Vector3(0.55, 0.45, 0.7).multiplyScalar(size * (extra ? 0.95 * Math.max(1, 1.2 / camera.aspect) : 1.2))); // props reach the sides on a phone
+    const openingView = () => camera.position.copy(center).add(new THREE.Vector3(0.55, 0.45, 0.7).multiplyScalar(size * (extra ? 0.95 * Math.max(1, 1.2 / camera.aspect) : 1.2))); // props reach the sides on a phone
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(center);
     controls.enableDamping = true;
-    controls.update();
 
     // Resolve stand-ins to the frame bodies they replace, by body name.
     const allBodies = [];
@@ -684,12 +683,18 @@ async function initViewer(container) {
     fold.click();
     if (paint) paint.start();
 
+    // A viewer in a closed tab has no size, so the opening view waits until the tab is first shown.
+    let opened = false;
     const resize = () => {
       const w = container.clientWidth, h = container.clientHeight;
+      if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      if (!opened) openingView();
+      opened = true;
     };
+    resize();
     new ResizeObserver(resize).observe(container);
     renderer.setAnimationLoop(() => {
       controls.update();
