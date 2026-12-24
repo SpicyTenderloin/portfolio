@@ -52,11 +52,14 @@ const DEFAULT_PAINT = {
     [/bumper$|^Camera cap|^XR4.*Centre bridge$/, "p"],
     [/^Motor guards.*\/(Motor guard, f|F)ront/, "p"],
     [/^Motor guards.*\/(Motor guard, r|R)ear/, "y"],
+    [/\/Side graphic magenta/, "p"],
+    [/\/Side graphic teal/, "c"],
+    [/\/Side graphic yellow/, "y"],
   ],
-  stripes: [[/^Camera mount/, "c"], [/^Stack guards/, "c"], [/^VTX guard/, "c"], [/^GPS and antenna mount/, "c"], [/^Motor guards.*\/Motor guard, rear/, "c"]],
+  stripes: [[/^GPS and antenna mount/, "c"], [/^Motor guards.*\/Motor guard, rear/, "c"]],
 };
 const defaultPaint = (q) => DEFAULT_PAINT[q.kind].reduce((f, [match, next]) => (match.test(q.key) ? next : f), "w");
-const STRIPED = /^(Stack guard,|VTX guard,|GPS pod|Camera mount side,|Motor guard,)/;
+const STRIPED = /^(GPS pod|Motor guard,)/;
 const clean = (s) => (s || "").replace(/_/g, " ").trim();
 const plain = (label) => label.replace(/ \(alternative\)$/, "");
 
