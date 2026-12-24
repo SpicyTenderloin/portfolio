@@ -20,7 +20,7 @@ skills:
 
 <div class="quad-panel" id="blueberry" markdown="1">
 
-Sunchaser (previously Blueberry) is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV motors, a SpeedyBee F405 V4 stack and DJI O4 Pro video. [Tuning it from flight logs](#blueberry-tuning) cut its pitch overshoot from 16% to 7%.
+Sunchaser is a 6S build on a TBS Source One V5 frame, with Xing2 2207 1855 KV motors, a SpeedyBee F405 V4 stack and DJI O4 Pro video. [Tuning it from flight logs](#blueberry-tuning) cut its pitch overshoot from 16% to 7%.
 
 <figure>
   <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/blueberry.jpg" | relative_url }}">
@@ -135,15 +135,15 @@ The barometer reads cleanly on the bench but jumps by tens of metres in flight, 
 Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI restores my setup; `dump all` lists every setting, defaults included.
 
 <div class="download-row">
-  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-diff-all.txt" | relative_url }}" download>Download diff all</a>
-  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-dump-all.txt" | relative_url }}" download>Download dump all</a>
+  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-diff-all.txt" | relative_url }}" download="sunchaser-diff-all.txt">Download diff all</a>
+  <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/blueberry-dump-all.txt" | relative_url }}" download="sunchaser-dump-all.txt">Download dump all</a>
 </div>
 
 ### Printed parts
 
 All of my own Sunchaser parts in one zip. The parts table under Build has each one separately, with print notes.
 
-<a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/blueberry-stls.zip" | relative_url }}" download>Download all of my Sunchaser STLs (zip)</a>
+<a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/blueberry-stls.zip" | relative_url }}" download="sunchaser-stls.zip">Download all of my Sunchaser STLs (zip)</a>
 
 </div>
 

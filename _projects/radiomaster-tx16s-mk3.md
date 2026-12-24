@@ -17,7 +17,7 @@ This was mostly a vibe-coded project. I used AI to help shape the Lua widgets, t
 
 ## Model pages
 
-Sunchaser, my FPV quad (previously Blueberry), has separate pages for flying, GPS navigation and the useful figures from the current session.
+Sunchaser, my FPV quad, has separate pages for flying, GPS navigation and the useful figures from the current session.
 
 <div class="gallery gallery-three">
   <figure>

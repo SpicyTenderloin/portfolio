@@ -44,7 +44,7 @@ const FILAMENTS = {
   w: { name: "White", color: 0xf4f4f2 },
 };
 const PRINTED = ["mine", "claude", "online"]; // categories that can be painted
-// The colourway a design starts from: Blueberry's, chosen by the user. Each rule paints the bodies (or
+// The colourway a design starts from: Sunchaser's, chosen by the user. Each rule paints the bodies (or
 // stripes) whose "component/body" it matches, later rules over earlier ones.
 const DEFAULT_PAINT = {
   body: [
