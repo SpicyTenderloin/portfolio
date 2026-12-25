@@ -148,6 +148,17 @@ Pitch still overshoots, by 9% on one pack and 16% on the other. Both packs had t
 
 I also tried narrower RPM filter notches, which cut the calculated delay by about 0.5 ms. The logs showed slightly more motor noise getting past them and no improvement I could measure, so I put them back.
 
+### Shaping the throttle
+
+Sunchaser hovers at only about 18% throttle, and in one logged flight I spent 90% of the time between 13% and 41%. I shaped the throttle curve around that range, so each bit of stick movement near hover changes the throttle about 30% less than it would on a straight line.
+
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/sunchaser-throttle-curve.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/sunchaser-throttle-curve.png" | relative_url }}" alt="Sunchaser's throttle curve against a straight line. The curve sits below the line and is flattest around hover, at about 21% stick and 18% throttle. A shaded band from 13% to 41% throttle marks 90% of flight time">
+  </a>
+  <figcaption>Calculated from the current Betaflight settings. The shaded band comes from an earlier flight, before I changed to this curve.</figcaption>
+</figure>
+
 ### Where the delay goes
 
 With an instant pilot, it takes about 67 ms from the camera seeing something to the quad reaching half the pitch rate I ask for. The video link is the largest part.
