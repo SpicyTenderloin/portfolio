@@ -124,6 +124,13 @@ These are AI-assisted designs made with Claude, in one style so the quad reads a
 
 Sunchaser logs its gyro, motor speeds and stick commands while it flies. I used those logs to tune it, with Claude doing the analysis. Two things stood out on the starting settings: pitch overshot sharp stick moves by 16%, and the lowpass filters were adding delay for little benefit, because the RPM filter was already removing most of the motor noise.
 
+<figure>
+  <a class="lightbox-trigger" href="{{ "/assets/img/5-inch-fpv-quads/sunchaser-gyro-heatmap.png" | relative_url }}">
+    <img src="{{ "/assets/img/5-inch-fpv-quads/sunchaser-gyro-heatmap.png" | relative_url }}" alt="Heatmaps of pitch gyro noise by throttle and frequency. Before filtering, purple and magenta bands follow the motor speed and its harmonics as throttle rises. After filtering, those bands are almost gone and what remains is mostly below 200 Hz">
+  </a>
+  <figcaption>Pitch gyro noise in one flight on 18 December 2026, after I raised the gyro filters. Purple and magenta mean more noise. The bands that climb with throttle are motor noise, and the filters remove most of it.</figcaption>
+</figure>
+
 I raised the gyro filter cutoffs by 30%, flew a pack, then raised the D-term cutoffs by 15% and flew another. Pitch overshoot fell to 7% with the PID gains unchanged. The likely reason is that the damping term now acts sooner. It also slows the start of each move, so roll and pitch take 3 to 5 ms longer to reach half the requested rate.
 
 <figure>
