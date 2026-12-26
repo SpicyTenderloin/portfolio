@@ -12,7 +12,7 @@ manufacturer_id SPBE
 mcu_id 002c001b3433510830313938
 signature 
 
-# name: BlueBerry
+# name: SUNCHASER
 
 # resources
 resource BEEPER 1 C15
@@ -902,7 +902,7 @@ set stats_total_flights = 0
 set stats_total_time_s = 0
 set stats_total_dist_m = 0
 set stats_save_move_limit = 20
-set craft_name = BlueBerry
+set craft_name = SUNCHASER
 set pilot_name = -
 set altitude_source = GPS_ONLY
 set altitude_prefer_baro = 100

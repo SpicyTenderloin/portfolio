@@ -15,7 +15,7 @@ manufacturer_id SPBE
 mcu_id 002c001b3433510830313938
 signature 
 
-# name: BlueBerry
+# name: SUNCHASER
 
 # feature
 feature GPS
@@ -113,7 +113,7 @@ set osd_sys_warnings_pos = 2132
 set osd_sys_vtx_temp_pos = 165
 set osd_stat_bitmask = 1080053304
 set i2c1_clockspeed_khz = 100
-set craft_name = BlueBerry
+set craft_name = SUNCHASER
 set altitude_source = GPS_ONLY
 set ap_hover_throttle = 1180
 
