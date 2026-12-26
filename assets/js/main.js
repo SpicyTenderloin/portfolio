@@ -98,3 +98,52 @@ window.addEventListener("message", function (e) {
     }
   }
 });
+
+// Touch screens: swipe left or right for the next or previous tab. A page with its own tabs moves between those,
+// a main page moves along the menu, and other project pages ignore it.
+(() => {
+  const ignore = "canvas, video, iframe, input, select, textarea, .assembly-viewer, .step-viewer, .lightbox-overlay, .model-overlay";
+  let start = null;
+
+  const scrollsSideways = (el) => {
+    for (; el && el !== document.body; el = el.parentElement) {
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+    }
+    return false;
+  };
+
+  const go = (step) => {
+    const bar = [...document.querySelectorAll(".quad-tabs")].filter((el) => el.offsetParent).pop();
+    if (bar) {
+      const tabs = [...bar.querySelectorAll("[data-tab]")];
+      const next = tabs[tabs.findIndex((b) => b.getAttribute("aria-selected") === "true") + step];
+      if (!next) return;
+      next.click();
+      const header = document.querySelector(".site-header").getBoundingClientRect().bottom;
+      const top = bar.getBoundingClientRect().top - Math.max(header, 0) - 12;
+      if (top < 0) window.scrollBy(0, top);
+      return;
+    }
+    const links = [...document.querySelectorAll(".site-nav a")];
+    const here = links.findIndex((a) => a.pathname === location.pathname);
+    if (here >= 0 && links[here + step]) location.href = links[here + step].href;
+  };
+
+  document.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    const zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
+    const edge = t.clientX < 24 || t.clientX > window.innerWidth - 24;   // the phone's own back gesture
+    start = e.touches.length > 1 || zoomed || edge || e.target.closest(ignore) || scrollsSideways(e.target)
+      ? null : { x: t.clientX, y: t.clientY, time: e.timeStamp };
+  }, { passive: true });
+
+  document.addEventListener("touchcancel", () => { start = null; });
+
+  document.addEventListener("touchend", (e) => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y;
+    const quick = e.timeStamp - start.time < 600;
+    start = null;
+    if (quick && Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  });
+})();
