@@ -1,3 +1,11 @@
+// Light or dark mode, remembered on this device
+document.querySelector('.theme-toggle').addEventListener('click', () => {
+  const root = document.documentElement;
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = theme;
+  try { localStorage.setItem('theme', theme); } catch (e) {}
+});
+
 (function () {
   var items = [], index = 0, overlay = null;
 
