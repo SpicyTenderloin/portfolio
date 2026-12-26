@@ -464,13 +464,21 @@ footer.site-footer {
 }
 
 main .hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-dim);
   font-weight: 500;
-  text-decoration-color: currentColor;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 
 main .hero-links a:hover {
-  color: var(--text);
+  color: var(--accent);
+}
+
+.hero-links svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .headshot {
