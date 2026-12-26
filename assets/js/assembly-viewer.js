@@ -31,7 +31,7 @@ const CATEGORIES = {
   online: { name: "Prints from online", color: 0xf08a24, metalness: 0.05, roughness: 0.6 },
   frame: { name: "Frame (open source)", color: 0x2a2c30, metalness: 0.25, roughness: 0.45 },
   pad: { name: "Battery pad", color: 0x4a4c50, metalness: 0, roughness: 0.9 },
-  screws: { name: "Screws", color: 0xc8ccd2, metalness: 0.85, roughness: 0.3 },
+  screws: { name: "Screws", color: 0xc3c7cc, metalness: 0.95, roughness: 0.22 },
   bought: { name: "Bought parts (real colours)", color: 0x6f7f95, metalness: 0.2, roughness: 0.5 },
 };
 const ORDER = ["mine", "claude", "online", "bought", "frame", "pad", "screws"];
@@ -381,10 +381,18 @@ async function initViewer(container) {
       const c = CATEGORIES[cat];
       const own = o.material;
       const material = () => {
+        // Stainless bolts: bare metal is as dark as what it reflects, so they need the studio too
+        if (cat === "screws") return new THREE.MeshStandardMaterial({ color: c.color, metalness: studio ? c.metalness : 0.4, roughness: c.roughness, envMap: studio || null, envMapIntensity: 0.6 });
         if (cat !== "bought") return new THREE.MeshStandardMaterial({ color: c.color, metalness: c.metalness, roughness: c.roughness });
         const m = own.clone();
         m.envMap = studio;
         m.envMapIntensity = 0.8;
+        if (own.name === "steel") {
+          m.color.setHex(CATEGORIES.screws.color);
+          m.metalness = CATEGORIES.screws.metalness;
+          m.roughness = CATEGORIES.screws.roughness;
+          m.envMapIntensity = 0.6;
+        }
         return m;
       };
       const name = clean(body) || comp.name;
