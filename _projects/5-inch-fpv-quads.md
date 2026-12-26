@@ -1,9 +1,8 @@
 ---
-title: '5" FPV Quad'
+title: 'Sunchaser 5" FPV Quad'
 description: "My 5-inch FPV quadcopter: its build spec, the parts I've designed for it, and its tuning and Betaflight configuration."
 category: personal
 status: "Flying"
-title_eyebrow: true
 thumbnail: /assets/img/5-inch-fpv-quads/sunchaser.jpg
 skills:
   - FPV
@@ -14,11 +13,12 @@ skills:
   - 3D Printing
 ---
 
+{% comment %} SpeedyBee is hidden for now (user, 2026-12-26). To restore: these tabs, its section below, "title_eyebrow: true", and a title and description covering both quads.
 <div class="quad-tabs quad-tabs-heading" role="tablist" aria-label="Quads">
   <button type="button" role="tab" data-tab="sunchaser" aria-selected="true">Sunchaser</button>
-{% comment %} SpeedyBee is hidden for now (user, 2026-12-26): restore this button, its section below, and the plural title and description.
   <button type="button" role="tab" data-tab="speedybee" aria-selected="false">SpeedyBee</button>
-{% endcomment %}</div>
+</div>
+{% endcomment %}
 
 <div class="quad-panel" id="sunchaser" markdown="1">
 
@@ -221,6 +221,6 @@ SpeedyBee shares Sunchaser's XR4 antenna mount and motor guards, and carries the
 <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/speedybee-stls.zip" | relative_url }}" download>Download all SpeedyBee STLs (zip)</a>
 
 </div>
+{% endcomment %}
 
 <script src="{{ "/assets/js/quad-tabs.js" | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-{% endcomment %}
