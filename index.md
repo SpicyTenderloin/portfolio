@@ -11,8 +11,8 @@ layout: default
     {% if site.current_role %}<p class="hero-now">{{ site.current_role }}</p>{% endif %}
     <p class="hero-buttons">
       <a class="button button-main" href="{{ "/projects/" | relative_url }}">See my projects</a>
-      {% if cv %}<a class="button" href="{{ cv.path | relative_url }}" download>Download CV</a>{% endif %}
-      {% if transcript %}<a class="button" href="{{ transcript.path | relative_url }}" download>Download academic transcript</a>{% endif %}
+      {% if cv %}<a class="button" href="{{ cv.path | relative_url }}" target="_blank" rel="noopener">View CV</a>{% endif %}
+      {% if transcript %}<a class="button" href="{{ transcript.path | relative_url }}" target="_blank" rel="noopener">View academic transcript</a>{% endif %}
     </p>
   </div>
   <img src="{{ "/assets/img/headshot.jpg" | relative_url }}" alt="Julian Williams" class="headshot">
