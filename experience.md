@@ -7,7 +7,6 @@ permalink: /experience/
 ---
 
 <section class="resume-section">
-  <h2>Experience</h2>
   {% for job in site.data.experience %}
   <div class="resume-entry">
     {% if job.logo %}

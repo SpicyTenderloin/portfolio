@@ -4,6 +4,7 @@ description: A hand-worked numerical example of backpropagation through a small 
 category: personal
 status: "Completed"
 thumbnail: /assets/img/backpropagation-by-hand/network-architecture-diagram.png
+thumbnail_fit: contain
 skills:
   - Machine Learning
   - Mathematics

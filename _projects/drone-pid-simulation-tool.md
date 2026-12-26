@@ -4,6 +4,7 @@ description: An in-progress MATLAB/Simulink teaching tool for QUTAS, letting mem
 category: club
 status: "In progress"
 thumbnail: /assets/img/drone-pid-simulation-tool/pid-model-diagram.png
+thumbnail_fit: contain
 skills:
   - MATLAB
   - Simulink

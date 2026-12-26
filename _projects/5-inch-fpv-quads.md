@@ -3,7 +3,7 @@ title: '5" FPV Quads'
 description: "My 5-inch FPV quadcopters: the build spec for each quad, the mounts I've designed for them, and their Betaflight configuration backups."
 category: personal
 status: "Flying"
-compact: true
+title_eyebrow: true
 thumbnail: /assets/img/5-inch-fpv-quads/sunchaser.jpg
 skills:
   - FPV

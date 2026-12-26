@@ -4,6 +4,7 @@ description: Reverse engineering and modelling of a commercial grid-connected so
 category: university
 status: "Analytical design study"
 thumbnail: /assets/img/solar-inverter-reverse-engineering/teardown-photo.jpg
+thumbnail_fit: contain
 skills:
   - LTspice
   - Power Electronics

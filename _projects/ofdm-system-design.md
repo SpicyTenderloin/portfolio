@@ -4,6 +4,7 @@ description: Team-designed and simulated OFDM communications system, from QUT's 
 category: university
 status: "Analytical design study"
 thumbnail: /assets/img/ofdm-system-design/subcarrier-overlap.png
+thumbnail_fit: contain
 skills:
   - MATLAB
   - Telecommunications

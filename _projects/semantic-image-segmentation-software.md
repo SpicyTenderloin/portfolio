@@ -4,6 +4,7 @@ description: Classical and machine-learning image segmentation compared head to 
 category: university
 status: "Completed"
 thumbnail: /assets/img/semantic-image-segmentation-software/sun-best-case.jpg
+thumbnail_fit: contain
 skills:
   - Image Processing
   - Computer Vision

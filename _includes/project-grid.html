@@ -3,10 +3,10 @@
   <article class="project-card">
     <a class="card-link" href="{{ project.url | relative_url }}">
       {% if project.thumbnail %}
-      <img src="{{ project.thumbnail | relative_url }}" alt="{{ project.title | escape }}" loading="lazy" decoding="async">
+      <img src="{{ project.thumbnail | relative_url }}" alt="{{ project.title | escape }}" {% if project.thumbnail_fit == "contain" %}class="thumb-whole" {% endif %}loading="lazy" decoding="async">
       {% endif %}
       <div class="card-body">
-        {% if project.status %}<span class="status-badge">{{ project.status }}</span>{% endif %}
+        {% if project.status %}{% include status.html status=project.status %}{% endif %}
         <h2>{{ project.title | escape }}</h2>
         <p>{{ project.description }}</p>
       </div>

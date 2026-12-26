@@ -1,21 +1,10 @@
 ---
 layout: default
 ---
-{% comment %} compact: true in front matter: one-line site header, no back link or badge, skills as plain text at the foot {% endcomment %}
-<div class="project-detail{% if page.compact %} project-compact{% endif %}">
-  {% unless page.compact %}
-  <a class="back-link" href="{{ "/projects/" | relative_url }}">&larr; Back to all projects</a>
-  {% if page.status %}<span class="status-badge">{{ page.status }}</span>{% endif %}
-  {% endunless %}
+{% comment %} title_eyebrow: true shows the title small, for pages whose tabs act as the heading {% endcomment %}
+<div class="project-detail{% if page.title_eyebrow %} title-eyebrow{% endif %}">
+  {% unless page.title_eyebrow %}<p class="project-meta"><a href="{{ "/projects/" | relative_url }}">Projects</a>{% if page.status %}{% include status.html status=page.status %}{% endif %}</p>{% endunless %}
   <h1>{{ page.title | escape }}</h1>
-
-  {% if page.skills and page.compact != true %}
-  <ul class="skill-tags">
-    {% for skill in page.skills %}
-    <li><a class="skill-tag" href="{{ "/skills/" | relative_url }}#{{ skill | slugify }}">{{ skill }}</a></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
 
   {% if page.gallery %}
   <div class="gallery">
@@ -32,7 +21,7 @@ layout: default
 
   {{ content }}
 
-  {% if page.skills and page.compact %}
+  {% if page.skills %}
   <p class="skill-line">Skills: {% for skill in page.skills %}<a href="{{ "/skills/" | relative_url }}#{{ skill | slugify }}">{{ skill }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
   {% endif %}
 </div>

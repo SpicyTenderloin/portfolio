@@ -4,6 +4,7 @@ description: A vision-guided pick-and-place robot arm, from QUT's Introduction t
 category: university
 status: "Completed"
 thumbnail: /assets/img/robotic-arm-and-computer-vision/workspace-overview.png
+thumbnail_fit: contain
 skills:
   - Robotics
   - Computer Vision

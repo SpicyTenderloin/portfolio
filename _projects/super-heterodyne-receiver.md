@@ -4,6 +4,7 @@ description: Team-designed conceptual RF receiver covering a 3 to 5 GHz band, fr
 category: university
 status: "Analytical design study"
 thumbnail: /assets/img/super-heterodyne-receiver/architecture-diagram.png
+thumbnail_fit: contain
 skills:
   - RF Design
   - MATLAB

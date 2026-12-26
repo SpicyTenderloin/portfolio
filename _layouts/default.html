@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
   <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}?v={{ site.time | date: '%s' }}">
   <script type="importmap">
   {
@@ -15,20 +16,20 @@
   </script>
 </head>
 <body>
-  <header class="site-header{% if page.compact %} site-header-compact{% endif %}">
+  <header class="site-header">
     <div class="inner">
-      {% if page.compact %}
-      <a class="site-name" href="{{ "/" | relative_url }}">{{ site.title }}</a>
-      {% else %}
-      <h1>{% if page.heading %}{{ page.heading }}{% else %}{{ site.title }}{% endif %}</h1>
-      <p>{% if page.tagline %}{{ page.tagline }}{% else %}{{ site.description }}{% endif %}</p>
-      {% unless page.tagline %}{% if site.current_role %}<p class="current-role">{{ site.current_role }}</p>{% endif %}{% endunless %}
-      {% endif %}
+      <a class="site-name" href="{{ "/" | relative_url }}" aria-label="{{ site.title }}">{% include wordmark.html %}</a>
       {% include nav.html %}
     </div>
   </header>
 
   <main>
+    {% if page.heading %}
+    <div class="page-intro">
+      <h1>{{ page.heading }}</h1>
+      {% if page.tagline %}<p>{{ page.tagline }}</p>{% endif %}
+    </div>
+    {% endif %}
     {{ content }}
   </main>
 
