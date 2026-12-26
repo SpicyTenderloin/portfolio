@@ -163,7 +163,17 @@ The barometer reads cleanly on the bench but jumps by up to about 230 m in fligh
 - **Firmware:** Betaflight 2026.6.2
 - **Target:** SPEEDYBEEF405V4 (STM32F405)
 - **Motor protocol:** Bidirectional DShot300
-- **Backed up:** 23 December 2026
+- **Backed up:** 24 December 2026
+
+### Firmware flasher options
+
+- **Radio protocol:** CRSF
+- **Motor protocol:** DSHOT
+- **OSD:** Digital
+- **Turn on:** GPS, Magnetometers, Altitude Hold, Position Hold, Flight Plan, Chirp, LED Strip
+- **Leave on (default):** VTX, Pin IO, Acro Trainer, Optical Flow, Range Finder
+
+### Backup files
 
 <div class="download-row">
   <a class="download-all" href="{{ "/assets/files/5-inch-fpv-quads/betaflight/sunchaser-diff-all.txt" | relative_url }}" download>Download diff all</a>
