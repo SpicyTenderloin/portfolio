@@ -4,7 +4,7 @@
   color-scheme: light;
   --bg: #ffffff;
   --bg-card: #f5f6fa;
-  --bg-stage: #e6e9f0; /* behind the 3D models, so white parts still show */
+  --bg-stage: #ffffff; /* behind the 3D models */
   --text: #12141e;
   --text-dim: #565d72;
   --accent: #00769a; /* the radio's blue, darkened so links read on white */

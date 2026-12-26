@@ -1,6 +1,6 @@
 ---
-title: '5" FPV Quads'
-description: "My 5-inch FPV quadcopters: the build spec for each quad, the mounts I've designed for them, and their Betaflight configuration backups."
+title: '5" FPV Quad'
+description: "My 5-inch FPV quadcopter: its build spec, the parts I've designed for it, and its tuning and Betaflight configuration."
 category: personal
 status: "Flying"
 title_eyebrow: true
@@ -16,8 +16,9 @@ skills:
 
 <div class="quad-tabs quad-tabs-heading" role="tablist" aria-label="Quads">
   <button type="button" role="tab" data-tab="sunchaser" aria-selected="true">Sunchaser</button>
+{% comment %} SpeedyBee is hidden for now (user, 2026-12-26): restore this button, its section below, and the plural title and description.
   <button type="button" role="tab" data-tab="speedybee" aria-selected="false">SpeedyBee</button>
-</div>
+{% endcomment %}</div>
 
 <div class="quad-panel" id="sunchaser" markdown="1">
 
@@ -170,6 +171,7 @@ Betaflight 2026.6.2 on the SpeedyBee F405 V4. Pasting `diff all` into the CLI re
 
 </div>
 
+{% comment %} SpeedyBee, hidden for now
 <div class="quad-panel" id="speedybee" markdown="1" hidden>
 
 SpeedyBee is a 4S build on a TBS Source One V5 frame, with EMAX ECO 2306 motors, a SpeedyBee F405 V4 stack, a RunCam Phoenix 2 camera and a SpeedyBee TX800 analogue video transmitter.
@@ -221,3 +223,4 @@ SpeedyBee shares Sunchaser's XR4 antenna mount and motor guards, and carries the
 </div>
 
 <script src="{{ "/assets/js/quad-tabs.js" | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% endcomment %}

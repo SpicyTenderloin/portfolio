@@ -215,6 +215,82 @@ function meshesOf(node) {
   return node.mesh ? [node.mesh] : node.children.flatMap(meshesOf);
 }
 
+// A soft live shadow on the floor (user, 2026-12-26): the model flattened along the light, then blurred.
+// Only the larger parts cast it, and it is redrawn only while the light or the parts change, to stay quick.
+// Returns the function that redraws it for a light leaning (x, z) per unit of height.
+function floorShadow(THREE, renderer, scene, box) {
+  const centre = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  const width = 1.7 * Math.max(size.x, size.z), floor = box.min.y - 0.01 * width;
+  const target = () => new THREE.WebGLRenderTarget(512, 512);
+  let from = target(), to = target();
+
+  const below = new THREE.OrthographicCamera(-width / 2, width / 2, width / 2, -width / 2, 0, size.y + 0.02 * width);
+  below.position.set(centre.x, floor, centre.z);
+  below.up.set(0, 0, 1);
+  below.lookAt(centre.x, floor + 1, centre.z);
+  below.layers.set(1);
+  // Parts nearer the floor are darker.
+  const shade = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    uniforms: { lean: { value: new THREE.Vector2() }, ground: { value: floor } },
+    vertexShader: `uniform vec2 lean; uniform float ground; varying float h;
+      void main() {
+        vec4 at = modelMatrix * vec4(position, 1.0);
+        at.xz -= lean * (at.y - ground);
+        gl_Position = projectionMatrix * viewMatrix * at;
+        h = gl_Position.z * 0.5 + 0.5;
+      }`,
+    fragmentShader: "varying float h; void main() { gl_FragColor = vec4(0.0, 0.0, 0.0, mix(1.0, 0.45, h)); }",
+  });
+
+  const flat = "varying vec2 at; void main() { at = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+  const blur = new THREE.ShaderMaterial({
+    uniforms: { map: { value: null }, step: { value: new THREE.Vector2() } },
+    vertexShader: flat,
+    fragmentShader: `uniform sampler2D map; uniform vec2 step; varying vec2 at;
+      void main() {
+        float a = 0.0, total = 0.0;
+        for (int i = -6; i <= 6; i++) { float w = exp(-float(i * i) / 14.0); a += w * texture2D(map, at + float(i) * step).a; total += w; }
+        gl_FragColor = vec4(0.0, 0.0, 0.0, a / total);
+      }`,
+    blending: THREE.NoBlending, depthTest: false, depthWrite: false,
+  });
+  const page = new THREE.Scene(), pageCamera = new THREE.Camera();
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blur);
+  sheet.frustumCulled = false;
+  page.add(sheet);
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(width, width), new THREE.ShaderMaterial({
+    uniforms: { map: { value: null } },
+    vertexShader: "varying vec2 at; void main() { at = vec2(uv.x, 1.0 - uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform sampler2D map; varying vec2 at; void main() { gl_FragColor = vec4(0.06, 0.08, 0.16, 0.42 * texture2D(map, at).a); }",
+    transparent: true, depthWrite: false,
+  }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(centre.x, floor, centre.z);
+  scene.add(ground);
+
+  return (x, z) => {
+    shade.uniforms.lean.value.set(x, z);
+    ground.visible = false;
+    scene.overrideMaterial = shade;
+    renderer.setRenderTarget(from);
+    renderer.clear();
+    renderer.render(scene, below);
+    scene.overrideMaterial = null;
+    for (const spread of [1, 2.2]) for (const [x, y] of [[spread, 0], [0, spread]]) {
+      blur.uniforms.map.value = from.texture;
+      blur.uniforms.step.value.set(x / 512, y / 512);
+      renderer.setRenderTarget(to);
+      renderer.render(page, pageCamera);
+      [from, to] = [to, from];
+    }
+    renderer.setRenderTarget(null);
+    ground.material.uniforms.map.value = from.texture;
+    ground.visible = true;
+  };
+}
+
 async function initViewer(container) {
   if (container.dataset.ready) return;
   container.dataset.ready = "1";
@@ -259,7 +335,7 @@ async function initViewer(container) {
     scene.add(sky);
     const key = new THREE.DirectionalLight(0xffffff, 1.4);
     key.position.set(150, 250, 200);
-    scene.add(key);
+    scene.add(key, key.target);
     const fill = new THREE.DirectionalLight(0xffffff, 0.5);
     fill.position.set(-200, 100, -150);
     scene.add(fill);
@@ -336,6 +412,13 @@ async function initViewer(container) {
     });
 
     const box = new THREE.Box3().setFromObject(model);
+    const drawShadow = floorShadow(THREE, renderer, scene, box);
+    model.traverse((o) => {
+      if (!o.isMesh) return;
+      o.geometry.computeBoundingSphere();
+      if (o.geometry.boundingSphere.radius > 8) o.layers.enable(1);   // mm; screws and the like cast nothing you'd notice
+    });
+    let shadowDue = true, lit = null;
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3()).length();
     const openingView = () => camera.position.copy(center).add(new THREE.Vector3(0.55, 0.45, 0.7).multiplyScalar(size * (extra ? 0.95 * Math.max(1, 1.2 / camera.aspect) : 1.2))); // props reach the sides on a phone
@@ -373,6 +456,7 @@ async function initViewer(container) {
         options.forEach((q) => (q.mesh.visible = q === active && mesh.userData.wanted));
         if (active) mesh.visible = false;
       }
+      shadowDue = true;
     }
 
     const groups = (container.dataset.exclusive || "").split(";").filter(Boolean).map((g) => {
@@ -707,7 +791,17 @@ async function initViewer(container) {
     resize();
     new ResizeObserver(resize).observe(container);
     renderer.setAnimationLoop(() => {
+      if (!container.clientWidth) return;                 // in a closed tab
       controls.update();
+      // The light stays over the viewer's left shoulder, so the shadow sweeps round as the model turns.
+      const turn = controls.getAzimuthalAngle() - 0.8;
+      if (shadowDue || Math.abs(turn - lit) > 0.002) {
+        key.position.set(center.x + 250 * Math.sin(turn), center.y + 250, center.z + 250 * Math.cos(turn));
+        key.target.position.copy(center);
+        drawShadow(0.6 * Math.sin(turn), 0.6 * Math.cos(turn));
+        lit = turn;
+        shadowDue = false;
+      }
       renderer.render(scene, camera);
     });
   } catch (err) {
