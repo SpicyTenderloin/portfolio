@@ -50,6 +50,7 @@ const DEFAULT_PAINT = {
   body: [
     [/./, "w"],
     [/bumper$|^Camera cap|^XR4.*Centre bridge$/, "p"],
+    [/Camera cap sun$/, "y"],
     [/^Motor guards.*\/(Motor guard, f|F)ront/, "p"],
     [/^Motor guards.*\/(Motor guard, r|R)ear/, "y"],
     [/\/Side graphic magenta/, "p"],
