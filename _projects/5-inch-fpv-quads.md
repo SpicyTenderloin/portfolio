@@ -111,6 +111,7 @@ These are AI-assisted designs made with Claude, in one style so the quad reads a
 | Side graphic panels | The camera mount sides and guards again, with the Sunchaser name and a 1980s style squiggle raised on them. PETG, in one piece or split by colour. | [Download]({{ "/assets/files/5-inch-fpv-quads/side-graphic-panels-prototype.zip" | relative_url }}) |
 | Motor guards v2 | My v1 reworked to match the other guards. They press onto the arms the same way, with a lip underneath that sets the depth. Print four, in TPU. | [Download]({{ "/assets/files/5-inch-fpv-quads/motor-guards-v2.zip" | relative_url }}) |
 | GPS and antenna mount v2 | My v1 reworked to carry on from the VTX guard. The GPS sits 20 mm further back and 4 mm lower, so the battery leads disturb its compass less. Two parts, in TPU. | [Download]({{ "/assets/files/5-inch-fpv-quads/gps-and-antenna-mount-v2.zip" | relative_url }}) |
+| GPS cable channel | Holds the GPS cable down the left side of the VTX, away from the battery leads. Four parts that replace the plain ones: left VTX guard and left stack guard in PETG, GPS mount v2 upper and VTX USB-C cover in TPU. | [Download]({{ "/assets/files/5-inch-fpv-quads/gps-cable-channel-prototype.zip" | relative_url }}) |
 
 </div>
 
