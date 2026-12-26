@@ -15,11 +15,15 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header{% if page.compact %} site-header-compact{% endif %}">
     <div class="inner">
+      {% if page.compact %}
+      <a class="site-name" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+      {% else %}
       <h1>{% if page.heading %}{{ page.heading }}{% else %}{{ site.title }}{% endif %}</h1>
       <p>{% if page.tagline %}{{ page.tagline }}{% else %}{{ site.description }}{% endif %}</p>
       {% unless page.tagline %}{% if site.current_role %}<p class="current-role">{{ site.current_role }}</p>{% endif %}{% endunless %}
+      {% endif %}
       {% include nav.html %}
     </div>
   </header>
