@@ -245,6 +245,16 @@ async function initViewer(container) {
     renderer.setSize(container.clientWidth, container.clientHeight);
     container.prepend(renderer.domElement);
 
+    // Touch screens: the model is covered until tapped, so swipes over it still scroll the page and change tabs
+    const cover = el("div", "assembly-cover");
+    cover.append(el("span", "assembly-cover-hint", "Tap to rotate"));
+    renderer.domElement.after(cover);
+    const area = container.parentElement;                 // the paint buttons sit above the model
+    area.addEventListener("click", (e) => { if (e.isTrusted) container.classList.add("in-use"); });
+    document.addEventListener("pointerdown", (e) => {
+      if (!area.contains(e.target)) container.classList.remove("in-use");
+    });
+
     const sky = new THREE.HemisphereLight(0xffffff, 0x444455, 1.1);
     scene.add(sky);
     const key = new THREE.DirectionalLight(0xffffff, 1.4);

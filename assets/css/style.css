@@ -977,6 +977,21 @@ a.lightbox-trigger {
   overflow: hidden;
 }
 .assembly-viewer canvas { display: block; }
+/* Touch screens only: see "Tap to rotate" in assembly-viewer.js */
+.assembly-cover { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .assembly-viewer:not(.in-use) .assembly-cover { display: block; position: absolute; inset: 0; touch-action: pan-y pinch-zoom; }
+}
+.assembly-cover-hint {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
 .assembly-legend {
   position: absolute;
   top: 0.6rem;

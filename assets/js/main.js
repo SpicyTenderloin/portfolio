@@ -102,7 +102,7 @@ window.addEventListener("message", function (e) {
 // Touch screens: swipe left or right for the next or previous tab. A page with its own tabs moves between those,
 // a main page moves along the menu, and other project pages ignore it.
 (() => {
-  const ignore = "canvas, video, iframe, input, select, textarea, .assembly-viewer, .step-viewer, .lightbox-overlay, .model-overlay";
+  const ignore = "canvas, video, iframe, input, select, textarea, .assembly-viewer.in-use, .assembly-legend, .step-viewer, .lightbox-overlay, .model-overlay";
   let start = null;
 
   const scrollsSideways = (el) => {
@@ -130,6 +130,7 @@ window.addEventListener("message", function (e) {
   };
 
   document.addEventListener("touchstart", (e) => {
+    if (!matchMedia("(hover: none) and (pointer: coarse)").matches) return;   // touch laptops swipe back a page instead
     const t = e.touches[0];
     const zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
     const edge = t.clientX < 24 || t.clientX > window.innerWidth - 24;   // the phone's own back gesture
@@ -142,7 +143,7 @@ window.addEventListener("message", function (e) {
   document.addEventListener("touchend", (e) => {
     if (!start) return;
     const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y;
-    const quick = e.timeStamp - start.time < 600;
+    const quick = e.timeStamp - start.time < 1000;
     start = null;
     if (quick && Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
   });
