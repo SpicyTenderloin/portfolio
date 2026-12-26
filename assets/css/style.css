@@ -1234,3 +1234,9 @@ a[data-model]::after {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Very narrow phones: the five menu links still share one row */
+@media (max-width: 350px) {
+  .site-nav { gap: 0.25rem; }
+  .site-nav a { font-size: 0.8rem; }
+}
