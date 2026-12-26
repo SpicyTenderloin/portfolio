@@ -104,11 +104,12 @@ button:focus-visible {
   display: block;
   height: 1.8rem;
   width: auto;
+  max-width: 100%;
   overflow: visible;
-  transform: translateY(0.19rem); /* lines the name up with the menu; the stripe hangs below */
+  transform: translateY(0.18rem); /* lines the name up with the menu; the stripe hangs below */
 }
 
-.wordmark-name { fill: var(--text); font-weight: 700; font-stretch: 112%; }
+.wordmark-name { fill: var(--text); }
 .wordmark-line { fill: var(--magenta); }
 .wordmark-shadow { fill: var(--teal); }
 
