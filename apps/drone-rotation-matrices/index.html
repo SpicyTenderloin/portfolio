@@ -249,4 +249,6 @@ addEventListener('resize',()=>draw(cur,''));
 // Once the frame fits, drop its scrollbar.
 if(parent!==window){const h=()=>{const H=document.body.getBoundingClientRect().height;document.documentElement.classList.toggle('fits',innerHeight>=Math.floor(H));parent.postMessage({type:'app-embed:height',height:H},location.origin)};
  new ResizeObserver(h).observe(document.body);addEventListener('load',h);addEventListener('resize',h)}
-</script></body></html>
+</script><!-- Visitor counts, no cookies. Skips local previews and apps embedded in a project page -->
+<script data-goatcounter="https://julianw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
