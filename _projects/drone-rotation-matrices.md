@@ -11,9 +11,9 @@ skills:
   - AI-Assisted Workflow
 ---
 
-A drone measures its motion along its own nose, right side and belly, but a map uses north, east and down. Rotation matrices convert between the two. I had this app made as a study aid.
+A drone measures its motion relative to its own body axes (forward, right and down), while navigation uses a fixed reference frame of north, east and down. Rotation matrices provide the mathematical link between these two coordinate systems. I had this interactive tool developed as a study aid to help visualise these transformations.
 
-Turn the drone, type in a vector and watch both matrices update. The angles are intrinsic z-y-x Euler angles: yaw, then pitch, then roll, each about the drone's own new axes.
+Rotate the drone, enter a vector and see how the rotation matrices and transformed vectors update in real time. The tool uses intrinsic Z-Y-X Euler angles, applying yaw, pitch and roll sequentially about the drone's evolving body axes.
 
 <div class="app-embed site-themed">
   <iframe src="{{ "/apps/drone-rotation-matrices/" | relative_url }}" title="Drone Rotation Matrices, live app" allow="fullscreen" allowfullscreen></iframe>
