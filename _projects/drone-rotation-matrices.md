@@ -18,9 +18,3 @@ Rotate the drone, enter a vector and see how the rotation matrices and transform
 <div class="app-embed site-themed">
   <iframe src="{{ "/apps/drone-rotation-matrices/" | relative_url }}" title="Drone Rotation Matrices, live app" allow="fullscreen" allowfullscreen></iframe>
 </div>
-
-## How it was made
-
-I directed the design and tested it as a learner, and Claude wrote the code. Along the way I turned down a second drone's-eye view and a section of written-out arithmetic.
-
-It is a single web page with no 3D library. The drone is a simplified [Sunchaser]({{ "/projects/5-inch-fpv-quads/" | relative_url }}), my 5-inch quad, sized from its CAD model and drawn as SVG using the same matrices that are shown beside it.
