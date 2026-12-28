@@ -39,7 +39,7 @@ h2{font-size:18px;margin:22px 0 8px;line-height:1.2}.build{display:grid;grid-tem
 #cube text{font-size:12px;font-weight:600;stroke:none;fill:var(--ink);text-anchor:middle}
 #home{position:absolute;top:8px;right:112px;width:34px;height:34px;padding:7px;display:grid;place-items:center;border:0;background:transparent;color:var(--mute)}#home:hover{color:var(--ink);background:var(--line)}#home svg{background:none;border-radius:0}
 @media(max-width:600px){#cube{width:88px;height:88px;top:4px;right:4px}#home{right:92px;top:4px}}
-#s{cursor:grab;touch-action:none;user-select:none}
+#s,#stp{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .lead{margin:0 0 12px;color:var(--mute);max-width:70ch}h3{font-size:15px;margin:0 0 6px;font-weight:600}#att{margin:4px 0 6px}#mats{margin:0 0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.nb{white-space:nowrap}.big{font-size:19px;margin:0 0 10px}.now{background:var(--navy);color:var(--bg);border-radius:6px;padding:2px 6px}.off{color:var(--mute)}
 .how{padding-left:1.3em;margin:0 0 12px}.how li{margin:6px 0}button:disabled{opacity:.4;cursor:default}
 .link{grid-column:1/-1;background:var(--soft)}.link .big{margin:0 0 4px}
@@ -48,7 +48,7 @@ button{transition:border-color .15s}button:hover:not(:disabled){border-color:var
 /* Inside the project page: the page has the title, and the frame has no scrollbar of its own. */
 html:not(.embedded) #own,.embedded h1,.embedded .lead,[hidden]{display:none!important}
 .embedded main{max-width:none;padding:4px}
-.embedded #s{touch-action:pan-y}
+.embedded #s,.embedded #stp{touch-action:pan-y}
 .fits:not(:fullscreen){overflow:hidden}
 html:fullscreen{background:var(--bg);overflow:auto}html:fullscreen main{max-width:1100px;padding:16px}
 /* Each turn has the colour of the axis it turns about. */
@@ -81,7 +81,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 <div class="vin"><label for="v0"><span id="l0"></span><input id="v0" type="number" step="any"></label><label for="v1"><span id="l1"></span><input id="v1" type="number" step="any"></label><label for="v2"><span id="l2"></span><input id="v2" type="number" step="any"></label></div>
 <div style="text-align:right;margin-bottom:8px"><button id="vzero"></button></div><p id="err" aria-live="polite"></p><div id="res" class="eq"></div></div></div></div>
 <h2>Follow your vector, one matrix at a time</h2>
-<div class="cols" style="margin-top:0"><div class="scene"><svg id="stp" viewBox="0 0 480 390" role="img" aria-label="Your vector as a thick arrow, with the axes it is being measured along."></svg></div>
+<div class="cols" style="margin-top:0"><div class="scene"><svg id="stp" tabindex="0" viewBox="0 0 480 390" role="img" aria-label="Your vector as a thick arrow, with the axes it is being measured along. Drag, or use the arrow keys, to change the view."></svg></div>
 <div class="side"><p id="sq" class="big"></p><div id="stx" aria-live="polite"></div><div id="snum" class="eq" style="flex-wrap:wrap"></div>
 
 <div class="row" style="margin-top:12px"><button id="sback">Back</button><button id="snext" class="pri">Next matrix</button></div></div></div>
@@ -234,7 +234,7 @@ const glide=(x,y)=>{const id=++fly,x0=a/D,y0=e/D,dx=((x-x0)%360+540)%360-180,t0=
  (function f(){if(id!==fly)return;const u=T?Math.min(1,(performance.now()-t0)/T):1,k=u*u*(3-2*u);if(u<1){look(x0+dx*k,y0+(y-y0)*k);requestAnimationFrame(f)}else look(x,y)})()};
 $('home').onclick=()=>glide(-32,27);
 let drag=null;
-for(const sv of [$('s'),$('cube')]){
+for(const sv of [$('s'),$('stp'),$('cube')]){
  sv.onpointerdown=v=>{fly++;const g=v.target.closest('[data-f]');drag={x:v.clientX,y:v.clientY,a:a/D,e:e/D,f:g&&g.dataset.f,moved:false};try{sv.setPointerCapture(v.pointerId)}catch{}sv.style.cursor='grabbing'};
  sv.onpointermove=v=>{if(!drag)return;const x=v.clientX-drag.x,y=v.clientY-drag.y;if(Math.hypot(x,y)>4)drag.moved=true;if(drag.moved)look(drag.a-x*.5,drag.e+y*.5)};
  sv.onpointerup=()=>{const d=drag;drag=null;sv.style.cursor='';if(d&&d.f&&!d.moved)glide(faces[d.f][4],faces[d.f][5])};
