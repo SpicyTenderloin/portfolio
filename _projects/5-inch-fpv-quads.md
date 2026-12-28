@@ -32,7 +32,7 @@ skills:
 <div class="quad-panel" id="sunchaser-overview" markdown="1">
 
 <figure>
-  <video controls playsinline preload="none" poster="{{ "/assets/img/5-inch-fpv-quads/sunchaser-reveal-poster.jpg" | relative_url }}" src="{{ "/assets/video/5-inch-fpv-quads/sunchaser-reveal.mp4" | relative_url }}"></video>
+  <iframe class="video-embed" style="background-image: url('{{ "/assets/img/5-inch-fpv-quads/sunchaser-reveal-poster.jpg" | relative_url }}')" src="https://www.youtube-nocookie.com/embed/Zop9Bg9XwjQ?rel=0" title="Sunchaser: animated build and flight video" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <figcaption>An animated build and flight, with the prototype printed parts fitted. Music: 'Miami Sky' by <a href="https://karlcasey.bandcamp.com/track/miami-sky">Karl Casey @ White Bat Audio</a></figcaption>
 </figure>
 
