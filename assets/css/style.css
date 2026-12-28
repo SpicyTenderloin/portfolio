@@ -1159,18 +1159,31 @@ body:has(.quad-lab) .project-detail h1 {
   font-weight: 800;
 }
 
-/* The app is dark in both modes: it blends into the dark page and is a rounded panel on the light one */
+/* The app follows the site's mode on the same background, so it has no visible frame */
 .app-embed.quad-lab iframe {
   border: 0;
-  border-radius: 12px;
-  padding: 0.75rem;
-  background: #0b0d16;
+  border-radius: 0;
+  background: var(--bg);
+  color-scheme: inherit;
 }
-
-[data-theme="dark"] .app-embed.quad-lab iframe { padding: 0; border-radius: 0; }
 
 @media (min-width: 700px) {
   .app-embed.quad-lab {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* An app that follows the site's light and dark colours: no panel around it, and it fits the text column */
+.app-embed.site-themed iframe {
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  color-scheme: inherit;
+}
+
+@media (min-width: 700px) {
+  .app-embed.site-themed {
     width: 100%;
     margin-left: 0;
   }
