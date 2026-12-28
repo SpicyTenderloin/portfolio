@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drone rotation matrices, step by step</title>
+<meta name="description" content="An interactive 3D page that shows how a drone's yaw, pitch and roll become rotation matrices, and how to convert a vector between body and map axes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23565d72' stroke-width='3'%3E%3Cpath d='M9 9l14 14M23 9L9 23'/%3E%3Ccircle cx='8' cy='24' r='5'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Ccircle cx='8' cy='8' r='5' stroke='%2300769a'/%3E%3Ccircle cx='24' cy='8' r='5' stroke='%2300769a'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<script>
+// Light or dark. Inside the project page, follow its sun and moon button live. In its own tab, use the
+// choice saved by the site, or the device's setting if there is none. Runs before the page draws.
+(()=>{const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)');let host=null;
+ try{if(parent!==window){root.classList.add('embedded');host=parent.document.documentElement}}catch{}
+ const apply=()=>{let t=null;if(host)t=host.dataset.theme||'light';else try{t=localStorage.getItem('theme')}catch{}
+  root.dataset.theme=t||(sys.matches?'dark':'light')};
+ apply();if(host)new MutationObserver(apply).observe(host,{attributes:true,attributeFilter:['data-theme']});
+ addEventListener('storage',apply);sys.addEventListener('change',apply)})();
+</script>
+<style>
+/* The site's colours (assets/css/style.css), used for the axes: x blue, y magenta, z teal. The vector is the text colour.
+   The -t versions are for text: the same hues, darkened on light so they read. --navy is the site's accent. */
+:root{color-scheme:light;--bg:#fff;--ink:#12141e;--mute:#565d72;--line:#dde0e9;--soft:#f5f6fa;--navy:#00769a;--x:#00769a;--y:#f82878;--z:#00bca8;--v:#12141e;--xt:#00769a;--yt:#d3145a;--zt:#007a6d;--vt:#12141e;--arm:#2b3340;--shell:#fff;--side:#d3dae3;--edge:#2b3340;--cap:#1b1f29;--motor:#3a4351;--prop:#b3bcc8;--propedge:#7f8a99;--guard:#8792a1}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d16;--ink:#eceef4;--mute:#9ba3b5;--line:#282d3d;--soft:#131622;--navy:#20bce8;--x:#20bce8;--y:#f82878;--z:#00bca8;--v:#eceef4;--xt:#20bce8;--yt:#ff5c9a;--zt:#00bca8;--vt:#eceef4;--arm:#717b8d;--shell:#f3f6f9;--side:#c5cdd8;--edge:#0b0d16;--cap:#3b4354;--motor:#4a5465;--prop:#a3adbb;--propedge:#6f7a8a;--guard:#8b96a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Archivo Variable",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cols{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.scene{flex:1 1 440px;min-width:0}.side{flex:1 1 330px;min-width:0}svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:10px}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true],#play,.pri{background:var(--navy);color:var(--bg);border-color:var(--navy)}button:focus-visible,input:focus-visible,svg:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.sl{display:grid;grid-template-columns:78px minmax(0,1fr) 72px auto;gap:8px;align-items:center;margin-top:6px}input{width:100%;accent-color:var(--navy)}
+#say{min-height:3em;margin:10px 0 0;font-weight:600}.m{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.m.on{border:2px solid var(--navy);padding:9px 11px}.m p{margin:0 0 6px}.eq{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.mat{display:grid;gap:3px 10px;padding:2px 9px;border:solid var(--ink);border-width:0 1.5px;border-radius:5px;text-align:right}.mat span{min-width:3em}
+.X{color:var(--xt);font-weight:600}.Y{color:var(--yt);font-weight:600}.Z{color:var(--zt);font-weight:600}.V{color:var(--vt);font-weight:600}small{color:var(--mute);font-size:14px}
+sup,sub{font-size:.75em}input[type=number]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.vin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}.vin label{display:block;margin:0;font-size:14px;color:var(--mute)}#err,#aerr{color:var(--yt);font-size:14px;margin:0}
+h2{font-size:18px;margin:22px 0 8px;line-height:1.2}.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.build .m{margin:0}.build .eq{flex-wrap:wrap;margin-top:6px}.mat{white-space:nowrap}.sym span{min-width:0;text-align:center}.wide{overflow-x:auto}text{font-size:15px;font-weight:600;stroke:var(--soft);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}.seg button{border:0;padding:6px 12px}
+.view{position:relative}#cube{position:absolute;top:6px;right:6px;width:104px;height:104px;background:none;border-radius:0;touch-action:none;user-select:none;cursor:grab}
+#cube polygon{fill:var(--bg);stroke:var(--mute);stroke-width:1;stroke-linejoin:round}#cube g{cursor:pointer;outline:none}#cube g:hover polygon{fill:var(--line)}#cube g[aria-pressed=true] polygon{fill:var(--navy)}#cube g[aria-pressed=true] text{fill:var(--bg)}#cube g:focus-visible polygon{stroke:var(--y);stroke-width:2.5}
+#cube text{font-size:12px;font-weight:600;stroke:none;fill:var(--ink);text-anchor:middle}
+#home{position:absolute;top:8px;right:112px;width:34px;height:34px;padding:7px;display:grid;place-items:center;border:0;background:transparent;color:var(--mute)}#home:hover{color:var(--ink);background:var(--line)}#home svg{background:none;border-radius:0}
+@media(max-width:600px){#cube{width:88px;height:88px;top:4px;right:4px}#home{right:92px;top:4px}}
+#s{cursor:grab;touch-action:none;user-select:none}
+.lead{margin:0 0 12px;color:var(--mute);max-width:70ch}h3{font-size:15px;margin:0 0 6px;font-weight:600}#att{margin:4px 0 6px}#mats{margin:0 0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.nb{white-space:nowrap}.big{font-size:19px;margin:0 0 10px}.now{background:var(--navy);color:var(--bg);border-radius:6px;padding:2px 6px}.off{color:var(--mute)}
+.how{padding-left:1.3em;margin:0 0 12px}.how li{margin:6px 0}button:disabled{opacity:.4;cursor:default}
+.link{grid-column:1/-1;background:var(--soft)}.link .big{margin:0 0 4px}
+button{transition:border-color .15s}button:hover:not(:disabled){border-color:var(--navy)}
+.top{justify-content:space-between}.tools{display:flex;gap:8px}.tools button,.tools a{font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none}.tools a:hover{border-color:var(--navy)}.tools a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+/* Inside the project page: the page has the title, and the frame has no scrollbar of its own. */
+html:not(.embedded) #own,.embedded h1,.embedded .lead,[hidden]{display:none!important}
+.embedded main{max-width:none;padding:4px}
+.embedded #s{touch-action:pan-y}
+.fits:not(:fullscreen){overflow:hidden}
+html:fullscreen{background:var(--bg);overflow:auto}html:fullscreen main{max-width:1100px;padding:16px}
+/* Each turn has the colour of the axis it turns about. */
+#psi{--c:var(--z)}#the{--c:var(--y)}#phi{--c:var(--x)}
+/* Own slider, as browsers pick a black or white track to suit each colour. --p is how full it is, 0 to 1. */
+input[type=range]{appearance:none;-webkit-appearance:none;height:26px;margin:0;background:none;cursor:pointer;border-radius:8px;--fill:linear-gradient(90deg,var(--c) calc(9px + var(--p,.5)*(100% - 18px)),var(--line) 0)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--fill)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--fill)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--c)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--c)}
+</style></head><body><main>
+<h1>Turning a drone, and the two rotation matrices</h1>
+<p class="lead">Turn the drone and watch the matrices change. The turns go yaw, pitch, roll, each about the drone's own new axes. Map axes are north, east and down.</p>
+<div class="row top"><div class="row"><button id="play">Play the three turns</button>
+<span class="seg"><button id="mb" aria-pressed="true">Body to map</button><button id="mn" aria-pressed="false">Map to body</button></span></div>
+<div class="tools"><a id="own" href="./" target="_blank" rel="noopener">↗ Own tab</a><button id="fs" hidden>⛶ Full screen</button></div></div>
+<div class="cols"><div class="scene">
+<div class="view"><svg id="s" tabindex="0"  viewBox="0 0 480 390" role="img" aria-label="Drone with body axes turning away from the map axes. Drag, or use the arrow keys, to change the view."></svg>
+<svg id="cube" viewBox="0 0 104 104" role="group" aria-label="View cube. Choose a face to look from that side."></svg>
+<button id="home" aria-label="Centre the view" title="Centre the view"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9.5 10 3l7.5 6.5M4.5 8v9h11V8M8.3 17v-5h3.4v5"/></svg></button></div>
+<small style="display:block;margin-top:8px">The small black arrow and the <b class="X">blue nose</b> show the front. Drag to turn the view, or click a cube face to look from that side.</small>
+<p id="say" aria-live="polite"></p>
+<p id="att"></p>
+<small>Each turn has the colour of the axis it turns about.</small>
+<div class="sl"><label for="psi" class="Z">1. Yaw ψ</label><input id="psi" type="range" min="-180" max="180" step="1" value="40"><input id="psio" type="number" min="-180" max="180" step="any" aria-label="Yaw in degrees"><button id="psir" aria-label="Reset Yaw to 0">Reset</button></div>
+<div class="sl"><label for="the" class="Y">2. Pitch θ</label><input id="the" type="range" min="-90" max="90" step="1" value="20"><input id="theo" type="number" min="-90" max="90" step="any" aria-label="Pitch in degrees"><button id="ther" aria-label="Reset Pitch to 0">Reset</button></div>
+<div class="sl"><label for="phi" class="X">3. Roll φ</label><input id="phi" type="range" min="-180" max="180" step="1" value="30"><input id="phio" type="number" min="-180" max="180" step="any" aria-label="Roll in degrees"><button id="phir" aria-label="Reset Roll to 0">Reset</button></div>
+<p id="aerr" aria-live="polite"></p><div style="margin-top:8px;text-align:right"><button id="zero">Reset all three to 0°</button></div>
+</div><div class="side"><div id="mats" class="build"></div><div class="m"><p id="vt"></p>
+<div class="vin"><label for="v0"><span id="l0"></span><input id="v0" type="number" step="any"></label><label for="v1"><span id="l1"></span><input id="v1" type="number" step="any"></label><label for="v2"><span id="l2"></span><input id="v2" type="number" step="any"></label></div>
+<div style="text-align:right;margin-bottom:8px"><button id="vzero"></button></div><p id="err" aria-live="polite"></p><div id="res" class="eq"></div></div></div></div>
+<h2>Follow your vector, one matrix at a time</h2>
+<div class="cols" style="margin-top:0"><div class="scene"><svg id="stp" viewBox="0 0 480 390" role="img" aria-label="Your vector as a thick arrow, with the axes it is being measured along."></svg></div>
+<div class="side"><p id="sq" class="big"></p><div id="stx" aria-live="polite"></div><div id="snum" class="eq" style="flex-wrap:wrap"></div>
+
+<div class="row" style="margin-top:12px"><button id="sback">Back</button><button id="snext" class="pri">Next matrix</button></div></div></div>
+<h2>How both matrices are built</h2>
+<ol class="how"><li><b>Keep your angles as they are.</b> Both matrices use the same ψ, θ and φ. Never change a sign.</li>
+<li><b>Map to body:</b> write R<sub>φ</sub> R<sub>θ</sub> R<sub>ψ</sub>. Yaw happens first, so it sits on the right, next to the vector.</li>
+<li><b>Body to map:</b> flip each matrix, so its rows become columns. That flip is the transpose, <sup>T</sup>. Then write them in the opposite order: <span class="nb">R<sub>ψ</sub><sup>T</sup> R<sub>θ</sub><sup>T</sup> R<sub>φ</sub><sup>T</sup></span>.</li>
+<li><b>Why it works:</b> C<sub>b</sub><sup>n</sup> = (C<sub>n</sub><sup>b</sup>)<sup>T</sup> = (R<sub>φ</sub> R<sub>θ</sub> R<sub>ψ</sub>)<sup>T</sup>. Transposing a product flips each matrix and reverses the order.</li></ol>
+<div id="build"></div>
+</main><script>
+const $=i=>document.getElementById(i),D=Math.PI/180;let mode='b',run=0,cur=null,active=-1;const vec={b:[8,3,0],n:[8,3,0]};
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((q,k,i)=>q+k*B[i][j],0)));
+const RS=[[['cos ψ','sin ψ','0'],['−sin ψ','cos ψ','0'],['0','0','1']],[['cos θ','0','−sin θ'],['0','1','0'],['sin θ','0','cos θ']],[['1','0','0'],['0','cos φ','sin φ'],['0','−sin φ','cos φ']]];
+const RN=g=>{const[p,t,f]=g.map(k=>k*D),c=Math.cos,q=Math.sin;return[[[c(p),q(p),0],[-q(p),c(p),0],[0,0,1]],[[c(t),0,-q(t)],[0,1,0],[q(t),0,c(t)]],[[1,0,0],[0,c(f),q(f)],[0,-q(f),c(f)]]]};
+const CS=[['cθ cψ','sφ sθ cψ − cφ sψ','cφ sθ cψ + sφ sψ'],['cθ sψ','sφ sθ sψ + cφ cψ','cφ sθ sψ − sφ cψ'],['−sθ','sφ cθ','cφ cθ']];
+const goal=[40,20,30],tgt=()=>[...goal];
+function Cbn([p,t,f]){const c=Math.cos,s=Math.sin;p*=D;t*=D;f*=D;return[
+[c(t)*c(p),s(f)*s(t)*c(p)-c(f)*s(p),c(f)*s(t)*c(p)+s(f)*s(p)],
+[c(t)*s(p),s(f)*s(t)*s(p)+c(f)*c(p),c(f)*s(t)*s(p)-s(f)*c(p)],
+[-s(t),s(f)*c(t),c(f)*c(t)]]}
+const T=M=>M[0].map((_,j)=>M.map(r=>r[j])),mul=(M,v)=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
+let a=-32*D,e=27*D;const O=[240,195],L=118;
+const P=v=>{const r=-Math.sin(a)*v[0]+Math.cos(a)*v[1],u=(Math.cos(a)*v[0]+Math.sin(a)*v[1])*Math.sin(e)-v[2]*Math.cos(e);return[O[0]+L*r,O[1]-L*u]};
+const n=v=>{const r=Math.round(v*100)/100;return(r===0?0:r).toFixed(2).replace('-','−')};
+const ln=(p,q,c,w,d='')=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--${c})" stroke-width="${w}" ${d&&'stroke-dasharray="'+d+'"'}/>`;
+function arrow(v,c,w,t,from=0){const p=P([0,0,0]),q=P(v),dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);let h='';
+ if(l>12){const ux=dx/l,uy=dy/l,k=w*4;h=`<polygon points="${q} ${[q[0]-ux*k-uy*k*.5,q[1]-uy*k+ux*k*.5]} ${[q[0]-ux*k+uy*k*.5,q[1]-uy*k-ux*k*.5]}" fill="var(--${c})"/>`}
+ const o=l>12?[dx/l*15,dy/l*15]:c==='mute'?[-10,20]:[10,-16];if(l<=12&&t)h=`<circle cx="${q[0]}" cy="${q[1]}" r="${w*1.8}" fill="var(--${c})"/>`;segs.push([p,q]);if(t)labs.push({t,c,q,o});const end=l>12?[q[0]-dx/l*w*2.6,q[1]-dy/l*w*2.6]:q;return ln(P(v.map(k=>k*from)),end,c,w)+h}
+let segs=[],labs=[];const last={};
+// Put each label near its arrow tip, clear of the other labels, the arrows and the picture edge.
+function labels(o_){const fs=innerWidth<600?20:o_.fs||15,done=[];let h='';
+ for(const {t,c,q,o} of labs){const W=t.length*fs*.56,H=fs,th=Math.atan2(o[1],o[0]);let best=null;
+  for(const d of [0,.5,-.5,1,-1,1.6,-1.6,2.3,-2.3,3.1])for(const g of [8,20,48]){const x=q[0]+Math.cos(th+d)*(g+W/2),y=q[1]+Math.sin(th+d)*(g+H/2),B=[x-W/2-2,y-H/2-1,x+W/2+2,y+H/2+1];
+   let cost=Math.abs(d)*6+g*.4-(last[o_.key+t]===d+','+g?5:0);
+   const cu=(innerWidth<600?92:112)*480/($('s').clientWidth||480);if(o_.cube&&B[2]>480-cu&&B[1]<cu)cost+=60;if(Math.hypot(x-O[0],y-O[1])<46)cost+=40;if(B[0]<2||B[1]<2||B[2]>478||B[3]>388)cost+=200;
+   for(const k of done)if(B[0]<k[2]&&B[2]>k[0]&&B[1]<k[3]&&B[3]>k[1])cost+=100;
+   for(const [m,z] of segs)for(let i=0;i<=24;i++){if(z[0]<B[0]&&m[0]<B[0]||z[0]>B[2]&&m[0]>B[2]||z[1]<B[1]&&m[1]<B[1]||z[1]>B[3]&&m[1]>B[3])break;const X=m[0]+(z[0]-m[0])*i/24,Y=m[1]+(z[1]-m[1])*i/24;if(X>B[0]&&X<B[2]&&Y>B[1]&&Y<B[3])cost+=6}
+   if(!best||cost<best.cost)best={cost,x,y,B,k:d+','+g}}
+  last[o_.key+t]=best.k;done.push(best.B);h+=`<text x="${best.x}" y="${best.y+fs*.35}" text-anchor="middle" style="font-size:${fs}px" fill="var(--${c}t,var(--${c}))">${t}</text>`}
+ return h}
+const mat=(M,cls=()=>'',x='')=>`<div class="mat ${x}" style="grid-template-columns:repeat(${M[0].length},auto)">${M.map((r,i)=>r.map((k,j)=>`<span class="${cls(i,j)}">${typeof k==='string'?k:n(k)}</span>`).join('')).join('')}</div>`;
+const col=(i,j)=>'XYZ'[j],row=i=>'XYZ'[i];
+function part(g,b){const N=RN(g),t=b?'<sup>T</sup>':'',nm=['ψ','θ','φ'].map(k=>`R<sub>${k}</sub>${t}`),what=[['Z','yaw, about z'],['Y','pitch, about y'],['X','roll, about x']].map(([k,w])=>`<span class="${k}">${w}</span>`),o=b?[0,1,2]:[2,1,0],f=M=>b?T(M):M,ord=b?['3rd','2nd','1st']:['1st','2nd','3rd'];
+ const name=b?'C<sub>b</sub><sup>n</sup>':'C<sub>n</sub><sup>b</sup>',two=mm(f(N[o[0]]),f(N[o[1]])),all=mm(two,f(N[o[2]])),cl=b?col:row;
+ return `<h2>${b?'Body to map':'Map to body'}: ${name} = ${o.map(i=>nm[i]).join(' ')}</h2><div class="build">`+o.map(i=>`<div class="m ${active===i?'on':''}"><p><b>${nm[i]}</b>: ${what[i]}<br><small>${b?'Undoes the turn. ':''}Acts on the vector ${ord[i]}.</small></p>${mat(f(RS[i]),undefined,'sym')}<div class="eq">=${mat(f(N[i]))}</div></div>`).join('')+
+ `<div class="m"><p><b>Multiply the first two</b><br><small>${nm[o[0]]} ${nm[o[1]]}</small></p><div class="eq">=${mat(two)}</div></div>
+ <div class="m"><p><b>Then multiply by the third</b><br><small>(${nm[o[0]]} ${nm[o[1]]}) ${nm[o[2]]} = ${name}</small></p><div class="eq">=${mat(all,cl)}</div></div>
+ <div class="m wide" style="grid-column:1/-1"><p><b>${name} with symbols</b><br><small>c means cos and s means sin.</small></p>${mat(b?CS:T(CS),cl,'sym')}</div></div>`}
+function build(g){$('build').innerHTML=part(g,false)+part(g,true)+`<h2>Why the transpose works</h2><div class="m" style="grid-column:1/-1"><p><b>For a rotation matrix, the transpose is the inverse: C<sup>T</sup> = C<sup>−1</sup></b><br><small>Flipping the rows and columns undoes the turn. Multiply the two and you get the identity matrix, which changes nothing. This is not true for most other matrices.</small></p>
+ <div class="eq" style="flex-wrap:wrap"><span>C<sub>b</sub><sup>n</sup> C<sub>n</sub><sup>b</sup> =</span>${mat(Cbn(g),col)}${mat(T(Cbn(g)),row)}<span>=</span>${mat(mm(Cbn(g),T(Cbn(g))))}<span>= I</span></div></div>`}
+const I3=[[1,0,0],[0,1,0],[0,0,1]],MAP=[['mute','north'],['mute','east'],['mute','down']],BODY=[['x','x nose'],['y','y right'],['z','z belly']];
+// The outline round a set of points.
+const hull=p=>{p=p.slice().sort((m,k)=>m[0]-k[0]||m[1]-k[1]);const half=q=>{const h=[];for(const k of q){while(h.length>1){const [m,n]=h.slice(-2);if((n[0]-m[0])*(k[1]-m[1])-(n[1]-m[1])*(k[0]-m[0])>0)break;h.pop()}h.push(k)}h.pop();return h};return[...half(p),...half(p.reverse())]};
+// Draws one picture. Everything is given in map axes; R turns it into the axes that stay still in this picture.
+function scene(o){const C=mm(o.R,o.C),B=T(C),bp=v=>P(mul(C,v));segs=[];labs=[];
+ // Sunchaser in body axes (x forwards, y right, z down), sized from its CAD model at 200 mm to 1.
+ const toward=v=>-Math.cos(a)*Math.cos(e)*v[0]-Math.sin(a)*Math.cos(e)*v[1]-Math.sin(e)*v[2],tb=v=>toward(mul(C,v));
+ const raw=(q,f,st,w)=>`<polygon points="${q.join(' ')}" fill="var(--${f})" stroke="var(--${st})" stroke-width="${w}" stroke-linejoin="round"/>`,poly=(q,f,st=f,w=.6)=>raw(q.map(bp),f,st,w);
+ const rod=(m,q,c,w,cap='round')=>{m=bp(m);q=bp(q);return`<line x1="${m[0]}" y1="${m[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="${cap}"/>`};
+ const above=tb([0,0,-1])>0,stack=k=>(above?k:k.reverse()).join('');
+ // A short upright cylinder: its outline, then the end that faces the viewer.
+ const drum=(x,y,rad,z0,z1,f,g)=>{const ring=z=>Array.from({length:28},(_,k)=>bp([x+rad*Math.cos(k*Math.PI/14),y+rad*Math.sin(k*Math.PI/14),z]));return raw(hull([...ring(z0),...ring(z1)]),f,'edge',1)+raw(ring(above?z1:z0),g,'edge',.8)};
+ // i is 1 at the front, j is 1 on the right. Each arm, guard, motor and propeller is stacked bottom to top.
+ const rotor=(i,j)=>{const x=.363*i,y=.4325*j,d=i*j;
+  const blades=[0,1,2].map(k=>{const t=k*2*Math.PI/3+(i>0?.35:.9)*j,c=Math.cos(t),q=Math.sin(t),R=[0,.08,.2,.35,.5,.65,.8,.9,.96,1],W=[.02,.024,.036,.044,.044,.039,.031,.023,.014,.003],at=(m,h)=>{const u=.325*m,v=d*(.03*Math.sin(m*3)-.028*m*m*m+h);return[x+u*c-v*q,y+u*q+v*c,-.065]};
+   return poly([...R.map((m,n)=>at(m,W[n])),...R.map((m,n)=>at(m,-W[n])).reverse()],'prop','propedge',.7)}).join('');
+  return stack([rod([.075*i,.1*j,.062],[x,y,.062],'arm',7,'butt'),drum(x,y,.1,.085,-.02,'guard','guard'),drum(x,y,.072,-.02,-.05,'motor','motor'),blades+drum(x,y,.03,-.05,-.075,'prop','motor')])};
+ const side=j=>(tb([1,0,0])>0?[-1,1]:[1,-1]).map(i=>rotor(i,j)).join(''),near=tb([0,1,0])>0?1:-1;
+ // Body: a slim white shell, wider over the middle. Only the sides facing the viewer are drawn.
+ const half=[[.445,.072],[.43,.086],[.33,.092],[.235,.093],[.195,.128],[.16,.134],[-.15,.134],[-.185,.128],[-.225,.097],[-.385,.092],[-.4,.08]],rim=[...half,...half.map(([x,y])=>[x,-y]).reverse()],Z=-.0925,B0=.08;
+ const wall=(k,m,z0,z1,f)=>poly([[...k,z0],[...m,z0],[...m,z1],[...k,z1]],f);
+ let body=rim.map((k,i)=>[k,rim[(i+1)%rim.length]]).filter(([k,m])=>tb([m[1]-k[1],k[0]-m[0],0])>0).sort((g,h)=>tb([(g[0][0]+g[1][0])/2,(g[0][1]+g[1][1])/2,0])-tb([(h[0][0]+h[1][0])/2,(h[0][1]+h[1][1])/2,0])).map(([k,m])=>{const x=(k[0]+m[0])/2,front=x>.44;
+  if(front)return wall(k,m,Z,B0,'cap')+wall(k,m,Z,-.06,'x')+wall(k,m,.045,B0,'x')+poly(Array.from({length:24},(_,n)=>[.446,.04*Math.cos(n*Math.PI/12),-.008+.04*Math.sin(n*Math.PI/12)]),'motor','side',1.4);
+  return wall(k,m,Z,B0,'side')+(x>.33?wall(k,m,Z,-.07,'x')+wall(k,m,.045,B0,'x'):'')}).join('')+poly(rim.map(k=>[...k,above?Z:B0]),above?'shell':'arm','edge',1.2);
+ if(above)body+=poly([[.33,.092],[.43,.086],[.445,.072],[.445,-.072],[.43,-.086],[.33,-.092]].map(k=>[...k,Z]),'x')+`<polygon points="${[[.17,0],[.05,.075],[.05,.026],[-.12,.026],[-.12,-.026],[.05,-.026],[.05,-.075]].map(k=>bp([...k,Z])).join(' ')}" fill="#111"/>`;
+ const drone=side(-near);body+=side(near);
+ // An arrow starts where it leaves the body. If it points away from the viewer, the body hides its start.
+ let under='',over='';const put=(v,c,w,t)=>{const u=mul(B,v),x=o.faint?0:Math.min(1,...[.445,.134,.09].map((k,i)=>k/Math.max(1e-9,Math.abs(u[i])))),g=arrow(v,c,w,t,x);if(toward(v)>1e-9)over+=g;else under+=g};
+ for(const [v,c,w,t] of o.arrows)put(mul(o.R,v),c,w,t);
+ let q=[0,0,0];o.path.forEach(([p,c])=>{p=mul(o.R,p);under+=ln(P(q),P(p),c,2.2,'2 4');segs.push([P(q),P(p)]);q=p});
+ return(o.faint?`<g opacity=".3">${drone+body}</g>${under+over}`:drone+under+body+over)+labels(o)}
+// Dotted path from the centre to the arrow tip, along the rows of A.
+const along=(v,A,cs)=>{let q=[0,0,0];return mul(A,v).map((k,i)=>[q=q.map((c,j)=>c+k*A[i][j]),cs[i]])};
+const mapAx=[[1.45,0,0],[0,1.45,0],[0,0,1.35]].map((v,i)=>[v,'mute',1.5,MAP[i][1]]);
+function draw(g,msg){cur=g;const C=Cbn(g),B=T(C),v=vec[mode],w=mul(mode==='b'?C:B,v),len=Math.hypot(...v),k=len?1.15/len:0,tip=(mode==='b'?w:v).map(x=>x*k);
+ const o={C,arrows:[...mapAx,...B.map((r,i)=>[r,BODY[i][0],2.6,BODY[i][1]]),[tip,'v',4,'']],path:along(tip,mode==='b'?I3:B,mode==='b'?['v','v','v']:['x','y','z'])};
+ $('s').innerHTML=scene({...o,R:I3,cube:true,key:'s'});cube();
+ $('att').innerHTML=attitude(g);steps();
+ $('mats').innerHTML=`<div class="m ${mode==='b'?'on':''}"><p><b>C<sub>b</sub><sup>n</sup>: body to map</b><br><small>Each <b>column</b> is a body axis, written in map numbers.</small></p>${mat(C,col)}</div>
+ <div class="m ${mode==='n'?'on':''}"><p><b>C<sub>n</sub><sup>b</sup>: map to body</b><br><small>Same numbers, but each body axis is now a <b>row</b>.</small></p>${mat(B,row)}</div>
+ <div class="m link"><p class="big"><span class="nb">C<sub>b</sub><sup>n</sup> = (C<sub>n</sub><sup>b</sup>)<sup>T</sup></span> &nbsp;and&nbsp; <span class="nb">C<sub>n</sub><sup>b</sup> = (C<sub>b</sub><sup>n</sup>)<sup>T</sup></span></p>Each matrix is the transpose of the other. Match the colours: the blue column in one is the blue row in the other. So once you have one, swap its rows and columns to get the other.</div>`;
+ const V=u=>u.map(k=>[k]),nb=['forwards','right','belly'],nn=['north','east','down'],b=mode==='b';
+ $('vzero').innerHTML=`Reset v<sup>${b?'b':'n'}</sup> to 0`;$('vt').innerHTML=b?'<b>Enter v<sup>b</sup></b>, in body axes<br><small>The answer v<sup>n</sup> is in map axes.</small>':'<b>Enter v<sup>n</sup></b>, in map axes<br><small>The answer v<sup>b</sup> is in body axes.</small>';
+ [0,1,2].forEach(i=>$('l'+i).textContent=(b?nb:nn)[i]);
+ $('res').innerHTML=`<span>v<sup>${b?'n':'b'}</sup> =</span>${mat(V(w),i=>b?'V':'XYZ'[i])}<small>${(b?nn:nb).join('<br>')}</small><small style="margin-left:auto">length ${n(len)}<br>before and after</small>`;
+ build(g);
+ ['psi','the','phi'].forEach((i,k)=>{if(document.activeElement!==$(i+'o'))$(i+'o').value=run_off()?g[k]:Math.round(g[k]*10)/10;if(run_off())$(i).value=g[k];const w=$(i);w.style.setProperty('--p',(w.value-w.min)/(w.max-w.min))});
+ if(msg&&$('say').textContent!==msg)$('say').textContent=msg}
+const deg=x=>+Math.abs(x).toFixed(1)+'°';
+function attitude([p,t,f]){const N=['north','east','south','west'],y=((p%360)+360)%360,i=Math.floor(y/90)%4,r=y-i*90,c=(k,w)=>`<span class="${k}">${w}</span>`;
+ const nose=Math.abs(t)===90?c('Y',`straight ${t>0?'up':'down'}`):c('Z',r?`${deg(r)} from ${N[i]} towards ${N[(i+1)%4]}`:N[i])+', '+c('Y',t?`${deg(t)} ${t>0?'up':'down'}`:'level');
+ const roll=!f?'no roll':Math.abs(f)===180?'rolled right over, upside down':`rolled ${deg(f)}, ${f>0?'right':'left'} side down${Math.abs(f)>90?' (its top faces the ground)':''}`;
+ return`<b>In plain words:</b> nose points ${nose}; ${c('X',roll)}.`}
+// Step through the matrices. The arrow never moves; only the axes it is measured along change.
+let stage=0,pos=0,sid=0,seen='';
+function steps(){const now=[goal,mode,vec[mode],stage,pos,a,e,innerWidth].join();if(now===seen)return;seen=now;
+ const g=tgt(),b=mode==='b',lv=s=>b?3-s:s,C=Cbn(g),poseAt=s=>T(Cbn(g.map((x,i)=>x*Math.max(0,Math.min(1,lv(s)-i))))),v=vec[mode],vm=b?mul(C,v):v,len=Math.hypot(...v),tip=vm.map(x=>len?x*1.15/len:0);
+ const A=poseAt(pos),k=lv(stage),nm=k===0?['north','east','down']:k===3?['x nose','y right','z belly']:['x','y','z'];
+ $('stp').innerHTML=scene({C,R:I3,faint:true,key:'t'+k,arrows:[...A.map((r,i)=>[r.map(x=>x*1.3),'xyz'[i],2.6,nm[i]]),[tip,'v',4,'']],path:along(tip,A,['x','y','z'])});
+ const sym=i=>`R<sub>${'ψθφ'[i]}</sub>${b?'<sup>T</sup>':''}`,order=b?[0,1,2]:[2,1,0],who=stage?(b?3-stage:stage-1):-1,used=i=>b?i>=3-stage:i<stage;
+ $('sq').innerHTML=`v<sup>${b?'n':'b'}</sup> = `+order.map(i=>`<span class="${i===who?'now':used(i)?'off':''}">${sym(i)}</span>`).join(' ')+` <span class="${stage?'off':'now'}">v<sup>${b?'b':'n'}</sup></span>`;
+ const ax=['the map axes: north, east and down','the axes after the yaw only','the axes after the yaw and pitch','the drone’s own axes: nose, right and belly'][k];
+ const text=stage?`<p><b>Matrix ${stage} of 3: ${sym(who)}, for ${['yaw','pitch','roll'][who]}.</b> ${b?`It takes the ${['yaw','pitch','roll'][who]} back out.`:''}</p><p>The arrow has not moved. Its numbers are now measured along ${ax}.${stage===3?` This is your answer, v<sup>${b?'n':'b'}</sup>.`:''}</p>`:`<p><b>Start: your vector, v<sup>${b?'b':'n'}</sup>.</b></p><p>It is measured along ${ax}. The matrix next to the vector acts first.</p>`;
+ if($('stx').dataset.t!==text){$('stx').dataset.t=text;$('stx').innerHTML=text}
+ const val=s=>mul(poseAt(s),vm),V=u=>mat(u.map(x=>[x]),i=>'XYZ'[i]);
+ if(!stage){$('snum').innerHTML=V(v);}
+ else{const R=RN(g)[who],M=b?T(R):R,u=val(stage-1),z=val(stage);$('snum').innerHTML=mat(M)+V(u)+`<span class="eq">=${V(z)}</span>`;
+  }
+ $('sback').disabled=!stage;$('snext').textContent=stage===3?'Start again':'Next matrix'}
+function goStage(s){stage=s;const id=++sid,from=pos,t0=performance.now(),L=matchMedia('(prefers-reduced-motion:reduce)').matches||s===0&&from===3?0:600;
+ (function f(){if(id!==sid)return;const u=L?Math.min(1,(performance.now()-t0)/L):1;pos=from+(s-from)*u*u*(3-2*u);steps();if(u<1)requestAnimationFrame(f)})()}
+$('snext').onclick=()=>goStage(stage===3?0:stage+1);$('sback').onclick=()=>{goStage(stage-1);if(!stage)$('snext').focus()};
+const rest=()=>vec[mode].every(k=>k===0)?'The vector is 0, so there is no thick arrow. Type a number to see one.':mode==='b'?'Thick arrow: your velocity. Dotted path: how far it goes north, east and down.':'Thick arrow: your map vector. Dotted path: how much of it lies along the nose, right side and belly.';
+function run_off(){return $('play').textContent!=='Stop'}
+function stop(){run++;active=-1;$('play').textContent='Play the three turns'}
+$('play').onclick=()=>{if($('play').textContent==='Stop'){stop();draw(tgt(),rest());return}
+ const id=++run,t=tgt(),t0=performance.now(),S=2200,W=900;$('play').textContent='Stop';
+ const words=['1st: yaw. Turn about z.','2nd: pitch. Turn about the new y, its right side.','3rd: roll. Turn about the new x, the nose.'];
+ (function f(now){if(id!==run)return;const k=Math.max(0,now-t0-W);const i=Math.min(2,Math.floor(k/(S+W))),u=Math.min(1,(k-i*(S+W))/S),s=u*u*(3-2*u);
+  active=now-t0<W?-1:i;draw(t.map((x,j)=>j<i?x:j===i?x*s:0),now-t0<W?'Start: the drone is lined up with the map.':words[i]);
+  if(i===2&&k>=2*(S+W)+S+W){stop();draw(t,rest())}else requestAnimationFrame(f)})(t0)};
+['psi','the','phi'].forEach((i,k)=>{const lim=i==='the'?90:180,go=x=>{stop();goal[k]=x;$(i).value=x;draw(tgt(),rest())};
+ $(i).oninput=()=>go(+$(i).value);$(i+'o').oninput=()=>{const x=$(i+'o').valueAsNumber;const ok=Math.abs(x)<=lim;$('aerr').textContent=ok||Number.isNaN(x)?'':`Not used: ${['yaw','pitch','roll'][k]} must be between −${lim}° and ${lim}°.`;if(ok)go(x)};$(i+'r').onclick=()=>go(0);$(i+'o').onblur=()=>{$('aerr').textContent='';draw(cur,'')}});
+$('zero').onclick=()=>{stop();goal.fill(0);draw(tgt(),rest())};
+const fill=()=>[0,1,2].forEach(i=>$('v'+i).value=vec[mode][i]);
+[0,1,2].forEach(i=>$('v'+i).oninput=()=>{const x=[0,1,2].map(j=>$('v'+j).valueAsNumber);if(x.some(k=>!Number.isFinite(k))){$('err').textContent='Enter a number in all three boxes.';return}$('err').textContent='';vec[mode]=x;draw(cur,run_off()?rest():'')});
+$('vzero').onclick=()=>{vec[mode]=[0,0,0];$('err').textContent='';fill();draw(cur,run_off()?rest():'')};
+const set=m=>{if(m!==mode){sid++;stage=pos=0}mode=m;$('err').textContent='';fill();$('mb').setAttribute('aria-pressed',m==='b');$('mn').setAttribute('aria-pressed',m==='n');const p=$('play').textContent==='Stop';draw(p?cur:tgt(),p?'':rest())};
+// View cube: each face is named after the side you look from. [name, outward, right, up, turn, tilt]
+const faces=[['UP',[0,0,-1],[0,1,0],[1,0,0],0,90],['DOWN',[0,0,1],[0,1,0],[-1,0,0],0,-90],['SOUTH',[-1,0,0],[0,1,0],[0,0,-1],0,0],['NORTH',[1,0,0],[0,-1,0],[0,0,-1],180,0],['EAST',[0,1,0],[1,0,0],[0,0,-1],-90,0],['WEST',[0,-1,0],[-1,0,0],[0,0,-1],90,0]];
+$('cube').innerHTML=faces.map(([t],i)=>`<g data-f="${i}" role="button" tabindex="0" aria-label="Look from ${{UP:'above',DOWN:'below'}[t]||'the '+t.toLowerCase()}"><polygon/><text y="4.2">${t}</text></g>`).join('');
+function cube(){const S=27,pr=v=>[S*(-Math.sin(a)*v[0]+Math.cos(a)*v[1]),-S*((Math.cos(a)*v[0]+Math.sin(a)*v[1])*Math.sin(e)-v[2]*Math.cos(e))];
+ faces.forEach(([,o,x,y],i)=>{const g=$('cube').children[i],d=-Math.cos(a)*Math.cos(e)*o[0]-Math.sin(a)*Math.cos(e)*o[1]-Math.sin(e)*o[2],O=pr(o),X=pr(x),Y=pr(y);
+  g.style.display=d>.02?'':'none';g.setAttribute('aria-pressed',d>.9999);
+  g.firstChild.setAttribute('points',[[1,1],[-1,1],[-1,-1],[1,-1]].map(([m,n])=>[52+O[0]+m*X[0]+n*Y[0],52+O[1]+m*X[1]+n*Y[1]]).join(' '));
+  g.lastChild.setAttribute('transform',`matrix(${[X[0]/S,X[1]/S,-Y[0]/S,-Y[1]/S,52+O[0],52+O[1]].join(' ')})`)})}
+let fly=0;const look=(x,y)=>{a=x*D;e=Math.max(-90,Math.min(90,y))*D;draw(cur,'')};
+// Glide to a view, turning the shorter way round.
+const glide=(x,y)=>{const id=++fly,x0=a/D,y0=e/D,dx=((x-x0)%360+540)%360-180,t0=performance.now(),T=matchMedia('(prefers-reduced-motion:reduce)').matches?0:350;
+ (function f(){if(id!==fly)return;const u=T?Math.min(1,(performance.now()-t0)/T):1,k=u*u*(3-2*u);if(u<1){look(x0+dx*k,y0+(y-y0)*k);requestAnimationFrame(f)}else look(x,y)})()};
+$('home').onclick=()=>glide(-32,27);
+let drag=null;
+for(const sv of [$('s'),$('cube')]){
+ sv.onpointerdown=v=>{fly++;const g=v.target.closest('[data-f]');drag={x:v.clientX,y:v.clientY,a:a/D,e:e/D,f:g&&g.dataset.f,moved:false};try{sv.setPointerCapture(v.pointerId)}catch{}sv.style.cursor='grabbing'};
+ sv.onpointermove=v=>{if(!drag)return;const x=v.clientX-drag.x,y=v.clientY-drag.y;if(Math.hypot(x,y)>4)drag.moved=true;if(drag.moved)look(drag.a-x*.5,drag.e+y*.5)};
+ sv.onpointerup=()=>{const d=drag;drag=null;sv.style.cursor='';if(d&&d.f&&!d.moved)glide(faces[d.f][4],faces[d.f][5])};
+ sv.onpointercancel=()=>{drag=null;sv.style.cursor=''};
+ sv.onkeydown=v=>{const k={ArrowLeft:[5,0],ArrowRight:[-5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[v.key],g=v.target.closest('[data-f]');if(k){v.preventDefault();fly++;look(a/D+k[0],e/D+k[1])}else if(g&&(v.key==='Enter'||v.key===' ')){v.preventDefault();glide(faces[g.dataset.f][4],faces[g.dataset.f][5])}}}
+$('mb').onclick=()=>set('b');$('mn').onclick=()=>set('n');fill();draw(tgt(),rest());
+if(document.fullscreenEnabled){const f=$('fs');f.hidden=false;f.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+ document.addEventListener('fullscreenchange',()=>f.textContent=document.fullscreenElement?'✕ Exit full screen':'⛶ Full screen')}
+// Redraw on resize, since label sizes depend on the width.
+addEventListener('resize',()=>draw(cur,''));
+// Tell the project page how tall the app is, so its frame fits (assets/js/main.js).
+// Once the frame fits, drop its scrollbar.
+if(parent!==window){const h=()=>{const H=document.body.getBoundingClientRect().height;document.documentElement.classList.toggle('fits',innerHeight>=Math.floor(H));parent.postMessage({type:'app-embed:height',height:H},location.origin)};
+ new ResizeObserver(h).observe(document.body);addEventListener('load',h);addEventListener('resize',h)}
+</script></body></html>
