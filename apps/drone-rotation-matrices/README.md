@@ -1,4 +1,4 @@
-# Drone Rotation Matrices
+# Master Rotation Matrices
 
 One self-contained page (`index.html`, no build step) that turns a 3D drone through yaw, pitch and roll and shows both rotation matrices. Embedded on `/projects/drone-rotation-matrices/`.
 
