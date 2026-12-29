@@ -81,7 +81,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 <div class="vin"><label for="v0"><span id="l0"></span><input id="v0" type="number" step="any"></label><label for="v1"><span id="l1"></span><input id="v1" type="number" step="any"></label><label for="v2"><span id="l2"></span><input id="v2" type="number" step="any"></label></div>
 <div style="text-align:right;margin-bottom:8px"><button id="vzero"></button></div><p id="err" aria-live="polite"></p><div id="res" class="eq"></div></div></div></div>
 <h2>Follow your vector, one matrix at a time</h2>
-<div class="cols" style="margin-top:0"><div class="scene"><svg id="stp" tabindex="0" viewBox="0 0 480 390" role="img" aria-label="Your vector as a thick arrow, with the axes it is being measured along. Drag, or use the arrow keys, to change the view."></svg></div>
+<div class="cols" style="margin-top:0"><div class="scene"><svg id="stp" tabindex="0" viewBox="0 0 480 390" role="img" aria-label="Your vector as an arrow labelled vector v, with the axes it is being measured along. Drag, or use the arrow keys, to change the view."></svg></div>
 <div class="side"><p id="sq" class="big"></p><div id="stx" aria-live="polite"></div><div id="snum" class="eq" style="flex-wrap:wrap"></div>
 
 <div class="row" style="margin-top:12px"><button id="sback">Back</button><button id="snext" class="pri">Next matrix</button></div></div></div>
@@ -167,7 +167,7 @@ function scene(o){const C=mm(o.R,o.C),B=T(C),bp=v=>P(mul(C,v));segs=[];labs=[];
 const along=(v,A,cs)=>{let q=[0,0,0];return mul(A,v).map((k,i)=>[q=q.map((c,j)=>c+k*A[i][j]),cs[i]])};
 const mapAx=[[1.45,0,0],[0,1.45,0],[0,0,1.35]].map((v,i)=>[v,'mute',1.5,MAP[i][1]]);
 function draw(g,msg){cur=g;const C=Cbn(g),B=T(C),v=vec[mode],w=mul(mode==='b'?C:B,v),len=Math.hypot(...v),k=len?1.15/len:0,tip=(mode==='b'?w:v).map(x=>x*k);
- const o={C,arrows:[...mapAx,...B.map((r,i)=>[r,BODY[i][0],2.6,BODY[i][1]]),[tip,'v',4,'']],path:along(tip,mode==='b'?I3:B,mode==='b'?['v','v','v']:['x','y','z'])};
+ const o={C,arrows:[...mapAx,...B.map((r,i)=>[r,BODY[i][0],2.6,BODY[i][1]]),...(len?[[tip,'v',2.6,'vector v']]:[])],path:along(tip,mode==='b'?I3:B,mode==='b'?['v','v','v']:['x','y','z'])};
  $('s').innerHTML=scene({...o,R:I3,cube:true,key:'s'});cube();
  $('att').innerHTML=attitude(g);steps();
  $('mats').innerHTML=`<div class="m ${mode==='b'?'on':''}"><p><b>C<sub>b</sub><sup>n</sup>: body to map</b><br><small>Each <b>column</b> is a body axis, written in map numbers.</small></p>${mat(C,col)}</div>
@@ -190,7 +190,7 @@ let stage=0,pos=0,sid=0,seen='';
 function steps(){const now=[goal,mode,vec[mode],stage,pos,a,e,innerWidth].join();if(now===seen)return;seen=now;
  const g=tgt(),b=mode==='b',lv=s=>b?3-s:s,C=Cbn(g),poseAt=s=>T(Cbn(g.map((x,i)=>x*Math.max(0,Math.min(1,lv(s)-i))))),v=vec[mode],vm=b?mul(C,v):v,len=Math.hypot(...v),tip=vm.map(x=>len?x*1.15/len:0);
  const A=poseAt(pos),k=lv(stage),nm=k===0?['north','east','down']:k===3?['x nose','y right','z belly']:['x','y','z'];
- $('stp').innerHTML=scene({C,R:I3,faint:true,key:'t'+k,arrows:[...A.map((r,i)=>[r.map(x=>x*1.3),'xyz'[i],2.6,nm[i]]),[tip,'v',4,'']],path:along(tip,A,['x','y','z'])});
+ $('stp').innerHTML=scene({C,R:I3,faint:true,key:'t'+k,arrows:[...A.map((r,i)=>[r.map(x=>x*1.3),'xyz'[i],2.6,nm[i]]),...(len?[[tip,'v',2.6,'vector v']]:[])],path:along(tip,A,['x','y','z'])});
  const sym=i=>`R<sub>${'ψθφ'[i]}</sub>${b?'<sup>T</sup>':''}`,order=b?[0,1,2]:[2,1,0],who=stage?(b?3-stage:stage-1):-1,used=i=>b?i>=3-stage:i<stage;
  $('sq').innerHTML=`v<sup>${b?'n':'b'}</sup> = `+order.map(i=>`<span class="${i===who?'now':used(i)?'off':''}">${sym(i)}</span>`).join(' ')+` <span class="${stage?'off':'now'}">v<sup>${b?'b':'n'}</sup></span>`;
  const ax=['the map axes: north, east and down','the axes after the yaw only','the axes after the yaw and pitch','the drone’s own axes: nose, right and belly'][k];
@@ -204,7 +204,7 @@ function steps(){const now=[goal,mode,vec[mode],stage,pos,a,e,innerWidth].join()
 function goStage(s){stage=s;const id=++sid,from=pos,t0=performance.now(),L=matchMedia('(prefers-reduced-motion:reduce)').matches||s===0&&from===3?0:600;
  (function f(){if(id!==sid)return;const u=L?Math.min(1,(performance.now()-t0)/L):1;pos=from+(s-from)*u*u*(3-2*u);steps();if(u<1)requestAnimationFrame(f)})()}
 $('snext').onclick=()=>goStage(stage===3?0:stage+1);$('sback').onclick=()=>{goStage(stage-1);if(!stage)$('snext').focus()};
-const rest=()=>vec[mode].every(k=>k===0)?'The vector is 0, so there is no thick arrow. Type a number to see one.':mode==='b'?'Thick arrow: your velocity. Dotted path: how far it goes north, east and down.':'Thick arrow: your map vector. Dotted path: how much of it lies along the nose, right side and belly.';
+const rest=()=>vec[mode].every(k=>k===0)?'The vector is 0, so there is no arrow. Type a number to see one.':mode==='b'?'Vector v: your velocity. Dotted path: how far it goes north, east and down.':'Vector v: your map vector. Dotted path: how much of it lies along the nose, right side and belly.';
 function run_off(){return $('play').textContent!=='Stop'}
 function stop(){run++;active=-1;$('play').textContent='Play the three turns'}
 $('play').onclick=()=>{if($('play').textContent==='Stop'){stop();draw(tgt(),rest());return}
