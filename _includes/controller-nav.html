@@ -1,0 +1,4 @@
+<nav class="controller-nav" aria-label="Kinematic motion controllers">
+  <a href="{{ '/projects/robot-point-control/' | relative_url }}"{% unless page.pose_control %} aria-current="page"{% endunless %}>Point Control</a>
+  <a href="{{ '/projects/robot-point-control/pose-control/' | relative_url }}"{% if page.pose_control %} aria-current="page"{% endif %}>Pose Control</a>
+</nav>

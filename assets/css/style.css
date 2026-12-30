@@ -173,11 +173,13 @@ button:focus-visible {
 
 /* The same raked stripe marks the current page and tab */
 .site-nav a,
+.controller-nav a,
 .quad-tabs button {
   position: relative;
 }
 
 .site-nav a.active::after,
+.controller-nav a[aria-current]::after,
 .quad-tabs:not(.quad-tabs-heading) button[aria-selected="true"]::after {
   content: "";
   position: absolute;
@@ -888,6 +890,7 @@ a.lightbox-trigger {
 .download-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .download-row .download-all { margin-bottom: 0.5rem; }
 
+.controller-nav,
 .quad-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -895,6 +898,7 @@ a.lightbox-trigger {
   margin: 0 0 1.75rem;
   border-bottom: 1px solid var(--border);
 }
+.controller-nav a,
 .quad-tabs button {
   margin-bottom: -1px;
   padding: 0.6rem 0;
@@ -906,6 +910,8 @@ a.lightbox-trigger {
   cursor: pointer;
   transition: color 0.15s ease;
 }
+.controller-nav a { text-decoration: none; }
+.controller-nav a:hover, .controller-nav a[aria-current],
 .quad-tabs button:hover { color: var(--text); }
 .quad-tabs button[aria-selected="true"] {
   color: var(--text);
