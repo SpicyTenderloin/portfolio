@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Point Control | Julian Williams</title>
+<meta name="description" content="Steer a simulated robot towards a target and follow the calculations for each change in position and heading.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<script>
+(()=>{
+ const root=document.documentElement,system=matchMedia('(prefers-color-scheme: dark)');
+ let host=null;
+ try{if(parent!==window)host=parent.document.documentElement}catch{}
+ function theme(){
+   let saved;
+   try{saved=localStorage.getItem('theme')}catch{}
+   root.dataset.theme=host?(host.dataset.theme||'light'):(saved||(system.matches?'dark':'light'));
+ }
+ theme();
+ if(host){root.classList.add('embedded');new MutationObserver(theme).observe(host,{attributes:true,attributeFilter:['data-theme']})}
+ addEventListener('storage',theme);system.addEventListener('change',theme);
+})();
+</script>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#12141e;--mute:#565d72;--line:#dde0e9;--soft:#f5f6fa;--navy:#00769a;--xt:#00769a;--yt:#d3145a;--zt:#007a6d}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d16;--ink:#eceef4;--mute:#9ba3b5;--line:#282d3d;--soft:#131622;--navy:#20bce8;--xt:#20bce8;--yt:#ff5c9a;--zt:#00bca8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Archivo Variable",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1136px;margin:auto;padding:18px 24px 26px}
+header,.readout,.resetrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{flex-wrap:wrap;row-gap:0}
+h1{font-size:clamp(21px,4vw,30px);line-height:1.2;letter-spacing:-.035em;margin:0}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:5px 0 14px}
+.tools{display:flex;gap:8px;align-items:center}
+.tools a,.tools button{border:1px solid var(--line);border-radius:8px;color:var(--mute);background:var(--bg);font:inherit;font-size:14px;padding:6px 10px;text-decoration:none}
+.tools a:hover{border-color:var(--navy)}
+html:not(.embedded) #rs-own,.embedded:fullscreen #rs-own,[hidden]{display:none!important}
+.embedded header{display:none}.embedded main{padding:8px}
+html:fullscreen{background:var(--bg);overflow:auto}
+html:fullscreen main{padding:16px}
+button,input{font:inherit;font-variant-numeric:tabular-nums;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+button,summary{cursor:pointer;font-weight:550}
+button{padding:7px 12px;font-size:14px;white-space:nowrap}
+button:disabled{opacity:.46;cursor:default}
+button:not(:disabled):hover{border-color:var(--navy)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--yt);outline-offset:2px}
+.btn-primary{background:var(--navy);color:var(--bg);border-color:var(--navy);font-weight:600}
+#robot-demo{container-type:inline-size;font-variant-numeric:tabular-nums;--sight:color-mix(in srgb,var(--xt) 78%,var(--ink));--nose:color-mix(in srgb,var(--yt) 76%,var(--ink));--trail:color-mix(in srgb,var(--zt) 78%,var(--ink))}
+.workbench{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:34px;align-items:start}
+.readout{min-height:28px;margin-bottom:8px;flex-wrap:wrap}
+.readout strong{font-size:18px;font-weight:600}
+#rs-time,#rs-interval,.minor{color:var(--mute);font-size:13px}
+#rs-time{font-size:15px}
+#rs-map{display:block;width:100%;font-size:12px;background:var(--soft);border-radius:10px;user-select:none;-webkit-user-select:none}
+#rs-map [data-drag]{cursor:grab;touch-action:none}
+#rs-map.dragging,#rs-map.dragging *{cursor:grabbing}
+.legend{display:flex;gap:5px 18px;flex-wrap:wrap;justify-content:center;margin:9px 0 13px;font-size:13px;font-weight:500}
+.mark{color:var(--nose)}
+.viz-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.viz-row button{padding-inline:4px}
+.strip{height:3px;background:var(--line);margin-top:9px;border-radius:3px;overflow:hidden}
+.strip div{background:var(--sight);height:100%}
+.pose{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:10px 0}
+#rs-status{font-size:13px;color:var(--mute)}
+#rs-now{display:flex;flex-wrap:wrap;gap:4px 15px;font-size:17px}
+.settings{padding-top:13px;border-top:1px solid var(--line)}
+.settings summary{font-size:16px;font-weight:600}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:10px 0}
+.inputs label{display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;min-width:0}
+.inputs span{color:var(--mute);white-space:nowrap}
+.inputs sub,.inputs sup{font-size:.75em;line-height:0}
+input{width:100%;font-size:16px;padding:5px 9px;margin-top:3px}
+input:invalid{border-color:var(--yt)}
+#rs-invalid{color:var(--yt);font-size:14px}
+.resetrow{margin-top:12px}
+
+/* Each line reads across as variable, working and result. */
+.calcs{container-type:inline-size}
+.calcblock{border-top:1px solid var(--line);padding:12px 0}
+.calcblock:last-child{padding-bottom:0}
+.sectionname{display:flex;align-items:baseline;gap:10px;font-size:16px;font-weight:600;margin:0 0 8px}
+.sectionname span{color:var(--navy);font-size:14px}
+.results{display:grid;row-gap:6px;font-size:18px;line-height:1.25}
+.eq{display:grid;grid-template-columns:3.1em 1.4em minmax(0,1fr) minmax(7.9em,max-content);align-items:baseline;row-gap:2px}
+.eq + .eq:has(.formula){margin-top:5px}
+math,.equals{font-family:"Cambria Math","STIX Two Math",math,serif}
+math{font-size:inherit}
+.lhs{justify-self:end}
+.equals{grid-column:2;text-align:center;color:var(--mute)}
+.formula{grid-column:3/-1}
+.working{grid-column:3;display:flex;align-items:baseline;flex-wrap:wrap;gap:.25em .18em}
+.answer{grid-column:4;display:flex;align-items:baseline}
+.answer .equals{width:1.4em;flex:none}
+.answer b{font-size:16px;font-weight:600}
+.answer small{font-size:13px;font-weight:500}
+.answer.extra{color:var(--mute)}
+.answer.extra b{font-size:14px;font-weight:400}
+.results .note{font-size:15px;color:var(--mute)}
+@container(max-width:890px){
+ .workbench{grid-template-columns:minmax(0,1fr);gap:24px;max-width:630px;margin:auto}
+}
+@media(min-width:651px) and (max-width:938px){
+ main{max-width:678px}
+}
+@container(min-width:450px) and (max-width:530px){
+ .results{font-size:16px}
+ .answer b{font-size:15px}
+}
+@container(max-width:449px){
+ .results{font-size:17px;row-gap:9px}
+ .eq{grid-template-columns:2.9em 1.3em minmax(0,1fr)}
+ .answer{grid-column:2/-1}
+ .answer .equals{width:1.3em}
+ .answer b{font-size:15px}
+}
+@container(max-width:490px){
+ .inputs{gap:9px 7px}
+ .inputs label,.minor{font-size:12px}
+ .legend{gap:4px 10px;font-size:12px}
+ .viz-row{gap:5px}
+ .readout{gap:5px}
+}
+@container(max-width:340px){
+ .results{font-size:16px}
+ .long-range #rs-distance .eq:last-child .working,.long-range #rs-bearing .working{grid-column:1/-1;justify-self:start;max-width:100%}
+}
+@media(max-width:650px){
+ main{padding:16px 12px}
+ header{gap:6px}
+ .hint{font-size:13px}
+ button{font-size:13px;padding:7px 9px}
+ input{padding-inline:5px}
+}
+@media(pointer:coarse){button,input{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Robot Point Control</h1>
+ <button id="rs-mode" type="button">Dark mode</button>
+</header>
+<div class="toolbar">
+ <p class="hint">Drag the start, target or heading arrow. Step through the calculations or press Play.</p>
+ <div class="tools">
+  <a id="rs-own" href="./" target="_blank" rel="noopener">↗ Own tab</a>
+  <button type="button" id="rs-full" hidden>⛶ Full screen</button>
+ </div>
+</div>
+<div id="robot-demo">
+<div class="workbench">
+ <div>
+   <div class="readout"><strong id="rs-k">Step 0</strong><span id="rs-time">0.00 s</span></div>
+   <svg id="rs-map" role="img" aria-label="Robot on a metre grid with its travelled path, current heading and direction to the target">
+    <g id="rs-grid"></g>
+    <path id="rs-path" fill="none" stroke="var(--trail)" stroke-width="2.6" stroke-linejoin="round"/>
+    <path id="rs-dots" fill="none" stroke="var(--trail)" stroke-width="4.5" stroke-linecap="round"/>
+    <path id="rs-move" fill="none" stroke="var(--trail)" stroke-width="2.6"/>
+    <path id="rs-sight" fill="none" stroke="var(--sight)" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <path id="rs-wedge" fill="color-mix(in srgb,var(--nose) 15%, transparent)"/>
+    <path id="rs-turn" stroke="var(--nose)" fill="none" stroke-width="2"/>
+    <text id="rs-alpha" text-anchor="middle" fill="var(--nose)" font-size="16" font-weight="600"></text>
+    <g id="rs-start"><circle r="7" fill="var(--bg)" stroke="var(--trail)" stroke-width="2.5"/></g>
+    <g id="rs-bot">
+      <rect x="-13" y="-11" width="26" height="22" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
+      <rect x="-10" y="-15" width="18" height="5" rx="2" fill="var(--ink)"/>
+      <rect x="-10" y="10" width="18" height="5" rx="2" fill="var(--ink)"/>
+      <circle r="3.6" fill="var(--nose)"/>
+      <path id="rs-shaft" fill="none" stroke="var(--nose)" stroke-width="3.5"/>
+      <path id="rs-tip" fill="var(--nose)"/>
+    </g>
+    <g id="rs-goal" stroke="var(--sight)">
+      <circle id="rs-tol" fill="color-mix(in srgb,var(--sight) 9%,transparent)" stroke-dasharray="3 3"/>
+      <circle r="8" fill="none" stroke-width="2"/>
+      <circle r="3" fill="var(--sight)"/>
+    </g>
+    <g id="rs-heading" data-drag="h">
+      <title>Drag to set the initial heading</title>
+      <path id="rs-initial" d="M13 0 H49" stroke="var(--nose)" stroke-dasharray="4 3" stroke-width="2"/>
+      <path d="M47 -5 L57 0 L47 5 Z" fill="var(--nose)"/>
+      <circle cx="57" r="5" fill="var(--bg)" stroke="var(--nose)" stroke-width="2.5"/>
+      <circle cx="57" r="21" fill="transparent"/>
+    </g>
+    <circle data-drag="start" id="rs-grab" r="21" fill="transparent"><title>Drag the starting position</title></circle>
+    <g id="rs-finish" data-drag="goal">
+      <title>Drag the target</title>
+      <path id="rs-link" fill="none" stroke="var(--sight)" stroke-width="1.5"/>
+      <circle id="rs-offset" r="7" fill="var(--bg)" stroke="var(--sight)" stroke-width="2"/>
+      <circle r="21" fill="transparent"/>
+    </g>
+   </svg>
+   <div class="legend"><span style="color:var(--trail)">○ Start &amp; path</span><span class="mark">➜ Heading θ</span><span style="color:var(--sight)">◎ Target γ</span></div>
+   <div class="viz-row">
+     <button type="button" class="btn-primary" id="rs-next">Step +1</button>
+     <button type="button" id="rs-play">Play</button>
+     <button type="button" id="rs-back">Back</button>
+     <button type="button" id="rs-home" title="Rewind and keep your edits">To start</button>
+   </div>
+   <div class="strip"><div id="rs-progress"></div></div>
+   <div class="pose">
+     <div id="rs-status" role="status" aria-live="polite"></div>
+     <div id="rs-now"></div>
+   </div>
+   <details open class="settings">
+    <summary>Gains, timing and starting conditions</summary>
+    <div class="inputs">
+     <label><span>Turn k<sub>ω</sub> (s<sup>−1</sup>)</span><input aria-label="Turn gain per second" type="number" step="any" min="0" max="100" value="0.8" name="kw" required></label>
+     <label><span>Speed k<sub>ρ</sub> (s<sup>−1</sup>)</span><input aria-label="Speed gain per second" type="number" step="any" min="0" max="100" value="0.5" name="kr" required></label>
+     <label><span>Step Δt (s)</span><input aria-label="Step in seconds" type="number" step="any" min="0.001" max="30" value="0.1" name="dt" required></label>
+     <label><span>Start x (m)</span><input type="number" step="any" min="-10000" max="10000" value="1" name="x" required></label>
+     <label><span>Start y (m)</span><input type="number" step="any" min="-10000" max="10000" value="2" name="y" required></label>
+     <label><span>Heading θ<sub>0</sub> (°)</span><input type="number" step="any" min="-3600" max="3600" value="150" name="h" required></label>
+     <label><span>Target x<sup>*</sup> (m)</span><input type="number" step="any" min="-10000" max="10000" value="-2" name="tx" required></label>
+     <label><span>Target y<sup>*</sup> (m)</span><input type="number" step="any" min="-10000" max="10000" value="-1" name="ty" required></label>
+     <label><span>Stop radius (m)</span><input type="number" step="any" min="0.0001" max="10000" value="0.05" name="tol" required></label>
+    </div>
+    <div id="rs-invalid" role="alert"></div>
+    <div class="resetrow"><div class="minor">Edits start a new run at step 0.</div><button type="button" id="rs-reset" title="Restore all nine original values">Reset values</button></div>
+   </details>
+ </div>
+ <div class="calcs" id="rs-calcs">
+   <div class="readout"><strong id="rs-range"></strong><span id="rs-interval"></span></div>
+   <section class="calcblock"><h2 class="sectionname"><span>1</span>Distance to target</h2><div class="results" id="rs-distance"></div></section>
+   <section class="calcblock"><h2 class="sectionname"><span>2</span>Target bearing</h2><div class="results" id="rs-bearing"></div></section>
+   <section class="calcblock"><h2 class="sectionname"><span>3</span>Shortest turn</h2><div class="results" id="rs-error"></div></section>
+   <section class="calcblock"><h2 class="sectionname"><span>4</span>Speed and turn rate</h2><div class="results" id="rs-command"></div></section>
+   <section class="calcblock"><h2 class="sectionname"><span>5</span>Forward Euler</h2><div class="results" id="rs-euler"></div></section>
+ </div>
+</div>
+</div>
+</main>
+<script>
+(()=>{
+ const root=document.getElementById('robot-demo'), el=id=>root.querySelector('#rs-'+id);
+ const fields=Array.from(root.querySelectorAll('input[type=number]'));
+ const defaults=Object.fromEntries(fields.map(n=>[n.name,n.valueAsNumber]));
+ const modeButton=document.getElementById('rs-mode');
+ const modeLabel=()=>modeButton.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';
+ modeButton.onclick=()=>{const doc=document.documentElement;doc.dataset.theme=doc.dataset.theme==='dark'?'light':'dark';modeLabel()};
+ modeLabel();
+ new MutationObserver(modeLabel).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ const full=document.getElementById('rs-full');
+ if(document.fullscreenEnabled){
+   full.hidden=false;
+   full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+   document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'✕ Exit full screen':'⛶ Full screen');
+ }
+ if(document.documentElement.classList.contains('embedded')){
+   const reportHeight=()=>{
+     if(!document.fullscreenElement)parent.postMessage({type:'app-embed:height',height:document.body.getBoundingClientRect().height},location.origin);
+   };
+   new ResizeObserver(reportHeight).observe(document.body);
+   addEventListener('load',reportHeight);
+   document.addEventListener('fullscreenchange',reportHeight);
+ }
+ const set=(id,attrs)=>{for(const [key,v] of Object.entries(attrs))el(id).setAttribute(key,v)};
+ const txt=(id,s)=>{el(id).textContent=s}, html=(id,s)=>{el(id).innerHTML=s};
+ const rad=Math.PI/180, wrap=a=>{const v=((a%360)+360)%360;return v>180?v-360:v};
+ const fmt=(n,d=3)=>String(+n.toFixed(d)).replace('-','−');
+ const deg=n=>fmt(n)+'°', unit=(n,u)=>fmt(n,4)+' '+u;
+ const limit=10000, distMax=1e6;
+ let p,states,cmd,mode='idle',frac=0,prevTime=0,frame=0,coords,valid=true,drag=null;
+ function compute(s,c){
+   const dx=c.tx-s.x,dy=c.ty-s.y,rho=Math.hypot(dx,dy);
+   if(rho<=c.tol)return {dx,dy,rho,stop:true};
+   const g=Math.atan2(dy,dx)/rad,raw=g-s.h,a=wrap(raw);
+   const omega=c.kw*a,v=c.kr*rho*Math.cos(a*rad);
+   const sx=v*Math.cos(s.h*rad)*c.dt,sy=v*Math.sin(s.h*rad)*c.dt,sh=omega*c.dt;
+   return {dx,dy,rho,g,raw,a,omega,v,sx,sy,sh,next:{x:s.x+sx,y:s.y+sy,h:s.h+sh}};
+ }
+ const index=()=>states.length-1, here=()=>states[index()];
+ const overflow=()=>!cmd.stop && Math.max(Math.abs(cmd.next.x),Math.abs(cmd.next.y))>distMax;
+ const ended=()=>cmd.stop||index()>=limit||overflow();
+ const asPoint=(x,y)=>x+','+y;
+ function layout(){
+   const width=el('map').clientWidth;
+   if(!width)return;
+   const height=Math.min(360,Math.max(310,width*.9));
+   set('map',{height});
+   let xl=p.tx,xh=p.tx,yl=p.ty,yh=p.ty;
+   for(const q of states){xl=Math.min(xl,q.x);xh=Math.max(xh,q.x);yl=Math.min(yl,q.y);yh=Math.max(yh,q.y)}
+   if(frac>0&&!ended()){
+     const q=cmd.next;xl=Math.min(xl,q.x);xh=Math.max(xh,q.x);yl=Math.min(yl,q.y);yh=Math.max(yh,q.y)
+   }
+   const left=41,right=width-9,top=22,bottom=height-29;
+   const scale=drag?drag.scale:Math.max(.000001,Math.min((width-166)/Math.max(2,xh-xl),(height-163)/Math.max(2,yh-yl)));
+   const ox=drag?drag.ox:width/2+9-(xl+xh)*scale/2,oy=drag?drag.oy:height/2-3+(yl+yh)*scale/2;
+   const X=x=>ox+x*scale, Y=y=>oy-y*scale;
+   coords={X,Y,scale,ox,oy,width,height};
+   const span=scale>0?Math.max(55,10*String(Math.round(Math.max(Math.abs(xh),Math.abs(xl)))).length)/scale:1;
+   const unitStep=10**Math.floor(Math.log10(span)),tick=[1,2,2.5,5,10].find(v=>v*unitStep>=span)*unitStep;
+   let grid='';
+   function line(x,y,u,v,zero){
+     return '<path d="M'+asPoint(x,y)+' L'+asPoint(u,v)+'" stroke="'+(zero?'var(--mute)':'var(--line)')+'" opacity="'+(zero ? .68 : .88)+'"/>';
+   }
+   function label(x,y,t,anchor){
+     return '<text x="'+x+'" y="'+y+'" font-size="11" text-anchor="'+anchor+'" fill="var(--mute)">'+t+'</text>'
+   }
+   for(let i=Math.ceil((left-ox)/scale/tick);i<=Math.floor((right-ox)/scale/tick);i++){
+     const x=X(i*tick);grid+=line(x,top,x,bottom,i===0);
+     if(x<right-40)grid+=label(x,bottom+17,fmt(i*tick,5),'middle');
+   }
+   for(let i=Math.ceil((oy-bottom)/scale/tick);i<=Math.floor((oy-top)/scale/tick);i++){
+     const y=Y(i*tick);grid+=line(left,y,right,y,i===0);
+     const num=i*tick;grid+=label(left-6,y+4,Math.abs(num)>=1e5?num.toExponential(0):fmt(num,5),'end');
+   }
+   html('grid',grid+label(left,14,'y (m)','middle')+label(right,bottom+17,'x (m)','end'));
+   const pos=q=>asPoint(X(q.x),Y(q.y));
+   set('path',{d:states.length>1?'M'+states.map(pos).join(' L'):''});
+   set('dots',{d:states.filter((_,i)=>i%Math.max(1,Math.ceil(index()/180))===0).map(q=>'M'+pos(q)+'h.01').join(' ')});
+   set('start',{transform:'translate('+pos(states[0])+')'});
+   const bx=X(p.x),by=Y(p.y),gx=X(p.tx),gy=Y(p.ty);
+   set('grab',{cx:bx,cy:by});
+   set('heading',{transform:'translate('+bx+','+by+') rotate('+(-p.h)+')'});
+   set('initial',{'stroke-dasharray':index()||frac?'4 3':'none'});
+   const hx=bx+57*Math.cos(p.h*rad),hy=by-57*Math.sin(p.h*rad);
+   let dx=0,dy=0;
+   if(Math.min(Math.hypot(gx-bx,gy-by),Math.hypot(gx-hx,gy-hy))<39){
+      for(const [a,b] of [[0,-46],[0,46],[46,0],[-46,0]]){
+        if(gx+a>15&&gx+a<width-15&&gy+b>15&&gy+b<height-15&&Math.hypot(gx+a-bx,gy+b-by)>39&&Math.hypot(gx+a-hx,gy+b-hy)>39){dx=a;dy=b;break}
+      }
+   }
+   set('finish',{transform:'translate('+(gx+dx)+','+(gy+dy)+')'});
+   set('offset',{visibility:dx||dy?'visible':'hidden'});
+   set('link',{d:dx||dy?'M0 0 L'+(-dx)+' '+(-dy):''});
+   set('goal',{transform:'translate('+asPoint(X(p.tx),Y(p.ty))+')'});
+   set('tol',{r:Math.min(36,p.tol*scale),visibility:p.tol*scale>36?'hidden':'visible'});
+   draw();
+ }
+ function draw(){
+   if(!coords)return;
+   const {X,Y}=coords,s=here(),d=cmd;
+   const x=X(s.x+frac*(d.sx||0)),y=Y(s.y+frac*(d.sy||0)),h=s.h+frac*(d.sh||0);
+   const gx=X(p.tx),gy=Y(p.ty),dist=Math.hypot(gx-x,gy-y);
+   const bearing=Math.atan2(y-gy,gx-x)/rad,angle=wrap(bearing-h);
+   const at=(a,r)=>asPoint(x+r*Math.cos(a*rad),y-r*Math.sin(a*rad));
+   const r=Math.min(33,dist*.51);
+   const arc=!d.stop&&r>20&&Math.abs(angle)>.2?'M'+at(h,r)+' A'+r+' '+r+' 0 0 '+(angle>0?0:1)+' '+at(bearing,r):'';
+   set('move',{d:'M'+asPoint(X(s.x),Y(s.y))+' L'+asPoint(x,y)});
+   set('sight',{d:d.stop?'':'M'+asPoint(x,y)+' L'+asPoint(gx,gy)});
+   set('turn',{d:arc});set('wedge',{d:arc?arc+' L'+asPoint(x,y)+'Z':''});
+   const mid=(h+angle/2)*rad;
+   set('alpha',{x:x+(r+11)*Math.cos(mid),y:y-(r+11)*Math.sin(mid)+5});
+   txt('alpha',arc&&Math.abs(angle)>37&&dist>65?'α':'');
+   set('bot',{transform:'translate('+asPoint(x,y)+') rotate('+(-h)+')'});
+   const l=dist>65?43:24;
+   const moving=index()>0||frac>0;
+   set('shaft',{d:'M0 0 H'+(moving?l-6:48)});set('tip',{d:moving?'M'+l+' 0 l-10 -5 v10 Z':''});
+   el('progress').style.width=(100*frac)+'%';
+   txt('time',((index()+frac)*p.dt).toFixed(p.dt<.01?3:2)+' s');
+ }
+ // Native MathML keeps roots, scripts and operators typeset even offline.
+ const math=body=>'<math>'+body+'</math>';
+ const variable=name=>'<mi>'+name+'</mi>';
+ const op=s=>'<mo>'+s+'</mo>';
+ const num=(n,d=4)=>'<mn>'+fmt(n,d)+'</mn>';
+ const angle=n=>'<mn>'+deg(n)+'</mn>';
+ const group=expr=>'<mrow><mo stretchy="false">(</mo>'+expr+'<mo stretchy="false">)</mo></mrow>';
+ const factor=n=>n<0?group(num(n)):num(n);
+ const square=n=>'<msup>'+factor(n)+num(2)+'</msup>';
+ const fn=(name,arg)=>'<mi mathvariant="normal">'+name+'</mi>'+group(arg);
+ const space='<mspace width=".18em"/>';
+ const sub=(name,index)=>'<msub>'+variable(name)+'<mrow>'+index+'</mrow></msub>';
+ const current=name=>sub(name,variable('k'));
+ const next=name=>sub(name,variable('k')+op('+')+num(1));
+ const plus=op('+'),minus=op('−'),times=op('×'),dtSymbol=variable('Δ')+variable('t');
+ const equal='<span class="equals">=</span>';
+ const answer=(value,extra='')=>'<div class="answer '+extra+'">'+equal+'<b>'+value+'</b></div>';
+ // Separate math runs can break at operators on small screens.
+ function equation(lhs,working,result,formula='',extra=''){
+   const terms=[working].flat().map(term=>'<span>'+math(term)+'</span>').join('');
+   return '<div class="eq"><div class="lhs">'+math(lhs)+'</div>'+equal+
+     (formula?'<div class="formula">'+math(formula)+'</div>'+equal:'')+
+     '<div class="working">'+terms+'</div>'+answer(result)+extra+'</div>';
+ }
+ function calculations(){
+   const k=index(),s=here(),d=cmd;
+   txt('k','Step '+k);
+   html('now',math(variable('x')+op('=')+num(s.x)+'<mtext> m</mtext>')+
+     math(variable('y')+op('=')+num(s.y)+'<mtext> m</mtext>')+
+     math(variable('θ')+op('=')+angle(s.h)));
+   txt('range',d.stop?'Target reached':'Step '+k+' → '+(k+1));
+   el('calcs').classList.toggle('long-range',fmt(d.dx,4).length+fmt(d.dy,4).length>16);
+   txt('interval',d.stop?'Within '+fmt(p.tol,5)+' m of target':'Hold commands for '+fmt(p.dt,5)+' s');
+   const delta=(axis,target,start,diff)=>equation(variable('Δ')+variable(axis),
+     num(target)+minus+factor(start),unit(diff,'m'));
+   html('distance',delta('x',p.tx,s.x,d.dx)+delta('y',p.ty,s.y,d.dy)+
+     equation(variable('ρ'),'<msqrt>'+square(d.dx)+plus+square(d.dy)+'</msqrt>',unit(d.rho,'m')));
+   if(d.stop){
+     const note=(id,text)=>html(id,'<div class="note">'+text+'</div>');
+     note('bearing',d.rho===0?'Undefined at the target':'Inside stopping distance');
+     note('error','No turn requested');
+     note('command','v = 0 m/s &nbsp; · &nbsp; ω = 0°/s');
+     note('euler','Stopped at step '+k);
+     return;
+   }
+   html('bearing',equation(variable('γ'),fn('atan2',num(d.dy)+op(',')+num(d.dx)),deg(d.g)));
+   const correction=d.a-d.raw;
+   const wrapped=Math.abs(correction)>.001
+     ?angle(d.raw)+(correction>0?plus:minus)+angle(Math.abs(correction))
+     :fn('wrap',angle(d.raw));
+   const direction=Math.abs(d.a)<.0005?'':d.a>0?' left':' right';
+   html('error',equation(variable('γ')+minus+variable('θ'),angle(d.g)+minus+(s.h<0?group(angle(s.h)):angle(s.h)),deg(d.raw))+
+     equation(variable('α'),wrapped,'<span class="mark">'+deg(d.a)+direction+'</span>'));
+
+   const alpha=variable('α'),rho=variable('ρ');
+   html('command',equation(variable('ω'),num(p.kw,5)+times+(d.a<0?group(angle(d.a)):angle(d.a)),
+     unit(d.omega,'°/s'),sub('k',variable('ω'))+space+alpha,answer(unit(d.omega*rad,'rad/s'),'extra'))+
+     equation(variable('v'),[num(p.kr,5)+times+num(d.rho),times+space+fn('cos',angle(d.a))],
+       unit(d.v,'m/s')+(d.v< -1e-8?' <small>reverse</small>':''),sub('k',rho)+space+rho+space+fn('cos',alpha)));
+
+   const dt=num(p.dt,5);
+   const position=(axis,trig)=>equation(next(axis),
+     [num(s[axis])+plus+factor(d.v),times+space+fn(trig,angle(s.h)),times+space+dt],unit(d.next[axis],'m'),
+     current(axis)+plus+current('v')+space+fn(trig,current('θ'))+space+dtSymbol);
+   html('euler',position('x','cos')+position('y','sin')+
+     equation(next('θ'),[angle(s.h)+plus+factor(d.omega)+'<mtext> °/s</mtext>',times+space+dt+'<mtext> s</mtext>'],
+       deg(d.next.h),current('θ')+plus+current('ω')+space+dtSymbol));
+ }
+ function buttons(){
+   const halt=ended(),busy=mode!=='idle';
+   el('next').disabled=!valid||busy||halt;
+   el('play').disabled=!valid||halt;
+   txt('play',busy?'Pause':frac?'Resume':'Play');
+   el('back').disabled=el('home').disabled=!valid||(!index()&&!frac&&!busy);
+   txt('status',!valid?'Check the highlighted settings':cmd.stop?'Target reached':overflow()?'Run stopped · trajectory out of range':index()>=limit?'Step limit reached':busy?'Executing step '+index():frac?'Paused during step '+index():'Current pose at step '+index());
+ }
+ function sync(){
+   cmd=compute(here(),p);
+   if(ended()) mode='idle';
+   calculations();buttons();layout();
+ }
+ function pause(){
+   cancelAnimationFrame(frame);mode='idle';prevTime=0;buttons();
+ }
+ function tick(time){
+   if(mode==='idle')return;
+   const elapsed=Math.max(0,time-prevTime);prevTime=time;
+   frac+=elapsed/(1000*p.dt);
+   let advanced=false;
+   while(frac>=1-1e-10&&!ended()){
+     states.push(cmd.next);advanced=true;frac=Math.max(0,frac-1);cmd=compute(here(),p);
+     if(mode==='one'||ended()){mode='idle';frac=0;break}
+   }
+   if(advanced){calculations();buttons();layout()}else draw();
+   if(mode!=='idle')frame=requestAnimationFrame(tick);
+ }
+ function run(how){
+   if(!valid||ended())return;
+   if(mode!=='idle'){pause();return}
+   mode=how;prevTime=performance.now();buttons();
+   frame=requestAnimationFrame(tick);
+ }
+ function start(params,k=0,f=0){
+   cancelAnimationFrame(frame);mode='idle';p=params;
+   states=[{x:p.x,y:p.y,h:p.h}];cmd=compute(here(),p);
+   while(index()<k&&!ended()){states.push(cmd.next);cmd=compute(here(),p)}
+   frac=ended()?0:f;sync();
+ }
+ function check(n,v){return Number.isFinite(v)&&v>=Number(n.min)&&v<=Number(n.max)}
+ function edit(){
+   pause();
+   const bad=fields.find(n=>!check(n,n.valueAsNumber));valid=!bad;
+   txt('invalid',bad?'Enter '+bad.min+' to '+bad.max+' for '+bad.parentElement.textContent.trim()+'.':'');
+   if(bad){buttons();return}
+   start(Object.fromEntries(fields.map(n=>[n.name,n.valueAsNumber])));
+ }
+ function configure(params){
+   for(const n of fields)if(n.valueAsNumber!==params[n.name])n.value=params[n.name];
+   valid=true;txt('invalid','');start(params);
+ }
+ el('next').onclick=()=>run('one');
+ el('play').onclick=()=>run('play');
+ el('back').onclick=()=>{pause();if(frac===0&&index()>0)states.pop();frac=0;sync()};
+ el('home').onclick=()=>start(p);
+ el('reset').onclick=()=>{drag=null;configure(defaults)};
+ for(const n of fields)n.addEventListener('input',edit);
+ const map=el('map');
+ map.addEventListener('pointerdown',e=>{
+   const kind=e.target.closest('[data-drag]')?.dataset.drag;
+   if(!kind||drag||!valid||e.button!==0||!coords)return;
+   e.preventDefault();pause();
+   drag={...coords,kind,id:e.pointerId,u:e.clientX,v:e.clientY,original:p};
+   map.setPointerCapture(e.pointerId);map.classList.add('dragging');
+ });
+ map.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const d=drag,q=d.original,du=e.clientX-d.u,dv=e.clientY-d.v;
+   const clamp=(t,lo,hi)=>Math.max(lo,Math.min(t,hi));
+   const number=t=>+clamp(t,-10000,10000).toFixed(2);
+   if(d.kind==='h'){
+     const box=map.getBoundingClientRect();
+     const x=e.clientX-box.left-d.X(q.x),y=d.Y(q.y)-(e.clientY-box.top);
+     if(Math.hypot(y,x)>8)configure({...q,h:+wrap(Math.atan2(y,x)/rad).toFixed(1)});
+   }else{
+     const [a,b]=d.kind==='start'?['x','y']:['tx','ty'];
+     const x=clamp(d.X(q[a])+du,20,d.width-20),y=clamp(d.Y(q[b])+dv,20,d.height-20);
+     configure({...q,[a]:number((x-d.ox)/d.scale),[b]:number((d.oy-y)/d.scale)});
+   }
+ });
+ function release(e){
+   if(!drag||drag.id!==e.pointerId)return;
+   drag=null;map.classList.remove('dragging');layout();
+ }
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(event,release);
+ configure(defaults);
+ new ResizeObserver(layout).observe(root);
+})();
+</script>
+<script data-goatcounter="https://julianw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
