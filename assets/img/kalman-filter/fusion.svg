@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 320" role="img" aria-label="Prediction with variance P minus, measurement with variance R, and a narrower filtered estimate with variance P">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 320" role="img" aria-label="The narrower blue estimate sits closer to the precise gold reading than to the broader pink prediction">
   <rect width="512" height="320" fill="#fff"/>
   <path d="M24 263H470" stroke="#cfd6e2" stroke-width="3" stroke-linecap="round"/>
   <path d="M27 263C36.3 263 45.7 258.4 55 253.9C64.3 249.4 73.7 243.2 83 235.1C92.3 227 101.7 217.1 111 207.1C120.3 197 129.7 186.9 139 179.6C148.3 172.3 157.7 167.9 167 167.9C176.3 167.9 185.7 172.3 195 179.6C204.3 186.9 213.7 197 223 207.1C232.3 217.1 241.7 227 251 235.1C260.3 243.2 269.7 249.4 279 253.9C288.3 258.4 297.7 263 307 263" fill="#f82878" fill-opacity="0.07" stroke="#f82878" stroke-width="7" stroke-linecap="round"/>
@@ -11,9 +11,9 @@
   <circle cx="348" cy="120.1" r="10" stroke="#fff" stroke-width="4" fill="#d99500"/>
   <circle cx="290.9" cy="89" r="12" stroke="#fff" stroke-width="4" fill="#009cc8"/>
   <g font-family="Cambria, Times New Roman, serif" font-style="italic" font-size="36" fill="#17223b">
-    <text x="116" y="139">x<tspan dy="9" font-size="23">k</tspan><tspan dx="-10" dy="-24" font-size="24">−</tspan><tspan dy="15">, P</tspan><tspan dy="9" font-size="23">k</tspan><tspan dx="-10" dy="-24" font-size="24">−</tspan></text>
-    <text x="233" y="56">x<tspan dy="9" font-size="23">k</tspan><tspan dy="-9">, P</tspan><tspan dy="9" font-size="23">k</tspan></text>
-    <text x="343" y="91">y<tspan dy="9" font-size="23">k</tspan><tspan dy="-9">, R</tspan></text>
+    <text x="151" y="139">x<tspan dy="9" font-size="23">k</tspan><tspan dx="-10" dy="-24" font-size="24">−</tspan></text>
+    <text x="277" y="56">x<tspan dy="9" font-size="23">k</tspan></text>
+    <text x="335" y="91">y<tspan dy="9" font-size="23">k</tspan></text>
   </g>
-  <path d="M118 118l8 -6 7 6M235 35l8 -6 7 6" stroke="#17223b" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+  <path d="M153 118l8 -6 7 6M279 35l8 -6 7 6" stroke="#17223b" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
 </svg>
