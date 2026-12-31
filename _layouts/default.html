@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if page.title %}{{ page.browser_title | default: page.title | escape }} | {% endif %}{{ site.title }}</title>
+  {% if page.favicon %}<link rel="icon" type="image/svg+xml" href="{{ page.favicon | relative_url }}">{% endif %}
   <script>
     // Before the page draws, so a dark choice never flashes white
     try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}

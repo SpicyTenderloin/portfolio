@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 320" role="img" aria-label="A narrow blue estimate between two broader bell curves">
+  <defs>
+    <radialGradient id="night" r=".7">
+      <stop stop-color="#1d3351"/><stop offset="1" stop-color="#0b1022"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#bed8ff" opacity=".12"/>
+    </pattern>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#20cbff" stop-opacity=".8"/><stop offset="1" stop-color="#20cbff" stop-opacity=".08"/>
+    </linearGradient>
+    <path id="bell" d="M-160 0C-47 0 -67 -144 0 -144S47 0 160 0"/>
+  </defs>
+  <rect width="512" height="320" fill="url(#night)"/>
+  <rect width="512" height="320" fill="url(#grid)"/>
+  <path d="M33 256H479" stroke="#aab8da" stroke-width="3" opacity=".65"/>
+  <g stroke-linecap="round" stroke-width="7" fill-opacity=".16">
+    <use href="#bell" x="184" y="256" fill="#ff4986" stroke="#ff4986"/>
+    <use href="#bell" x="328" y="256" fill="#ffce38" stroke="#ffce38"/>
+  </g>
+  <path d="M128 256C226 256 206 58 256 58S286 256 384 256" fill="url(#blue)" stroke="#28ccfa" stroke-width="9" stroke-linecap="round"/>
+  <path d="M184 126V255M328 126V255M256 79V255" stroke="#fff" stroke-width="3" stroke-dasharray="7 8" opacity=".65"/>
+  <g stroke="#10182d" stroke-width="4">
+    <circle cx="184" cy="112" r="10" fill="#ff4986"/>
+    <circle cx="328" cy="112" r="10" fill="#ffce38"/>
+    <circle cx="256" cy="58" r="13" fill="white"/>
+  </g>
+</svg>
