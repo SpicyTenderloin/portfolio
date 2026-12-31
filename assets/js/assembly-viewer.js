@@ -52,15 +52,16 @@ const DEFAULT_PAINT = {
     [/bumper$|^Camera cap|^XR4.*Centre bridge$/, "p"],
     [/Camera cap sun$/, "y"],
     [/^Motor guards.*\/(Motor guard, f|F)ront/, "p"],
-    [/^Motor guards.*\/(Motor guard, r|R)ear/, "y"],
+    [/^Motor guards.*\/(Motor guard, r|R)ear/, "c"],
+    [/^Motor guards.*, white$/, "w"],
     [/\/Side graphic magenta/, "p"],
     [/\/Side graphic teal/, "c"],
     [/\/Side graphic yellow/, "y"],
   ],
-  stripes: [[/^GPS and antenna mount/, "c"], [/^Motor guards.*\/Motor guard, rear/, "c"]],
+  stripes: [[/^GPS and antenna mount/, "c"]],
 };
 const defaultPaint = (q) => DEFAULT_PAINT[q.kind].reduce((f, [match, next]) => (match.test(q.key) ? next : f), "w");
-const STRIPED = /^(GPS pod|Motor guard,)/;
+const STRIPED = /^GPS pod/;
 const clean = (s) => (s || "").replace(/_/g, " ").trim();
 const plain = (label) => label.replace(/ \(alternative\)$/, "");
 
@@ -82,8 +83,7 @@ const hash3 = (s) => {
 // Faces are grouped into smooth patches split at sharp edges. A stripe is a narrow patch with only
 // outside corners round it (a raised rib) or only inside corners (a groove). Its 0.6 mm side walls
 // go with it. Returns one flag per triangle.
-// "round" is for the motor guards, whose ribs face away from the part's own middle rather than sideways.
-function findStripes(geometry, round) {
+function findStripes(geometry) {
   const pos = geometry.attributes.position, idx = geometry.index;
   const n = idx.count / 3;
   const ids = new Map(), weld = [];
@@ -127,12 +127,11 @@ function findStripes(geometry, round) {
   const patches = new Map();
   faces.forEach((face, f) => {
     const id = find(f);
-    if (!patches.has(id)) patches.set(id, { area: 0, normal: [0, 0, 0], x: 0, z: 0, out: 0, in: 0, next: new Map() });
+    if (!patches.has(id)) patches.set(id, { area: 0, normal: [0, 0, 0], x: 0, out: 0, in: 0, next: new Map() });
     const p = patches.get(id);
     p.area += face.area;
     face.normal.forEach((q, k) => (p.normal[k] += q * face.area));
     p.x += (P(face.v[0])[0] + P(face.v[1])[0] + P(face.v[2])[0]) / 3 * face.area;
-    p.z += (P(face.v[0])[2] + P(face.v[1])[2] + P(face.v[2])[2]) / 3 * face.area;
   });
   for (const { f, g, convex, length } of sharp) {
     const a = find(f), b = find(g);
@@ -142,16 +141,10 @@ function findStripes(geometry, round) {
       patches.get(p).next.set(q, (patches.get(p).next.get(q) || 0) + length);
     }
   }
-  geometry.computeBoundingBox();
-  const { min, max } = geometry.boundingBox, mid = [(min.x + max.x) / 2, (min.z + max.z) / 2];
   const chosen = new Set();
   for (const [id, p] of patches) {
     const edge = p.out + p.in;
-    let outward = (p.normal[0] / p.area) * Math.sign(p.x);
-    if (round) {
-      const x = p.x / p.area - mid[0], z = p.z / p.area - mid[1];
-      outward = (p.normal[0] * x + p.normal[2] * z) / (p.area * (Math.hypot(x, z) || 1));
-    }
+    const outward = (p.normal[0] / p.area) * Math.sign(p.x);
     const width = (2 * p.area) / edge;
     const raised = p.in < 0.02 * edge && outward > 0.5;
     const sunken = p.out < 0.02 * edge && (p.normal[1] / p.area > 0.3 || outward > 0.5);
@@ -396,7 +389,7 @@ async function initViewer(container) {
         return m;
       };
       const name = clean(body) || comp.name;
-      const stripes = livery && PRINTED.includes(cat) && STRIPED.test(plain(name)) ? findStripes(o.geometry, plain(name).startsWith("Motor guard,")) : [];
+      const stripes = livery && PRINTED.includes(cat) && STRIPED.test(plain(name)) ? findStripes(o.geometry) : [];
       const normals = creasedNormals(o.geometry);
       o.geometry = o.geometry.toNonIndexed();
       o.geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
