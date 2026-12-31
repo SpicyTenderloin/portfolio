@@ -217,16 +217,42 @@ input.cell[aria-invalid=true]{border-color:var(--pink);background:var(--warn)}
 #counter{font-weight:600;white-space:nowrap;min-width:77px;text-align:center}
 #counter span{font-weight:400;color:var(--muted)}
 #speed{padding-left:9px;padding-right:25px}
-#variances{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0 12px}
-.stat{min-width:0;padding-inline:17px;border-left:1px solid var(--line)}
-.stat:first-child{border:none;padding-left:0}
-.stat:last-child{padding-right:0}
-.stat .scroller{padding-bottom:3px}
-.stat strong{font:italic bold 18px var(--math);margin-right:6px}
-.stat .matrix{font-size:14px;gap:5px 8px}
-.statlabel{font-size:13px;font-weight:600;margin-bottom:10px}
-.stat .valbox{display:flex;align-items:center;min-height:53px}
-.stat .scalar{font-size:21px}
+#uncertainty{container-type:inline-size}
+#variances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);margin:14px 0 6px}
+.stat{min-width:0;display:grid;grid-template-rows:auto 1fr;gap:10px;padding:14px 8px;background:var(--bg)}
+.statlabel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px;font-size:14px;font-weight:600}
+.statlabel strong{display:inline-flex;align-items:center;color:var(--accent);font:italic bold 19px/1 var(--math)}
+.statlabel .indices{display:grid;grid-template-rows:repeat(2,12px);font-size:13px;line-height:12px;margin-left:2px}
+.statlabel .indices :is(sub,sup){font:inherit}
+.statlabel sub{grid-row:2}
+.statlabel small{font-weight:400;white-space:nowrap}
+.stat .valbox{display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;min-width:0}
+.stat .valbox>*{flex:none;margin-inline:auto}
+.stat .matrix{font-size:15px;text-align:center;gap:6px 2ch;padding:5px 1.4ch;line-height:1.3}
+.stat .matrix>span{min-width:3ch}
+.stat .matrix:before,.stat .matrix:after{width:6px;border-width:1.5px}
+.stat .scalar{font-size:18px}
+@container (min-width:700px){
+ #variances.scalars{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container (max-width:650px){
+ #variances.large{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:455px){
+ #variances:not(.scalars){grid-template-columns:minmax(0,1fr)}
+ .stat{padding:12px 0}
+ .statlabel{font-size:13px;gap:5px}
+ .statlabel small{font-size:12px}
+ .stat .matrix{font-size:14px;column-gap:1.6ch}
+}
+@container (min-width:270px) and (max-width:455px){
+ #variances:not(.large,.scalars) .stat{grid-template:1fr / 90px minmax(0,1fr);align-items:center;gap:5px}
+ #variances:not(.large,.scalars) .statlabel{flex-wrap:wrap;justify-content:flex-start}
+ #variances:not(.large,.scalars) small{flex-basis:100%}
+}
+@container (max-width:305px){
+ .stat .matrix{font-size:13px;padding-inline:1ch;column-gap:1.5ch}
+}
 .scalar{font:16px var(--mono)}
 .diag{color:var(--accent);font-weight:bold}
 .link{border:0;padding:3px;color:var(--blue);font-size:13px}
@@ -269,18 +295,22 @@ tr.active,tr:hover{background:var(--band)}
 td button{color:var(--blue);padding:3px 6px;border:none;background:none}
 .samples{max-height:400px;margin-block:12px}
 .samples td,.samples th{padding:4px}
-.samples input.cell{width:62px}
+.samples input.cell{width:62px;min-width:calc(var(--digits,0)*1ch + 10px)}
+.samples input.cell[readonly]{background:var(--band);color:var(--blue);cursor:default}
+.fill-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 6px;font-size:13px;font-weight:600}
+.fill-controls select{flex:1;min-width:110px;font-size:13px}
+#restoreData{font-size:12px}
+#fillNote{margin:6px 0 0;line-height:1.4}
+#fillNote.error{color:var(--pink)}
 #history .scroller{max-height:410px;margin-top:15px}
 @media(max-width:1150px){
 .shell{padding-inline:18px}.top{grid-template-columns:310px minmax(0,1fr);gap:14px}.card{padding:17px}
-.stat{padding-inline:9px}.stat .matrix{font-size:13px;gap:6px}.statlabel{font-size:12px}
 #flow{gap:25px;margin-inline:0}.node{padding:12px}.node:not(:last-child):after{width:25px}
 #legend{gap:8px 14px}.editgrid{gap:14px 9px}
 }
 @media(max-width:995px){
 .top{grid-template-columns:290px minmax(0,1fr)}
 aside.card{padding:14px}.editgrid{gap:12px 8px}input.cell{width:45px}
-#variances{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}.stat:nth-child(3){border:none;padding-left:0}
 #speed{display:none}#play{width:auto}.transport{gap:5px}
 #flow{gap:19px}.node:not(:last-child):after{width:19px}.node{padding:10px}
 #steps article{grid-template-columns:1fr;gap:10px}
@@ -329,6 +359,7 @@ dialog::backdrop{background:#13264d66}
 #cases button{margin-top:auto}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .names label{display:flex;align-items:center;gap:6px}
+.names label:only-child{grid-column:1/-1}
 .names input{width:100%;font-size:13px;padding:6px}
 .names i{white-space:nowrap;font:italic 16px var(--math)}
 #blank{margin-top:12px}
@@ -365,19 +396,14 @@ dialog::backdrop{background:#13264d66}
 #chart svg{min-width:0}
 #cases .card>*{max-width:100%}
 @media(min-width:801px) and (max-width:1040px){#chartControls{width:100%;justify-content:space-between}}
-@media(max-width:370px){.tabs button{padding-inline:5px}.card{padding:12px}#trace{width:42%}.header-actions{gap:4px}.header-actions button{padding-inline:5px}#speed{display:none}.stat .matrix{font-size:12px}}
+@media(max-width:370px){.tabs button{padding-inline:5px}.card{padding:12px}#trace{width:42%}.header-actions{gap:4px}.header-actions button{padding-inline:5px}#speed{display:none}}
 #workbar{gap:6px}
 #chartNote{overflow-wrap:anywhere}
 @media(min-width:801px){#stage{position:sticky;top:10px;align-self:start}}
 @media(max-width:590px){#sample{font-size:12px}#newBtn{font-size:12px}#collapse{font-size:12px}.title{gap:6px}#workbar .row{margin-left:auto}.calc .matrix{gap:3px 7px}.dimensions label{font-size:12px}}
-#variances.large{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
-#variances.large .stat:nth-child(3){border:none;padding-left:0}
-#variances .matrix{font-weight:400}
-#variances .stat .valbox{width:max-content;padding-right:2px}
 .field .edit.compact{gap:4px;padding:3px 6px}
 .field .compact input.cell{width:36px;font-size:13px}
 .field .edit input.cell:focus{box-shadow:0 0 0 2px var(--band)}
-@media(max-width:650px){#variances.large{grid-template-columns:minmax(0,1fr)}#variances.large .stat{padding:0;border:none}}
 #caseInfo #variant{font-size:13px}
 #caseInfo .variantline{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}
 #caseInfo .variantline small{font-size:12px}
@@ -522,7 +548,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
         </div>
         <div class="between" id="sample"></div>
       </section>
-      <section class="card"><div class="between"><h2 class="title" data-icon="layers">Uncertainty</h2><button id="editNoise" class="link" data-icon="edit">Edit noise</button></div>
+      <section class="card" id="uncertainty"><div class="between"><h2 class="title" data-icon="layers">Uncertainty</h2><button id="editNoise" class="link" data-icon="edit">Edit noise</button></div>
         <div id="variances"></div><p class="hint" id="varianceNote"></p>
       </section>
     </div>
@@ -643,29 +669,44 @@ function solve(L,b){
  }
  return x;
 }
-function filter({A,B,H,D,Q,R,X,P0,rows,n,m,p}){
+// y - H A x = (H B + D) u. Weight conflicting readings by the
+// innovation covariance so different sensor units are comparable.
+function inferInput(G,L,residual){
+ const weighted=tr(solve(L,G));
+ let lower;
+ try{
+   if(G.length<G[0].length)throw Error();
+   lower=factor(sym(mul(weighted,G)),'Input information',true);
+ }catch{
+   throw Error('These readings cannot determine each input uniquely at this step. Check H B + D.');
+ }
+ return solve(lower,mul(weighted,residual));
+}
+function filter({A,B,H,D,Q,R,X,P0,rows,n,m,p,fill}){
  factor(Q,'Q');factor(R,'R');factor(P0,'P₀');
+ const G=fill==='u'?add(mul(H,B),D):null;
  let x=X,P=P0;
  return rows.map((row,t)=>{
-   const u=col(row.slice(0,m)),y=col(row.slice(m)),old=x,prior=P;
-   const du=m?mul(D,u):gen(p,1);
-   const xp=add(mul(A,x),m?mul(B,u):gen(n,1));
-   const pp=sym(add(sandwich(A,P),Q));
-   const yp=add(mul(H,xp),du),e=sub(y,yp),C=mul(pp,tr(H));
+   const old=x,prior=P,ax=mul(A,x);
+   const pp=sym(add(sandwich(A,P),Q)),C=mul(pp,tr(H));
    const S=sym(add(mul(H,C),R)),L=factor(S,'S at k = '+(t+1),true);
+   const u=G?inferInput(G,L,sub(col(row.slice(m)),mul(H,ax))):col(row.slice(0,m));
+   const du=m?mul(D,u):gen(p,1);
+   const xp=add(ax,m?mul(B,u):gen(n,1));
+   const yp=add(mul(H,xp),du),y=fill==='y'?yp:col(row.slice(m)),e=sub(y,yp);
    const K=p===1?C.map(([c])=>[c/S[0][0]]):tr(solve(L,tr(C))),delta=mul(K,e),M=sub(identity(n),mul(K,H));
    x=add(xp,delta);
    // Joseph form preserves symmetry and avoids cancellation for accurate sensors.
    P=sym(add(sandwich(M,pp),sandwich(K,R)));
    const yf=add(mul(H,x),du),pf=sandwich(H,P);
-   if(![x,P,S,K,yf,pf,pp,e].flat(2).every(Number.isFinite))throw Error('Numbers overflowed at step '+(t+1)+'. Check A and the data scale.');
+   if(![x,P,S,K,yf,pf,pp,e,u,y].flat(2).every(Number.isFinite))throw Error('Numbers overflowed at step '+(t+1)+'. Check A and the data scale.');
    return {old,prior,u,y,xp,pp,yp,e,C,S,L,K,delta,M,x,P,yf,pf};
  });
 }
 const fmt=x=>x===0?'0':Math.abs(x)>=1e5||Math.abs(x)<.0001?x.toExponential(3):String(+x.toPrecision(6));
 const num=x=>fmt(x).replaceAll('-','−');
 function matrix(a,mark=false){
- if(a.length===1&&a[0].length===1)return `<span class="scalar ${mark?'diag':''}" title="${a[0][0]}">${num(a[0][0])}</span>`;
+ if(a.length===1&&a[0].length===1&&(!mark||isScalar(cfg)))return `<span class="scalar ${mark?'diag':''}" title="${a[0][0]}">${num(a[0][0])}</span>`;
  return `<span class="matrix" style="grid-template-columns:repeat(${a[0].length},auto)">`+
  a.map((r,i)=>r.map((v,j)=>`<span class="${mark&&i===j?'diag':''}" title="${v}">${num(v)}</span>`).join('')).join('')+'</span>';
 }
@@ -774,9 +815,9 @@ function diagram(i,preview=false){
  <rect width="350" height="259" rx="12" fill="var(--light)"/>${scene}
  <rect y="195" width="350" height="64" rx="12" fill="var(--warn)"/><g fill="var(--pink)"><text x="16" y="217" font-size="12" letter-spacing=".8">SENSOR ORDER AT k = 1</text><text x="16" y="242">${drone?'① Radar 27 m':'① Encoder 5 m/s'}</text><text x="176" y="242">${drone?'② Descent 2 m/s':rail?'② GPS 42 m':'② Position 17 m'}</text></g></svg>`;
 }
-function modelKind({n,m,p}){
- const scalar=n===1&&p===1&&m<=1;
- return (scalar?'Scalar':'Matrix')+' · '+n+(n===1?' state':' states');
+const isScalar=({n,m,p})=>n===1&&p===1&&m<=1;
+function modelKind(model){
+ return (isScalar(model)?'Scalar':'Matrix')+' · '+model.n+(model.n===1?' state':' states');
 }
 $('cases').innerHTML=[3,0,1,2].map(i=>{
  const c=cases[i];
@@ -851,18 +892,62 @@ function edit(){
  if(tab==='data')$('editor').innerHTML=`
    ${m?`<h3>Inputs u · ${m} × 1</h3>${names('u')}`:''}
    <h3 style="margin-top:12px">Measurements y · ${p} × 1</h3>${names('y')}
-   <p class="hint" style="margin-top:10px">One row per step k. ${m?'Enter inputs first, then readings':'Enter readings'} in the row order of H.</p>
+   ${m?`<div class="fill-controls"><label for="fillMode">Autofill</label>
+     <select id="fillMode" aria-describedby="fillNote" title="Applies to every step. The output matrix C is called H here.">
+       <option value="">Off</option><option value="y">y from u</option><option value="u">u from y</option>
+     </select><button id="restoreData" class="link" title="Restore the complete data table from before autofill" hidden>Restore data</button></div>
+     <p id="fillNote" class="hint" role="status"></p>`:'<p class="hint">Enter readings in the row order of H.</p>'}
    <div class="scroller samples"><table><thead><tr><th>k</th>${seq(m+p,j=>`<th>${j<m?'u'+subscript(j+1):'y'+subscript(j-m+1)}</th>`).join('')}<th></th></tr></thead><tbody>
    ${rows.map((r,i)=>`<tr data-k="${i+1}"><td><button data-jump="${i+1}">${i+1}</button></td>${r.map((v,j)=>`<td>${cell('rows',i,j,v)}</td>`).join('')}<td><button data-remove="${i}" aria-label="Remove step ${i+1}" ${rows.length===1?'disabled':''}>×</button></td></tr>`).join('')}</tbody></table></div>
    <button id="addRow">+ Add step</button>
    <details class="divider"><summary>Paste a data table</summary><p class="hint">Use ${m+p} numbers per line separated by spaces or commas. Omit headings and step numbers. Up to 500 steps.</p><textarea id="paste" rows="5" aria-label="Paste samples"></textarea><button id="import">Replace rows</button><p class="hint" id="parseError" role="alert"></p></details>`;
- if(tab==='data')showRow();
+ if(tab==='data'){syncFill();showRow()}
+}
+function syncFill(error=''){
+ if(!$('fillMode'))return;
+ const {fill,rows,m}=cfg;
+ $('fillMode').value=fill||'';
+ $('restoreData').hidden=!cfg.savedData;
+ const fit=fill==='u'&&steps.some(s=>s.e.some(([v],j)=>Math.abs(v)>1e-9*Math.max(1,Math.abs(s.y[j][0]))));
+ const note=$('fillNote');
+ note.classList.toggle('error',!!error);
+ note.textContent=error||(fill==='y'?'Edit u. Blue readings are noise-free predictions.':
+   fill==='u'?(fit?'Edit y. Blue inputs are a best fit for the readings.':'Edit y. Blue inputs assume noise-free readings.'):
+   'Autofill replaces the selected values at every step.');
+ note.title=fill==='u'?'Solve (H B + D) u = y − H A x̂ using the preceding estimate. Conflicting readings are weighted by the inverse innovation covariance S⁻¹.':
+   'The model predicts y = H(A x̂ + B u) + D u. H is also called C.';
+ for(const el of $('editor').querySelectorAll('.samples input')){
+   const [,i,j]=el.dataset.cell.split(' ');
+   const derived=fill===(+j<m?'u':'y');
+   el.readOnly=derived;el.tabIndex=derived?-1:0;
+   if(derived){
+     const v=rows[i][j];
+     el.value=fmt(v);el.title=String(v);
+   }else{
+     el.removeAttribute('title');
+     if(el!==document.activeElement)el.value=String(rows[i][j]);
+   }
+   el.style.setProperty('--digits',Math.min(14,el.value.length));
+ }
+}
+function changeFill(fill){
+ pause();
+ const previous=cfg.fill;
+ cfg.fill=fill;
+ if(fill){
+   // Trial the entire run before replacing any of the user's data.
+   try{filter(cfg)}catch(e){cfg.fill=previous;syncFill(e.message);return}
+   cfg.savedData??={rows:cfg.rows.map(r=>r.slice()),starter:cfg.starter};
+   cfg.starter=false;
+ }
+ calculate();
 }
 function showRow(){
  const row=$('editor').querySelector('[data-k="'+k+'"]');
  if(row)row.parentElement.parentElement.parentElement.scrollTop=Math.max(0,row.offsetTop-145);
 }
 function resizeModel(id,value){
+ delete cfg.fill;delete cfg.savedData;
  const defaults=model(id==='n'?value:cfg.n,id==='m'?value:cfg.m,id==='p'?value:cfg.p);
  for(const key of ['A','B','D','H','Q','R','P0','X'])cfg[key]=defaults[key].map((r,i)=>r.map((v,j)=>cfg[key][i]?.[j]??v));
  for(const key of ['xNames','uNames','yNames'])cfg[key]=defaults[key].map((v,i)=>cfg[key][i]??v);
@@ -1065,10 +1150,18 @@ const tints=colors.map(c=>'color-mix(in srgb,'+c+' 8%,var(--bg))');
 const tone=i=>'--tone:'+colors[i]+';--tint:'+tints[i];
 function results(s){
  const quantity=(name,symbol,v)=>`<div class="quantity"><span>${name} <i>${symbol}<sub>${k}</sub></i> =</span>${matrix(v)}</div>`;
- $('sample').innerHTML=`<div class="row">${cfg.m?quantity('Input','u',s.u):''}${quantity('Reading','y',s.y)}</div><button class="link" id="editData">${icon('edit')} Edit data</button>`;
- $('variances').classList.toggle('large',Math.max(cfg.n,cfg.p)>2||($('variances').clientWidth<760&&$('variances').clientWidth>455));
- $('variances').innerHTML=[['Q','Process',cfg.Q,colors[2]],['R','Sensor',cfg.R,colors[1]],['Pₖ⁻','Predicted',s.pp,colors[0]],['Pₖ','Corrected',s.P,colors[3]]].map(([sym,title,val,color])=>`<div class="stat" style="--accent:${color}"><div class="statlabel"><strong style="color:${color}">${sym}</strong>${title}</div><div class="scroller"><div class="valbox">${matrix(val,true)}</div></div><small>${size(val)}</small></div>`).join('');
- $('varianceNote').textContent='At k = '+k+(k===steps.length?' (final step)':'')+', bold entries are variances. Off-diagonal entries are covariances.';
+ $('sample').innerHTML=`<div class="row">${cfg.m?quantity(cfg.fill==='u'?'Inferred input':'Input','u',s.u):''}${quantity(cfg.fill==='y'?'Simulated reading':'Reading','y',s.y)}</div><button class="link" id="editData">${icon('edit')} Edit data</button>`;
+ const scalar=isScalar(cfg);
+ $('variances').classList.toggle('scalars',scalar);
+ $('variances').classList.toggle('large',Math.max(cfg.n,cfg.p)>2);
+ const P=prior=>`P<span class="indices">${prior?'<sup>−</sup>':''}<sub>k</sub></span>`;
+ const entries=[['Q','Process',cfg.Q,colors[2]],['R','Sensor',cfg.R,colors[1]],
+                [P(true),'Predicted',s.pp,colors[0]],[P(false),'Corrected',s.P,colors[3]]];
+ $('variances').innerHTML=entries.map(([sym,title,val,color])=>`<div class="stat" style="--accent:${color}">
+   <div class="statlabel"><strong>${sym}</strong>${title}${scalar?'':`<small>${size(val)}</small>`}</div>
+   <div class="valbox">${matrix(val,true)}</div></div>`).join('');
+ const varianceHelp=scalar?'Variances in squared units.':'Bold diagonal entries are variances. Off-diagonal entries are covariances.';
+ $('varianceNote').textContent='k = '+k+(k===steps.length?' (final step)':'')+' · '+(cfg.fill==='u'?'P treats inferred inputs as known.':cfg.fill==='y'?'P assumes independent sensor noise even when readings are simulated.':varianceHelp);
  $('loopStep').textContent='Step '+k+' of '+steps.length+' · Select a block for its working';
  const blocks=[['Predict','Use A, B, u and Q','x̂ₖ⁻',s.xp,'predict'],['Measure','Compare y with ŷ⁻','eₖ',s.e,'measure'],['Gain','Weight the innovation','Kₖ',s.K,'gain'],['Correct','Update x̂ and P','x̂ₖ',s.x,'correct']];
  $('flow').innerHTML=blocks.map(([name,info,key,val,to],i)=>`<a class="node" href="#${to}" style="${tone(i)}"><h3><span>0${i+1}</span>${name}</h3><p>${info}</p><div class="scroller"><div class="row"><i>${key}</i> = ${matrix(val)}</div></div><small>${size(val)}</small></a>`).join('');
@@ -1131,6 +1224,11 @@ function calculate(){
  for(const id of ['loop','work','history'])$(id).hidden=!!err;
  $('stage').inert=!!err;$('stage').classList.toggle('invalid',!!err);
  if(err)return;
+ if(cfg.fill){
+   const start=cfg.fill==='u'?0:cfg.m;
+   steps.forEach((s,i)=>s[cfg.fill].forEach(([v],j)=>{cfg.rows[i][start+j]=v}));
+ }
+ if(tab==='data')syncFill();
  setTrace();historyTable();show(k);
 }
 function toggle(open){
@@ -1280,7 +1378,7 @@ $('editor').addEventListener('input',e=>{
    cfg[id][j][i]=+el.value;
    $('editor').querySelector('[data-cell="'+id+' '+j+' '+i+'"]').value=el.value;
  }
- if(id==='rows'){k=+i+1;cfg.starter=false}
+ if(id==='rows'){k=+i+1;cfg.starter=false;if(!cfg.fill)delete cfg.savedData}
  calculate();
 });
 $('editor').addEventListener('focusout',e=>{
@@ -1291,6 +1389,7 @@ $('editor').addEventListener('focusout',e=>{
 });
 $('editor').addEventListener('focusin',e=>{if(e.target.dataset.cell)e.target.select()});
 $('editor').addEventListener('change',e=>{
+ if(e.target.id==='fillMode'){changeFill(e.target.value);return}
  const id=e.target.dataset.dim;
  if(id){resizeModel(id,+e.target.value);edit();calculate()}
 });
@@ -1306,18 +1405,26 @@ document.addEventListener('click',e=>{
    pause();toggle(true);tab='data';edit();show(k);
    revealSetup();
  }
+ if(b.id==='restoreData'&&cfg.savedData){
+   Object.assign(cfg,cfg.savedData);delete cfg.savedData;delete cfg.fill;
+   k=Math.min(k,cfg.rows.length);edit();calculate();
+ }
  if(b.id==='addRow'){
   if(cfg.rows.length>=500){$('problem').hidden=false;$('problem').textContent='This run already has 500 steps.';return}
+  if(!cfg.fill)delete cfg.savedData;
   cfg.rows.push(seq(cfg.p+cfg.m,()=>0));k=cfg.rows.length;cfg.starter=false;edit();calculate();
-  $('editor').querySelector('[data-cell="rows '+(k-1)+' 0"]').focus({preventScroll:true});
+  const first=cfg.fill==='u'?cfg.m:0;
+  $('editor').querySelector('[data-cell="rows '+(k-1)+' '+first+'"]').focus({preventScroll:true});
  }
  if(d.remove!==undefined){
+   if(!cfg.fill)delete cfg.savedData;
    cfg.rows.splice(+d.remove,1);k=Math.min(k,cfg.rows.length);edit();calculate();
  }
  if(b.id==='import'){
    const rows=$('paste').value.trim().split(/\r?\n/).map(line=>line.trim().split(/\s*,\s*|\s+/));
    const bad=rows.findIndex(r=>r.length!==cfg.m+cfg.p||!r.every(valid));
    if(bad!==-1||rows.length>500){$('parseError').textContent=bad!==-1?'Check line '+(bad+1)+'. Expected '+(cfg.m+cfg.p)+' numbers.':'Use 500 steps or fewer.';return}
+   delete cfg.fill;delete cfg.savedData;
    cfg.rows=rows.map(r=>r.map(Number));cfg.starter=false;k=1;edit();calculate();
  }
 });
